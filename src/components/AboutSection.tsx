@@ -57,7 +57,7 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-slate-300 shadow-lg bg-slate-900 group">
             <div className="aspect-[4/5] sm:aspect-[3/4] lg:h-full relative overflow-hidden">
               <img
-                src="/src/assets/images/headquarters_clean.jpg"
+                src="/assets/images/headquarters_clean.jpg"
                 alt="Seu Central i Hub Corporatiu Trans Worldwide a Barcelona"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 referrerPolicy="no-referrer"
@@ -83,7 +83,7 @@ export const AboutSection: React.FC = () => {
             <div className="relative rounded-2xl overflow-hidden border border-slate-300 shadow-lg bg-slate-900 group">
               <div className="aspect-[16/9] relative overflow-hidden">
                 <img
-                  src="/src/assets/images/fleet_clean.jpg"
+                  src="/assets/images/fleet_clean.jpg"
                   alt="Flota corporativa de camions d'alta eficiència Trans Worldwide"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

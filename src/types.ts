@@ -46,4 +46,4 @@ export interface TrackingData {
   }[];
 }
 
-export type TabType = 'inici' | 'serveis' | 'flota' | 'rutes' | 'qui-som' | 'blog' | 'faqs' | 'contacte';
+export type TabType = 'inici' | 'serveis' | 'flota' | 'rutes' | 'tracking' | 'qui-som' | 'blog' | 'faqs' | 'contacte';

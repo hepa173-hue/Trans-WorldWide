@@ -23,7 +23,7 @@ const FLEET_DATA: FleetVehicle[] = [
     name: 'TW E-Tron Hauler X1',
     category: 'Camió Pesant',
     tagline: 'Transport pesant d’emissió zero per a corredors troncals intercontinentals',
-    image: '/src/assets/images/fleet_electric_truck_1793896736442.jpg',
+    image: '/assets/images/fleet_electric_truck_1793896736442.jpg',
     specs: {
       capacity: '44 Tonelades (33 Palets)',
       range: '820 km (Megawatt Charging)',
@@ -43,7 +43,7 @@ const FLEET_DATA: FleetVehicle[] = [
     name: 'CyberLogic Urban Pod',
     category: 'Furgoneta Urbana',
     tagline: 'Mobilitat urbana capil·lar d’alta eficiència per a centres històrics i zones ZBE',
-    image: '/src/assets/images/fleet_urban_van_1793896736916.jpg',
+    image: '/assets/images/fleet_urban_van_1793896736916.jpg',
     specs: {
       capacity: '1.800 kg / 12 m³ de volum',
       range: '380 km urbans',
@@ -63,7 +63,7 @@ const FLEET_DATA: FleetVehicle[] = [
     name: 'Aether Cargo Drone V4',
     category: 'Dron de Càrrega',
     tagline: 'Vol autònom d’emergència per a mostres biomèdiques i recanvis industrials crítics',
-    image: '/src/assets/images/fleet_cargo_drone_1793896737464.jpg',
+    image: '/assets/images/fleet_cargo_drone_1793896737464.jpg',
     specs: {
       capacity: '120 kg de càrrega neta',
       range: '160 km d’abast de vol',

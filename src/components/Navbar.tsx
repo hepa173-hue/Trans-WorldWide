@@ -33,6 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Serveis', tab: 'serveis' },
     { label: 'Flota', tab: 'flota' },
     { label: 'Rutes', tab: 'rutes' },
+    { label: 'Seguiment', tab: 'tracking' },
     { label: 'Qui Som', tab: 'qui-som' },
     { label: 'Blog', tab: 'blog' },
     { label: 'FAQs', tab: 'faqs' },
@@ -61,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div className="relative w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-500/15 via-blue-600/10 to-transparent border border-cyan-400/30 group-hover:border-cyan-400/80 p-1 transition-all duration-300 shadow-sm group-hover:shadow-cyan-500/20">
               <img
-                src="/src/assets/images/logo_icon_only.png"
+                src="/assets/images/logo_icon_only.png"
                 alt="Trans Worldwide Logo Oficial"
                 className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(6,182,212,0.5)] transform group-hover:scale-105 transition-transform"
               />

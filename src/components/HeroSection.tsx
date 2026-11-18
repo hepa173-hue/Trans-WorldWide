@@ -12,7 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
       {/* Background Hero Image with Measured Gradient Scrim for WCAG AA compliance */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img
-          src="/src/assets/images/highway_truck_clean.jpg"
+          src="/assets/images/highway_truck_clean.jpg"
           alt="Camió de flota pesant Trans Worldwide en ruta d’alta eficiència"
           className="w-full h-full object-cover object-center opacity-40 scale-105 transform motion-safe:transition-transform motion-safe:duration-1000"
           referrerPolicy="no-referrer"
@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
             <div className="inline-flex items-center gap-3.5 mb-6 p-1.5 pr-4 rounded-full bg-white/5 border border-cyan-400/30 backdrop-blur-md">
               <div className="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center p-1">
                 <img
-                  src="/src/assets/images/logo_icon_only.png"
+                  src="/assets/images/logo_icon_only.png"
                   alt="Trans Worldwide Logo"
                   className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(6,182,212,0.6)]"
                 />
@@ -89,7 +89,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
 
               <div className="relative rounded-xl overflow-hidden aspect-[16/10] border border-white/10">
                 <img
-                  src="/src/assets/images/fleet_clean.jpg"
+                  src="/assets/images/fleet_clean.jpg"
                   alt="Terminal de Flota Connectada"
                   className="w-full h-full object-cover"
                 />

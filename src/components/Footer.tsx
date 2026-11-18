@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
             <div className="flex items-center gap-3 text-white">
               <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center p-1 shadow-sm">
                 <img
-                  src="/src/assets/images/logo_icon_only.png"
+                  src="/assets/images/logo_icon_only.png"
                   alt="Trans Worldwide Logo"
                   className="w-full h-full object-contain filter drop-shadow-[0_2px_6px_rgba(6,182,212,0.4)]"
                 />
@@ -93,6 +93,15 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
                   className="hover:text-cyan-300 transition-colors text-left cursor-pointer"
                 >
                   Rutes & Mapa
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onSelectTab('tracking')}
+                  className="hover:text-cyan-300 transition-colors text-left cursor-pointer"
+                >
+                  Seguiment d’Enviaments
                 </button>
               </li>
               <li>

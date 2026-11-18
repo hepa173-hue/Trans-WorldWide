@@ -13,6 +13,7 @@ import { FleetShowcase } from './components/FleetShowcase';
 import { GlobalRoutes } from './components/GlobalRoutes';
 import { FaqSection } from './components/FaqSection';
 import { TrackingSection } from './components/TrackingSection';
+import TrackingPage from './app/tracking/page';
 import { AboutSection } from './components/AboutSection';
 import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
@@ -29,6 +30,7 @@ import {
   LayoutGrid,
   Truck,
   Globe2,
+  Search,
   Info,
   Newspaper,
   HelpCircle,
@@ -110,6 +112,11 @@ export default function App() {
       subtitle: 'Mapa satel·lital interactiu amb corredors a Europa, Àsia i Amèrica',
       icon: Globe2,
     },
+    tracking: {
+      title: 'Seguiment',
+      subtitle: 'Localitza el teu enviament en temps real connectat a la base de dades',
+      icon: Search,
+    },
     'qui-som': {
       title: 'Qui Som',
       subtitle: 'Missió, valors corporatius, seu central a Barcelona i certificacions ISO',
@@ -137,6 +144,7 @@ export default function App() {
     'serveis',
     'flota',
     'rutes',
+    'tracking',
     'qui-som',
     'blog',
     'faqs',
@@ -276,6 +284,14 @@ export default function App() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => handleSelectTab('tracking')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-400/30 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      <Search className="w-3.5 h-3.5" />
+                      <span>Seguiment d’Enviaments</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => handleSelectTab('qui-som')}
                       className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                         isLightMode
@@ -360,7 +376,14 @@ export default function App() {
             </div>
           )}
 
-          {/* PESTANYA 5: QUI SOM */}
+          {/* PESTANYA 5: SEGUIMENT D'ENVIAMENTS (SHEETDB) */}
+          {activeTab === 'tracking' && (
+            <div className="py-2">
+              <TrackingPage />
+            </div>
+          )}
+
+          {/* PESTANYA 6: QUI SOM */}
           {activeTab === 'qui-som' && (
             <div className="py-2">
               <AboutSection />

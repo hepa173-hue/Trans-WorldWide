@@ -7,7 +7,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     subtitle: 'Corredors intercontinentals aeri i marítim d’alta precisió',
     category: 'Corredors Globals',
     description: 'Connexions intercontinentals optimitzades mitjançant rutes predictives i vaixells de propulsió assistida de baix impacte ambiental.',
-    image: '/src/assets/images/service_international_1793290953732.jpg',
+    image: '/assets/images/service_international_1793290953732.jpg',
     specs: [
       { label: 'Abast', value: '140+ Països connectats' },
       { label: 'Modalitat', value: 'Multimodal Aeri & Marítim' },
@@ -33,7 +33,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     subtitle: 'Xarxa troncal peninsular amb flota pesada d’emissió zero',
     category: 'Xarxa Troncal',
     description: 'Xarxa troncal de transport pesant d’emissió zero i plataformes logístiques automatitzades per a lliuraments en 24 hores.',
-    image: '/src/assets/images/highway_truck_clean.jpg',
+    image: '/assets/images/highway_truck_clean.jpg',
     specs: [
       { label: 'Cobertura', value: '100% Península i Illes' },
       { label: 'Temps de Trànsit', value: 'Menys de 24 hores' },
@@ -59,7 +59,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     subtitle: 'Micro-hubs urbans i pods elèctrics silenciosos d’emissió zero',
     category: 'Mobilitat Urbana',
     description: 'Micro-hubs urbans d’alta densitat i pods elèctrics silenciosos per a una distribució capil·lar sense emissions ni congestió.',
-    image: '/src/assets/images/service_last_mile_1793290954103.jpg',
+    image: '/assets/images/service_last_mile_1793290954103.jpg',
     specs: [
       { label: 'Format de Vehicle', value: 'Urban Pods Elèctrics' },
       { label: 'Nivell Acústic', value: 'Silenciós (< 42 dB)' },
@@ -89,7 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '4 min de lectura',
     category: 'Innovació Naval',
     summary: 'Com l’adopció de veles rígides de fibra de carboni i els combustibles sintètics estan reduint dràsticament l’empremta de carboni en rutes transoceàniques.',
-    image: '/src/assets/images/service_international_1793290953732.jpg',
+    image: '/assets/images/service_international_1793290953732.jpg',
     content: [
       'El transport marítim representa més del 80% del comerç mundial per volum. Durant dècades, ha estat un dels sectors més difícils de descarbonitzar. A Trans Worldwide, hem implementat la primera flota de vaixells híbrids amb propulsió assistida per vent automatitzat.',
       'Gràcies a l’anàlisi de corrents meteorològics en temps real mitjançant models d’IA marina, els nostres vaixells ajusten la trajectòria per aprofitar de manera òptima la dinàmica dels vents, aconseguint un estalvi acumulat de combustible de fins al 34% en trajectes atlàntics.',
@@ -103,7 +103,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '3 min de lectura',
     category: 'Logística Urbana',
     summary: 'L’arquitectura de distribució descentralitzada permet als vehicles d’última milla operar amb zero emissions i una precisió sense precedents.',
-    image: '/src/assets/images/service_last_mile_1793290954103.jpg',
+    image: '/assets/images/service_last_mile_1793290954103.jpg',
     content: [
       'Les ciutats modernes exigeixen solucions silencioses i respectuoses amb l’espai públic. El model tradicional de grans camions entrant al centre urbà ha quedat definitivament obsolet.',
       'Trans Worldwide ha dissenyat una xarxa de micro-hubs automatitzats situats en punts neuràlgics estratègics. Des d’aquests nodes, la càrrega es transfereix en minuts a petits pods elèctrics d’alta eficiència.',
@@ -117,7 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min de lectura',
     category: 'Tecnologia i Fred',
     summary: 'Protocols biomètrics i registres descentralitzats per garantir que cada dosi i producte crític mantingui les seves propietats invariades.',
-    image: '/src/assets/images/fleet_cargo_drone_1793896737464.jpg',
+    image: '/assets/images/fleet_cargo_drone_1793896737464.jpg',
     content: [
       'Quan es transporten productes biomèdics i farmacèutics d’alt valor, un desplaçament d’un sol grau en la temperatura pot comprometre tota una tramesa. La resposta és la sensorització contínua.',
       'Cada contenidor de Trans Worldwide incorpora sensors d’alta freqüència que registren temperatura, humitat relativa, lluminositat i acceleració cinètica cada segon.',

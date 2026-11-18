@@ -16,7 +16,9 @@ export const ContactSection: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mljbrgyb';
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
 
@@ -36,18 +38,49 @@ export const ContactSection: React.FC = () => {
     }
 
     setLoading(true);
+    const generatedId = `TW-OP-${Math.floor(10000 + Math.random() * 90000)}`;
 
-    // Simulate real enterprise dispatch processing
-    setTimeout(() => {
-      const generatedId = `TW-OP-${Math.floor(10000 + Math.random() * 90000)}`;
-      setTicketId(generatedId);
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          nom: formData.name,
+          empresa: formData.company,
+          email: formData.email,
+          _replyto: formData.email,
+          servei: formData.serviceType,
+          consulta: formData.message,
+          expedient: generatedId,
+          _subject: `[Trans Worldwide] Nova consulta operativa: ${formData.company} (${formData.name}) - ${generatedId}`,
+        }),
+      });
+
+      if (response.ok) {
+        setTicketId(generatedId);
+        setSubmitted(true);
+      } else {
+        const errorData = await response.json().catch(() => null);
+        if (errorData && errorData.errors && errorData.errors.length > 0) {
+          const detail = errorData.errors.map((err: { message: string }) => err.message).join(', ');
+          setErrorMessage(`Error en transmetre la consulta: ${detail}`);
+        } else {
+          setErrorMessage('No s’ha pogut enviar el formulari a través de Formspree. Si us plau, torna-ho a provar en uns instants.');
+        }
+      }
+    } catch (err) {
+      setErrorMessage('Error de connexió a la xarxa en transmetre el formulari. Revisa la connexió a Internet o contacta directament amb el nostre equip.');
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-    }, 600);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrorMessage('');
     setFormData({
       name: '',
       company: '',
@@ -83,7 +116,7 @@ export const ContactSection: React.FC = () => {
                 <div className="relative rounded-xl overflow-hidden border border-slate-300 shadow-sm bg-slate-900 group">
                   <div className="aspect-[16/9] relative overflow-hidden">
                     <img
-                      src="/src/assets/images/headquarters_clean.jpg"
+                      src="/assets/images/headquarters_clean.jpg"
                       alt="Seu Corporativa Trans Worldwide a Barcelona"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       referrerPolicy="no-referrer"
@@ -168,15 +201,27 @@ export const ContactSection: React.FC = () => {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-2xl font-bold text-[#0A3D62]">
-                    Consulta Operativa Registrada
+                    Consulta Tramesa Correctament
                   </h3>
                   <p className="text-slate-600 max-w-md mx-auto text-sm leading-relaxed">
-                    Gràcies, <strong className="text-slate-900">{formData.name}</strong>. Hem generat l’expedient de seguiment corresponent per a <strong className="text-slate-900">{formData.company}</strong>. El teu gestor s’hi posarà en contacte avui mateix.
+                    Gràcies, <strong className="text-slate-900">{formData.name}</strong>. La teva sol·licitud per a <strong className="text-slate-900">{formData.company}</strong> s’ha enviat a la nostra bústia operativa mitjançant Formspree. Ens posarem en contacte amb tu al correu <strong className="text-slate-900">{formData.email}</strong> en menys de 2 hores laborables.
                   </p>
 
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg max-w-xs mx-auto">
-                    <span className="text-xs text-slate-500 uppercase tracking-wider block">Identificador de Sol·licitud</span>
-                    <span className="text-lg font-mono font-bold text-[#0A3D62]">{ticketId}</span>
+                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg max-w-sm mx-auto text-left space-y-2">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                      <span className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold">Identificador</span>
+                      <span className="text-sm font-mono font-bold text-[#0A3D62]">{ticketId}</span>
+                    </div>
+                    <div className="text-xs text-slate-600 space-y-1">
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Servei seleccionat:</span>
+                        <span className="font-medium text-slate-900">{formData.serviceType}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Estat d’enviament:</span>
+                        <span className="font-semibold text-emerald-600">Rebut al servidor</span>
+                      </div>
+                    </div>
                   </div>
 
                   <button
@@ -187,14 +232,28 @@ export const ContactSection: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="border-b border-slate-200 pb-4 mb-2">
-                    <h3 className="text-xl font-bold text-[#0A3D62]">
-                      Sol·licitud de Consulta Operativa
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1">
-                      Emplena les dades per rebre assessorament personalitzat i proposta de rutes.
-                    </p>
+                <form
+                  action={FORMSPREE_ENDPOINT}
+                  method="POST"
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
+                  {/* Honeypot field for anti-spam */}
+                  <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
+
+                  <div className="border-b border-slate-200 pb-4 mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                      <h3 className="text-xl font-bold text-[#0A3D62]">
+                        Sol·licitud de Consulta Operativa
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Enviament directe al departament d'operacions (Formspree connectat).
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Canal Formspree Actiu
+                    </span>
                   </div>
 
                   {errorMessage && (
@@ -210,6 +269,7 @@ export const ContactSection: React.FC = () => {
                       </label>
                       <input
                         type="text"
+                        name="name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Ex: Marta Font"
@@ -224,6 +284,7 @@ export const ContactSection: React.FC = () => {
                       </label>
                       <input
                         type="text"
+                        name="company"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         placeholder="Ex: PharmaTech Global"
@@ -240,6 +301,7 @@ export const ContactSection: React.FC = () => {
                       </label>
                       <input
                         type="email"
+                        name="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="marta.font@empresa.com"
@@ -253,6 +315,7 @@ export const ContactSection: React.FC = () => {
                         Àmbit d’Interès Operatiu
                       </label>
                       <select
+                        name="serviceType"
                         value={formData.serviceType}
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
                         className="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A3D62] focus:bg-white text-slate-900 transition-colors"
@@ -272,6 +335,7 @@ export const ContactSection: React.FC = () => {
                     </label>
                     <textarea
                       rows={4}
+                      name="message"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Indica el volum aproximat, freqüència d'enviaments, requeriments tèrmics o rutes requerides..."
@@ -284,6 +348,7 @@ export const ContactSection: React.FC = () => {
                     <input
                       type="checkbox"
                       id="consent"
+                      name="consent"
                       checked={formData.consent}
                       onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
                       className="mt-1 w-4 h-4 rounded border-slate-300 text-[#0A3D62] focus:ring-[#0A3D62]"
@@ -301,7 +366,7 @@ export const ContactSection: React.FC = () => {
                       className="w-full group inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#0A3D62] hover:bg-[#07243a] rounded-lg transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer disabled:opacity-75"
                     >
                       {loading ? (
-                        <span>Tramitant Expedient...</span>
+                        <span>Enviant a Formspree...</span>
                       ) : (
                         <>
                           <span>Enviar Consulta Operativa</span>
