@@ -1,12 +1,232 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { Language } from '../types';
+
+const CONTACT_COPY: Record<
+  Language,
+  {
+    eyebrow1: string;
+    eyebrow2: string;
+    title: string;
+    intro: string;
+    hqTag: string;
+    hqLoc: string;
+    addressLabel: string;
+    addressLine2: string;
+    phoneLabel: string;
+    phoneSub: string;
+    emailLabel: string;
+    emailSub: string;
+    hoursLabel: string;
+    hoursMain: string;
+    hoursSub: string;
+    nifLabel: string;
+    successTitle: string;
+    successBody1: string;
+    successBody2: string;
+    successBody3: string;
+    successBody4: string;
+    ticketLabel: string;
+    selectedServiceLabel: string;
+    statusLabel: string;
+    statusValue: string;
+    anotherBtn: string;
+    formTitle: string;
+    formSub: string;
+    channelActive: string;
+    errRequired: string;
+    errEmail: string;
+    errConsent: string;
+    errServer: string;
+    errNetwork: string;
+    labelName: string;
+    phName: string;
+    labelCompany: string;
+    phCompany: string;
+    labelEmail: string;
+    labelService: string;
+    services: string[];
+    labelMessage: string;
+    phMessage: string;
+    consentText: string;
+    sending: string;
+    submitBtn: string;
+  }
+> = {
+  ca: {
+    eyebrow1: 'Centre Operatiu Global',
+    eyebrow2: 'Contacte Directe',
+    title: 'Parlem sobre la teva operativa logística',
+    intro: 'El nostre equip d’enginyeria de rutes i consultoria operativa respon en menys de 2 hores laborables a qualsevol sol·licitud corporativa.',
+    hqTag: 'Seu Central',
+    hqLoc: 'Edifici Nexus B · Zona Franca Barcelona',
+    addressLabel: 'Adreça Central',
+    addressLine2: 'Edifici Nexus B, 08039 Barcelona (Zona Franca)',
+    phoneLabel: 'Atenció Telefònica',
+    phoneSub: 'Línia directa d’operacions i despatx urgent',
+    emailLabel: 'Correu Corporatiu',
+    emailSub: 'Atenció a clients B2B i cotitzacions',
+    hoursLabel: 'Horari Operatiu',
+    hoursMain: 'Dilluns a Divendres, 08:00 – 19:30 CET',
+    hoursSub: 'Suport de monitoratge de càrrega actiu 24/7',
+    nifLabel: 'Trans Worldwide S.A. · NIF Fictici: A-08992144',
+    successTitle: 'Consulta Tramesa Correctament',
+    successBody1: 'Gràcies,',
+    successBody2: 'La teva sol·licitud per a',
+    successBody3: 's’ha enviat a la nostra bústia operativa mitjançant Formspree. Ens posarem en contacte al correu',
+    successBody4: 'en menys de 2 hores laborables.',
+    ticketLabel: 'Identificador',
+    selectedServiceLabel: 'Servei seleccionat:',
+    statusLabel: 'Estat d’enviament:',
+    statusValue: 'Rebut al servidor',
+    anotherBtn: 'Enviar una altra consulta',
+    formTitle: 'Sol·licitud de Consulta Operativa',
+    formSub: "Enviament directe al departament d'operacions (Formspree connectat).",
+    channelActive: 'Canal Formspree Actiu',
+    errRequired: 'Si us plau, omple tots els camps obligatoris del formulari.',
+    errEmail: 'Si us plau, introdueix una adreça de correu electrònic corporativa vàlida.',
+    errConsent: 'Cal acceptar la política de tractament de dades per a tràmits operatius.',
+    errServer: 'No s’ha pogut enviar el formulari a través de Formspree. Torna-ho a provar en uns instants.',
+    errNetwork: 'Error de connexió a la xarxa en transmetre el formulari.',
+    labelName: 'Nom i Cognoms *',
+    phName: 'Ex: Marta Font',
+    labelCompany: 'Empresa / Organització *',
+    phCompany: 'Ex: PharmaTech Global',
+    labelEmail: 'Correu Electrònic Corporatiu *',
+    labelService: 'Àmbit d’Interès Operatiu',
+    services: [
+      'Transport Internacional',
+      'Distribució Nacional',
+      'Logística d’Última Milla',
+      'Gestió de Cadena de Fred',
+      'Auditoria de Flota Sostenible',
+    ],
+    labelMessage: 'Consulta Operativa / Detalls de Càrrega *',
+    phMessage: "Indica el volum aproximat, freqüència d'enviaments, requeriments tèrmics o rutes requerides...",
+    consentText: 'Accepto el tractament de dades amb finalitat de gestió operativa i enviament de la proposta de serveis de Trans Worldwide.',
+    sending: 'Enviant a Formspree...',
+    submitBtn: 'Enviar Consulta Operativa',
+  },
+  es: {
+    eyebrow1: 'Centro Operativo Global',
+    eyebrow2: 'Contacto Directo',
+    title: 'Hablemos sobre tu operativa logística',
+    intro: 'Nuestro equipo de ingeniería de rutas y consultoría operativa responde en menos de 2 horas laborables a cualquier solicitud corporativa.',
+    hqTag: 'Sede Central',
+    hqLoc: 'Edificio Nexus B · Zona Franca Barcelona',
+    addressLabel: 'Dirección Central',
+    addressLine2: 'Edificio Nexus B, 08039 Barcelona (Zona Franca)',
+    phoneLabel: 'Atención Telefónica',
+    phoneSub: 'Línea directa de operaciones y despacho urgente',
+    emailLabel: 'Correo Corporativo',
+    emailSub: 'Atención a clientes B2B y cotizaciones',
+    hoursLabel: 'Horario Operativo',
+    hoursMain: 'Lunes a Viernes, 08:00 – 19:30 CET',
+    hoursSub: 'Soporte de monitorización de carga activo 24/7',
+    nifLabel: 'Trans Worldwide S.A. · NIF Ficticio: A-08992144',
+    successTitle: 'Consulta Enviada Correctamente',
+    successBody1: 'Gracias,',
+    successBody2: 'Tu solicitud para',
+    successBody3: 'se ha enviado a nuestro buzón operativo mediante Formspree. Contactaremos contigo al correo',
+    successBody4: 'en menos de 2 horas laborables.',
+    ticketLabel: 'Identificador',
+    selectedServiceLabel: 'Servicio seleccionado:',
+    statusLabel: 'Estado de envío:',
+    statusValue: 'Recibido en servidor',
+    anotherBtn: 'Enviar otra consulta',
+    formTitle: 'Solicitud de Consulta Operativa',
+    formSub: 'Envío directo al departamento de operaciones (Formspree conectado).',
+    channelActive: 'Canal Formspree Activo',
+    errRequired: 'Por favor, completa todos los campos obligatorios del formulario.',
+    errEmail: 'Por favor, introduce una dirección de correo electrónico corporativa válida.',
+    errConsent: 'Es necesario aceptar la política de tratamiento de datos para trámites operativos.',
+    errServer: 'No se ha podido enviar el formulario a través de Formspree. Inténtalo de nuevo en unos instantes.',
+    errNetwork: 'Error de conexión de red al transmitir el formulario.',
+    labelName: 'Nombre y Apellidos *',
+    phName: 'Ej: Marta Font',
+    labelCompany: 'Empresa / Organización *',
+    phCompany: 'Ej: PharmaTech Global',
+    labelEmail: 'Correo Electrónico Corporativo *',
+    labelService: 'Ámbito de Interés Operativo',
+    services: [
+      'Transporte Internacional',
+      'Distribución Nacional',
+      'Logística de Última Milla',
+      'Gestión de Cadena de Frío',
+      'Auditoría de Flota Sostenible',
+    ],
+    labelMessage: 'Consulta Operativa / Detalles de Carga *',
+    phMessage: 'Indica volumen aproximado, frecuencia de envíos, requerimientos térmicos o rutas solicitadas...',
+    consentText: 'Acepto el tratamiento de datos para gestión operativa y envío de la propuesta de servicios de Trans Worldwide.',
+    sending: 'Enviando a Formspree...',
+    submitBtn: 'Enviar Consulta Operativa',
+  },
+  en: {
+    eyebrow1: 'Global Operations Center',
+    eyebrow2: 'Direct Contact',
+    title: 'Discuss your logistics operations',
+    intro: 'Our route engineering and operations consulting team responds within 2 business hours to all corporate inquiries.',
+    hqTag: 'Headquarters',
+    hqLoc: 'Nexus B Building · Zona Franca Barcelona',
+    addressLabel: 'Corporate Address',
+    addressLine2: 'Nexus B Building, 08039 Barcelona (Zona Franca)',
+    phoneLabel: 'Operations Desk',
+    phoneSub: 'Direct operations & priority dispatch line',
+    emailLabel: 'Corporate Email',
+    emailSub: 'B2B client desk & freight quotes',
+    hoursLabel: 'Operating Hours',
+    hoursMain: 'Monday to Friday, 08:00 – 19:30 CET',
+    hoursSub: '24/7 live cargo monitoring & telemetry support',
+    nifLabel: 'Trans Worldwide S.A. · Fictional Tax ID: A-08992144',
+    successTitle: 'Inquiry Sent Successfully',
+    successBody1: 'Thank you,',
+    successBody2: 'Your inquiry for',
+    successBody3: 'has been transmitted to our operations desk via Formspree. Our team will reach out to',
+    successBody4: 'within 2 business hours.',
+    ticketLabel: 'Reference ID',
+    selectedServiceLabel: 'Selected service:',
+    statusLabel: 'Transmission status:',
+    statusValue: 'Received on server',
+    anotherBtn: 'Send another inquiry',
+    formTitle: 'Operational Inquiry Request',
+    formSub: 'Direct submission to our operations desk (Formspree connected).',
+    channelActive: 'Formspree Channel Active',
+    errRequired: 'Please complete all required form fields.',
+    errEmail: 'Please enter a valid corporate email address.',
+    errConsent: 'You must accept data processing terms to submit an operational request.',
+    errServer: 'Unable to submit via Formspree right now. Please try again shortly.',
+    errNetwork: 'Network connection error while submitting the form.',
+    labelName: 'Full Name *',
+    phName: 'e.g. Marta Font',
+    labelCompany: 'Company / Organization *',
+    phCompany: 'e.g. PharmaTech Global',
+    labelEmail: 'Corporate Email *',
+    labelService: 'Operational Area of Interest',
+    services: [
+      'International Freight',
+      'National Distribution',
+      'Last-Mile Logistics',
+      'Cold-Chain Management',
+      'Sustainable Fleet Audit',
+    ],
+    labelMessage: 'Operational Inquiry / Cargo Details *',
+    phMessage: 'Specify approximate volume, shipment frequency, thermal requirements, or target corridors...',
+    consentText: 'I consent to data processing for operational coordination and receiving a service proposal from Trans Worldwide.',
+    sending: 'Sending via Formspree...',
+    submitBtn: 'Submit Operational Inquiry',
+  },
+};
 
 export const ContactSection: React.FC = () => {
+  const { language } = useLanguage();
+  const t = CONTACT_COPY[language];
+
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     email: '',
-    serviceType: 'Transport Internacional',
+    serviceType: t.services[0],
     message: '',
     consent: false,
   });
@@ -16,6 +236,12 @@ export const ContactSection: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
+  useEffect(() => {
+    if (!submitted) {
+      setFormData((prev) => ({ ...prev, serviceType: t.services[0] }));
+    }
+  }, [language]);
+
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mljbrgyb';
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -23,17 +249,17 @@ export const ContactSection: React.FC = () => {
     setErrorMessage('');
 
     if (!formData.name.trim() || !formData.company.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setErrorMessage('Si us plau, omple tots els camps obligatoris del formulari.');
+      setErrorMessage(t.errRequired);
       return;
     }
 
-    if (!formData.email.includes('@') || !formData.email.includes('.')) {
-      setErrorMessage('Si us plau, introdueix una adreça de correu electrònic corporativa vàlida.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setErrorMessage(t.errEmail);
       return;
     }
 
     if (!formData.consent) {
-      setErrorMessage('Cal acceptar la política de tractament de dades per a tràmits operatius.');
+      setErrorMessage(t.errConsent);
       return;
     }
 
@@ -55,6 +281,7 @@ export const ContactSection: React.FC = () => {
           servei: formData.serviceType,
           consulta: formData.message,
           expedient: generatedId,
+          idioma: language,
           _subject: `[Trans Worldwide] Nova consulta operativa: ${formData.company} (${formData.name}) - ${generatedId}`,
         }),
       });
@@ -66,13 +293,13 @@ export const ContactSection: React.FC = () => {
         const errorData = await response.json().catch(() => null);
         if (errorData && errorData.errors && errorData.errors.length > 0) {
           const detail = errorData.errors.map((err: { message: string }) => err.message).join(', ');
-          setErrorMessage(`Error en transmetre la consulta: ${detail}`);
+          setErrorMessage(`${t.errServer} (${detail})`);
         } else {
-          setErrorMessage('No s’ha pogut enviar el formulari a través de Formspree. Si us plau, torna-ho a provar en uns instants.');
+          setErrorMessage(t.errServer);
         }
       }
-    } catch (err) {
-      setErrorMessage('Error de connexió a la xarxa en transmetre el formulari. Revisa la connexió a Internet o contacta directament amb el nostre equip.');
+    } catch {
+      setErrorMessage(t.errNetwork);
     } finally {
       setLoading(false);
     }
@@ -85,150 +312,151 @@ export const ContactSection: React.FC = () => {
       name: '',
       company: '',
       email: '',
-      serviceType: 'Transport Internacional',
+      serviceType: t.services[0],
       message: '',
       consent: false,
     });
   };
 
   return (
-    <section id="contacte" className="py-24 bg-[#ECECEC] text-[#2C3E50] relative">
+    <section id="contacte" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Column: Office Data & Corporate Contact Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-[#0A3D62] uppercase mb-3">
-                <span>Centre Operatiu Global</span>
+              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
+                <span>{t.eyebrow1}</span>
                 <span aria-hidden="true">·</span>
-                <span>Contacte Directe</span>
+                <span>{t.eyebrow2}</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0A3D62] mb-6">
-                Parlem sobre la teva operativa logística
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F2942] mb-6">
+                {t.title}
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-8">
-                El nostre equip d’enginyeria de rutes i consultoria operativa respon en menys de 2 hores laborables a qualsevol sol·licitud corporativa.
+              <p className="text-[#2B4C6B] leading-relaxed mb-8">
+                {t.intro}
               </p>
 
-              {/* Office Information Cards */}
+              {/* Office Information Cards in Very Light Green */}
               <div className="space-y-4">
-                {/* Visual Headquarters Building Card */}
-                <div className="relative rounded-xl overflow-hidden border border-slate-300 shadow-sm bg-slate-900 group">
+                <div className="relative rounded-xl overflow-hidden border border-[#9BE0B8] shadow-sm bg-[#0F2942] group">
                   <div className="aspect-[16/9] relative overflow-hidden">
                     <img
                       src="/assets/images/headquarters_clean.jpg"
-                      alt="Seu Corporativa Trans Worldwide a Barcelona"
+                      alt={t.hqLoc}
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A3D62]/90 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-transparent" />
                     <div className="absolute bottom-3 left-4 right-4 text-white">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-300 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded border border-white/10 inline-block mb-1">
-                        Seu Central
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-white bg-[#D9027D] px-2 py-0.5 rounded inline-block mb-1">
+                        {t.hqTag}
                       </span>
                       <p className="text-xs font-semibold text-white">
-                        Edifici Nexus B · Zona Franca Barcelona
+                        {t.hqLoc}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-300 shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#0A3D62]/5 text-[#0A3D62] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Adreça Central</h3>
-                    <p className="text-sm font-semibold text-[#0A3D62] mt-0.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6B]">{t.addressLabel}</h3>
+                    <p className="text-sm font-bold text-[#0F2942] mt-0.5">
                       Passeig de la Innovació Logística, 42
                     </p>
-                    <p className="text-xs text-slate-600">Edifici Nexus B, 08039 Barcelona (Zona Franca)</p>
+                    <p className="text-xs text-[#2B4C6B]">{t.addressLine2}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-300 shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#0A3D62]/5 text-[#0A3D62] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Atenció Telefònica</h3>
-                    <p className="text-sm font-semibold text-[#0A3D62] mt-0.5 font-mono">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6B]">{t.phoneLabel}</h3>
+                    <p className="text-sm font-bold text-[#0F2942] mt-0.5 font-mono">
                       +34 930 845 200 / +34 902 440 220
                     </p>
-                    <p className="text-xs text-slate-600">Línia directa d’operacions i despatx urgent</p>
+                    <p className="text-xs text-[#2B4C6B]">{t.phoneSub}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-300 shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#0A3D62]/5 text-[#0A3D62] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Correu Corporatiu</h3>
-                    <p className="text-sm font-semibold text-[#0A3D62] mt-0.5 font-mono">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6B]">{t.emailLabel}</h3>
+                    <p className="text-sm font-bold text-[#0F2942] mt-0.5 font-mono">
                       contacte@transworldwide-logistics.com
                     </p>
-                    <p className="text-xs text-slate-600">Atenció a clients B2B i cotitzacions</p>
+                    <p className="text-xs text-[#2B4C6B]">{t.emailSub}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-300 shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#0A3D62]/5 text-[#0A3D62] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Horari Operatiu</h3>
-                    <p className="text-sm font-semibold text-[#0A3D62] mt-0.5">
-                      Dilluns a Divendres, 08:00 – 19:30 CET
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#2B4C6B]">{t.hoursLabel}</h3>
+                    <p className="text-sm font-bold text-[#0F2942] mt-0.5">
+                      {t.hoursMain}
                     </p>
-                    <p className="text-xs text-slate-600">Suport de monitoratge de càrrega actiu 24/7</p>
+                    <p className="text-xs text-[#2B4C6B]">{t.hoursSub}</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-300 text-xs text-slate-500">
-              <span className="font-semibold text-[#0A3D62]">Trans Worldwide S.A.</span> · NIF Fictici: A-08992144
+            <div className="mt-8 pt-6 border-t border-[#8EC5EC] text-xs text-[#2B4C6B]">
+              <span className="font-bold text-[#0F2942]">{t.nifLabel}</span>
             </div>
           </div>
 
-          {/* Right Column: Premium Contact Form */}
+          {/* Right Column: Premium Contact Form in Very Light Green */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl p-8 sm:p-10 border border-slate-300 shadow-xl">
+            <div className="bg-[#E7FAEE] rounded-2xl p-8 sm:p-10 border border-[#9BE0B8] shadow-xl">
               {submitted ? (
                 <div className="py-12 text-center space-y-5 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-[#DCF7E6] border border-[#9BE0B8] text-[#15803D] flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-[#0A3D62]">
-                    Consulta Tramesa Correctament
+                  <h3 className="text-2xl font-bold text-[#0F2942]">
+                    {t.successTitle}
                   </h3>
-                  <p className="text-slate-600 max-w-md mx-auto text-sm leading-relaxed">
-                    Gràcies, <strong className="text-slate-900">{formData.name}</strong>. La teva sol·licitud per a <strong className="text-slate-900">{formData.company}</strong> s’ha enviat a la nostra bústia operativa mitjançant Formspree. Ens posarem en contacte amb tu al correu <strong className="text-slate-900">{formData.email}</strong> en menys de 2 hores laborables.
+                  <p className="text-[#2B4C6B] max-w-md mx-auto text-sm leading-relaxed">
+                    {t.successBody1} <strong className="text-[#0F2942]">{formData.name}</strong>. {t.successBody2}{' '}
+                    <strong className="text-[#0F2942]">{formData.company}</strong> {t.successBody3}{' '}
+                    <strong className="text-[#0F2942]">{formData.email}</strong> {t.successBody4}
                   </p>
 
-                  <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg max-w-sm mx-auto text-left space-y-2">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-                      <span className="text-[11px] text-slate-500 uppercase tracking-wider font-semibold">Identificador</span>
-                      <span className="text-sm font-mono font-bold text-[#0A3D62]">{ticketId}</span>
+                  <div className="p-4 bg-[#CBE6FA] border border-[#8EC5EC] rounded-lg max-w-sm mx-auto text-left space-y-2">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#8EC5EC]">
+                      <span className="text-[11px] text-[#2B4C6B] uppercase tracking-wider font-bold">{t.ticketLabel}</span>
+                      <span className="text-sm font-mono font-bold text-[#0F2942]">{ticketId}</span>
                     </div>
-                    <div className="text-xs text-slate-600 space-y-1">
+                    <div className="text-xs text-[#2B4C6B] space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Servei seleccionat:</span>
-                        <span className="font-medium text-slate-900">{formData.serviceType}</span>
+                        <span>{t.selectedServiceLabel}</span>
+                        <span className="font-bold text-[#0F2942]">{formData.serviceType}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Estat d’enviament:</span>
-                        <span className="font-semibold text-emerald-600">Rebut al servidor</span>
+                        <span>{t.statusLabel}</span>
+                        <span className="font-bold text-[#15803D]">{t.statusValue}</span>
                       </div>
                     </div>
                   </div>
 
                   <button
                     onClick={handleReset}
-                    className="mt-6 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-[#0A3D62] hover:bg-[#072841] rounded-md transition-colors cursor-pointer"
+                    className="mt-6 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-md transition-colors cursor-pointer shadow-md"
                   >
-                    Enviar una altra consulta
+                    {t.anotherBtn}
                   </button>
                 </div>
               ) : (
@@ -238,57 +466,56 @@ export const ContactSection: React.FC = () => {
                   onSubmit={handleSubmit}
                   className="space-y-5"
                 >
-                  {/* Honeypot field for anti-spam */}
                   <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 
-                  <div className="border-b border-slate-200 pb-4 mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div className="border-b border-[#9BE0B8] pb-4 mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div>
-                      <h3 className="text-xl font-bold text-[#0A3D62]">
-                        Sol·licitud de Consulta Operativa
+                      <h3 className="text-xl font-bold text-[#0F2942]">
+                        {t.formTitle}
                       </h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
-                        Enviament directe al departament d'operacions (Formspree connectat).
+                      <p className="text-xs text-[#2B4C6B] mt-0.5">
+                        {t.formSub}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#CBE6FA] text-[#0F2942] border border-[#8EC5EC] self-start sm:self-auto">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Canal Formspree Actiu
+                      {t.channelActive}
                     </span>
                   </div>
 
                   {errorMessage && (
-                    <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-md">
+                    <div className="p-3 bg-rose-50 border border-rose-300 text-rose-800 text-xs rounded-md font-medium">
                       {errorMessage}
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Nom i Cognoms *
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                        {t.labelName}
                       </label>
                       <input
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Ex: Marta Font"
-                        className="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A3D62] focus:bg-white text-slate-900 transition-colors"
+                        placeholder={t.phName}
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Empresa / Organització *
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                        {t.labelCompany}
                       </label>
                       <input
                         type="text"
                         name="company"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        placeholder="Ex: PharmaTech Global"
-                        className="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A3D62] focus:bg-white text-slate-900 transition-colors"
+                        placeholder={t.phCompany}
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                         required
                       />
                     </div>
@@ -296,8 +523,8 @@ export const ContactSection: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Correu Electrònic Corporatiu *
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                        {t.labelEmail}
                       </label>
                       <input
                         type="email"
@@ -305,41 +532,41 @@ export const ContactSection: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="marta.font@empresa.com"
-                        className="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A3D62] focus:bg-white text-slate-900 transition-colors"
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Àmbit d’Interès Operatiu
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                        {t.labelService}
                       </label>
                       <select
                         name="serviceType"
                         value={formData.serviceType}
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A3D62] focus:bg-white text-slate-900 transition-colors"
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                       >
-                        <option value="Transport Internacional">Transport Internacional</option>
-                        <option value="Distribució Nacional">Distribució Nacional</option>
-                        <option value="Logística d’Última Milla">Logística d’Última Milla</option>
-                        <option value="Gestió de Cadena de Fred">Gestió de Cadena de Fred</option>
-                        <option value="Auditoria de Flota Sostenible">Auditoria de Flota Sostenible</option>
+                        {t.services.map((srv) => (
+                          <option key={srv} value={srv}>
+                            {srv}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                      Consulta Operativa / Detalls de Càrrega *
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                      {t.labelMessage}
                     </label>
                     <textarea
                       rows={4}
                       name="message"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Indica el volum aproximat, freqüència d'enviaments, requeriments tèrmics o rutes requerides..."
-                      className="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0A3D62] focus:bg-white text-slate-900 transition-colors"
+                      placeholder={t.phMessage}
+                      className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                       required
                     />
                   </div>
@@ -351,11 +578,11 @@ export const ContactSection: React.FC = () => {
                       name="consent"
                       checked={formData.consent}
                       onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                      className="mt-1 w-4 h-4 rounded border-slate-300 text-[#0A3D62] focus:ring-[#0A3D62]"
+                      className="mt-1 w-4 h-4 rounded border-[#9BE0B8] text-[#D9027D] focus:ring-[#D9027D] accent-[#D9027D]"
                       required
                     />
-                    <label htmlFor="consent" className="text-xs text-slate-600 leading-normal">
-                      Accepto el tractament de dades amb finalitat de gestió operativa i enviament de la proposta de serveis de Trans Worldwide.
+                    <label htmlFor="consent" className="text-xs text-[#2B4C6B] leading-normal">
+                      {t.consentText}
                     </label>
                   </div>
 
@@ -363,14 +590,14 @@ export const ContactSection: React.FC = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full group inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#0A3D62] hover:bg-[#07243a] rounded-lg transition-all duration-200 shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer disabled:opacity-75"
+                      className="w-full group inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-all duration-200 shadow-lg shadow-[#D9027D]/30 active:scale-[0.99] cursor-pointer disabled:opacity-75"
                     >
                       {loading ? (
-                        <span>Enviant a Formspree...</span>
+                        <span>{t.sending}</span>
                       ) : (
                         <>
-                          <span>Enviar Consulta Operativa</span>
-                          <Send className="w-4 h-4 text-cyan-300 group-hover:translate-x-1 transition-transform" />
+                          <span>{t.submitBtn}</span>
+                          <Send className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
                         </>
                       )}
                     </button>

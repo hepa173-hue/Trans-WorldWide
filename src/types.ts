@@ -47,3 +47,5 @@ export interface TrackingData {
 }
 
 export type TabType = 'inici' | 'serveis' | 'flota' | 'rutes' | 'tracking' | 'qui-som' | 'blog' | 'faqs' | 'contacte';
+
+export type Language = 'ca' | 'es' | 'en';

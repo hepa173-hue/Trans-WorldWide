@@ -2,41 +2,47 @@
 
 @layer base {
   :root {
-    --bg-main: #051929;
-    --bg-surface: #071f33;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --border-color: rgba(255, 255, 255, 0.1);
+    --bg-main: #CBE6FA;
+    --bg-surface: #E7FAEE;
+    --text-primary: #0F2942;
+    --text-secondary: #2B4C6B;
+    --accent-magenta: #D9027D;
+    --border-color: rgba(15, 41, 66, 0.14);
   }
 
   html.light {
-    --bg-main: #f1f5f9;
-    --bg-surface: #ffffff;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --border-color: rgba(10, 61, 98, 0.15);
+    --bg-main: #D6ECFC;
+    --bg-surface: #ECFDF3;
+    --text-primary: #0F2942;
+    --text-secondary: #2B4C6B;
+    --border-color: rgba(15, 41, 66, 0.14);
   }
 
   html {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     color: var(--text-primary);
     background-color: var(--bg-main);
     transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono, code, pre {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   }
 
   ::selection {
-    background-color: #0A3D62;
+    background-color: #D9027D;
     color: #ffffff;
   }
 }
 
 @keyframes neonPulse {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), inset 0 0 15px rgba(6, 182, 212, 0.2);
+    box-shadow: 0 4px 18px rgba(217, 2, 125, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.15);
   }
   50% {
-    box-shadow: 0 0 25px rgba(6, 182, 212, 0.7), 0 0 40px rgba(10, 61, 98, 0.5), inset 0 0 20px rgba(6, 182, 212, 0.4);
+    box-shadow: 0 6px 26px rgba(217, 2, 125, 0.6), 0 0 36px rgba(217, 2, 125, 0.25), inset 0 0 16px rgba(255, 255, 255, 0.25);
   }
 }
 
@@ -45,15 +51,53 @@
 }
 
 .glassmorphism {
-  background: rgba(10, 61, 98, 0.25);
+  background: rgba(203, 230, 250, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(15, 41, 66, 0.12);
 }
 
 .glassmorphism-light {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(231, 250, 238, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(10, 61, 98, 0.12);
+  border: 1px solid rgba(15, 41, 66, 0.12);
+}
+
+@keyframes twFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes twSlideInBottom {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in.fade-in {
+  animation: twFadeIn 0.25s ease-out both;
+}
+
+.animate-in.slide-in-from-bottom-5,
+.animate-in.slide-in-from-bottom-6 {
+  animation: twSlideInBottom 0.3s ease-out both;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
