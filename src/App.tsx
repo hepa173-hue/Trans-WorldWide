@@ -23,6 +23,7 @@ import { ServiceDetailModal } from './components/ServiceDetailModal';
 import { LegalModal } from './components/LegalModal';
 import { ChatbotWidget } from './components/ChatbotWidget';
 import { CookieBanner } from './components/CookieBanner';
+import { SafeImage } from './components/SafeImage';
 import { getServicesData } from './data/servicesData';
 import { useLanguage } from './context/LanguageContext';
 import { safeGetStorageItem, safeSetStorageItem } from './utils/storage';
@@ -42,36 +43,36 @@ import {
 const TAB_TITLES: Record<Language, Record<TabType, string>> = {
   ca: {
     inici: 'Inici',
-    serveis: 'Serveis & Configurador',
-    flota: 'Flota Premium',
-    rutes: 'Rutes & Mapa',
+    serveis: 'Serveis i Tarifes',
+    flota: 'Flota',
+    rutes: 'Rutes i Mapa',
     tracking: 'Seguiment',
     'qui-som': 'Qui Som',
-    blog: 'Blog & Innovació',
+    blog: 'Publicacions',
     faqs: 'FAQs',
-    contacte: 'Contacte Directe',
+    contacte: 'Contacte',
   },
   es: {
     inici: 'Inicio',
-    serveis: 'Servicios & Configurador',
-    flota: 'Flota Premium',
-    rutes: 'Rutas & Mapa',
+    serveis: 'Servicios y Tarifas',
+    flota: 'Flota',
+    rutes: 'Rutas y Mapa',
     tracking: 'Seguimiento',
-    'qui-som': 'Quiénes Somos',
-    blog: 'Blog & Innovación',
+    'qui-som': 'Nosotros',
+    blog: 'Publicaciones',
     faqs: 'FAQs',
-    contacte: 'Contacto Directo',
+    contacte: 'Contacto',
   },
   en: {
     inici: 'Home',
-    serveis: 'Services & Configurator',
-    flota: 'Premium Fleet',
+    serveis: 'Services & Rates',
+    flota: 'Fleet',
     rutes: 'Routes & Map',
     tracking: 'Tracking',
     'qui-som': 'About Us',
-    blog: 'Blog & Innovation',
+    blog: 'Journal',
     faqs: 'FAQs',
-    contacte: 'Direct Contact',
+    contacte: 'Contact',
   },
 };
 
@@ -79,6 +80,9 @@ const APP_UI: Record<
   Language,
   {
     activeTabLabel: string;
+    galleryEyebrow: string;
+    galleryHeading: string;
+    galleryItems: { src: string; title: string; subtitle: string; tab: TabType }[];
     shortcutEyebrow: string;
     shortcutHeading: string;
     btnTracking: string;
@@ -87,44 +91,124 @@ const APP_UI: Record<
     btnFaqs: string;
     btnContact: string;
     fleetPrefix: string;
-    defaultQuoteService: string;
   }
 > = {
   ca: {
-    activeTabLabel: 'Pestanya activa:',
-    shortcutEyebrow: 'Navega per les pestanyes de la web',
-    shortcutHeading: 'Totes les àrees disponibles en pestanyes independents',
+    activeTabLabel: 'Secció:',
+    galleryEyebrow: 'Operacions en Imatges',
+    galleryHeading: 'Les nostres instal·lacions i mitjans reals de transport',
+    galleryItems: [
+      {
+        src: '/assets/images/port_terminal_real.jpg',
+        title: 'Terminal Marítima',
+        subtitle: 'Contenidors FCL/LCL i grupatge internacional',
+        tab: 'rutes',
+      },
+      {
+        src: '/assets/images/air_cargo_real.jpg',
+        title: 'Càrrega Aèria',
+        subtitle: 'Enllaços intercontinentals urgents en 24-48h',
+        tab: 'flota',
+      },
+      {
+        src: '/assets/images/urban_van_real.jpg',
+        title: 'Repartiment Urbà',
+        subtitle: 'Furgonetes elèctriques per a zones ZBE',
+        tab: 'serveis',
+      },
+      {
+        src: '/assets/images/ops_center_real.jpg',
+        title: 'Sala de Trànsit',
+        subtitle: 'Coordinació directa i seguiment de rutes',
+        tab: 'qui-som',
+      },
+    ],
+    shortcutEyebrow: 'Accés Directe',
+    shortcutHeading: 'Consulta cada àrea operativa a la seva pestanya',
     btnTracking: 'Seguiment d’Enviaments',
     btnAbout: 'Qui Som',
-    btnBlog: 'Blog',
+    btnBlog: 'Publicacions',
     btnFaqs: 'FAQs',
     btnContact: 'Contacte',
     fleetPrefix: 'Vehicle Flota',
-    defaultQuoteService: 'Transport Internacional',
   },
   es: {
-    activeTabLabel: 'Pestaña activa:',
-    shortcutEyebrow: 'Navega por las pestañas de la web',
-    shortcutHeading: 'Todas las áreas disponibles en pestañas independientes',
+    activeTabLabel: 'Sección:',
+    galleryEyebrow: 'Operaciones en Imágenes',
+    galleryHeading: 'Nuestras instalaciones y medios reales de transporte',
+    galleryItems: [
+      {
+        src: '/assets/images/port_terminal_real.jpg',
+        title: 'Terminal Marítima',
+        subtitle: 'Contenedores FCL/LCL y grupaje internacional',
+        tab: 'rutes',
+      },
+      {
+        src: '/assets/images/air_cargo_real.jpg',
+        title: 'Carga Aérea',
+        subtitle: 'Enlaces intercontinentales urgentes en 24-48h',
+        tab: 'flota',
+      },
+      {
+        src: '/assets/images/urban_van_real.jpg',
+        title: 'Reparto Urbano',
+        subtitle: 'Furgonetas eléctricas para zonas ZBE',
+        tab: 'serveis',
+      },
+      {
+        src: '/assets/images/ops_center_real.jpg',
+        title: 'Sala de Tráfico',
+        subtitle: 'Coordinación directa y seguimiento de rutas',
+        tab: 'qui-som',
+      },
+    ],
+    shortcutEyebrow: 'Acceso Directo',
+    shortcutHeading: 'Consulta cada área operativa en su pestaña',
     btnTracking: 'Seguimiento de Envíos',
-    btnAbout: 'Quiénes Somos',
-    btnBlog: 'Blog',
+    btnAbout: 'Nosotros',
+    btnBlog: 'Publicaciones',
     btnFaqs: 'FAQs',
     btnContact: 'Contacto',
     fleetPrefix: 'Vehículo Flota',
-    defaultQuoteService: 'Transporte Internacional',
   },
   en: {
-    activeTabLabel: 'Active tab:',
-    shortcutEyebrow: 'Browse website sections',
-    shortcutHeading: 'All operational areas available in dedicated tabs',
+    activeTabLabel: 'Section:',
+    galleryEyebrow: 'Operations Gallery',
+    galleryHeading: 'Real facilities, terminals, and multimodal freight equipment',
+    galleryItems: [
+      {
+        src: '/assets/images/port_terminal_real.jpg',
+        title: 'Container Port Terminal',
+        subtitle: 'Scheduled ocean FCL/LCL & customs handling',
+        tab: 'rutes',
+      },
+      {
+        src: '/assets/images/air_cargo_real.jpg',
+        title: 'Airport Air Freight',
+        subtitle: 'Urgent intercontinental uplift within 24-48h',
+        tab: 'flota',
+      },
+      {
+        src: '/assets/images/urban_van_real.jpg',
+        title: 'Urban Electric Delivery',
+        subtitle: 'Zero-tailpipe city vans inside LEZ districts',
+        tab: 'serveis',
+      },
+      {
+        src: '/assets/images/ops_center_real.jpg',
+        title: 'Traffic Dispatch Floor',
+        subtitle: 'Direct route coordination and freight desk',
+        tab: 'qui-som',
+      },
+    ],
+    shortcutEyebrow: 'Quick Navigation',
+    shortcutHeading: 'Explore each operational department in dedicated tabs',
     btnTracking: 'Shipment Tracking',
     btnAbout: 'About Us',
-    btnBlog: 'Blog',
+    btnBlog: 'Journal',
     btnFaqs: 'FAQs',
     btnContact: 'Contact',
     fleetPrefix: 'Fleet Vehicle',
-    defaultQuoteService: 'International Freight',
   },
 };
 
@@ -236,9 +320,9 @@ export default function App() {
                       key={tab}
                       type="button"
                       onClick={() => handleSelectTab(tab)}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                         isActive
-                          ? 'bg-[#D9027D] text-white shadow-md shadow-[#D9027D]/30 font-bold'
+                          ? 'bg-[#D9027D] text-white shadow-sm font-bold'
                           : 'text-[#0F2942] hover:bg-[#E7FAEE]'
                       }`}
                     >
@@ -253,13 +337,10 @@ export default function App() {
                 })}
               </div>
 
-              <div className="hidden lg:flex items-center gap-2 text-xs font-mono shrink-0">
-                <span className="w-2 h-2 rounded-full bg-[#D9027D] animate-pulse" />
-                <span className="text-[#2B4C6B]">
-                  {t.activeTabLabel}{' '}
-                  <span className="text-[#D9027D] font-bold uppercase">
-                    {titles[activeTab]}
-                  </span>
+              <div className="hidden lg:flex items-center gap-2 text-xs font-mono shrink-0 text-[#2B4C6B]">
+                <span>{t.activeTabLabel}</span>
+                <span className="text-[#D9027D] font-bold uppercase">
+                  {titles[activeTab]}
                 </span>
               </div>
             </div>
@@ -275,6 +356,48 @@ export default function App() {
                 onNavigateToServices={() => handleSelectTab('serveis')}
               />
               <KpiDashboard isLightMode={isLightMode} />
+
+              {/* Operations Photo Showcase Band on Home */}
+              <section className="py-16 bg-[#CBE6FA] border-b border-[#8EC5EC]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="max-w-2xl mb-10">
+                    <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9027D] mb-2">
+                      {t.galleryEyebrow}
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2942]">
+                      {t.galleryHeading}
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {t.galleryItems.map((item) => (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => handleSelectTab(item.tab)}
+                        className="group text-left rounded-xl overflow-hidden bg-[#E7FAEE] border border-[#9BE0B8] hover:border-[#D9027D] shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col"
+                      >
+                        <div className="aspect-[4/3] w-full overflow-hidden bg-[#0F2942]">
+                          <SafeImage
+                            src={item.src}
+                            alt={item.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                        <div className="p-4">
+                          <h3 className="text-sm font-bold text-[#0F2942] group-hover:text-[#D9027D] transition-colors">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs text-[#2B4C6B] mt-1 leading-snug">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
               <TrackingSection />
 
               {/* Panell d'accessos directes in Very Light Green + Strong Magenta Buttons */}
@@ -290,7 +413,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('serveis')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md shadow-[#D9027D]/25 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
                       <span>{titles.serveis}</span>
@@ -298,7 +421,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('flota')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md shadow-[#D9027D]/25 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                     >
                       <Truck className="w-3.5 h-3.5" />
                       <span>{titles.flota}</span>
@@ -306,7 +429,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('rutes')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md shadow-[#D9027D]/25 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                     >
                       <Globe2 className="w-3.5 h-3.5" />
                       <span>{titles.rutes}</span>
@@ -314,7 +437,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('tracking')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md shadow-[#D9027D]/25 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                     >
                       <Search className="w-3.5 h-3.5" />
                       <span>{t.btnTracking}</span>
@@ -442,7 +565,7 @@ export default function App() {
         onClose={() => setLegalModalType(null)}
       />
 
-      {/* Floating Concierge Chatbot Widget */}
+      {/* Support Chat Widget */}
       <ChatbotWidget
         onOpenQuote={() => handleOpenQuote()}
         isLightMode={isLightMode}

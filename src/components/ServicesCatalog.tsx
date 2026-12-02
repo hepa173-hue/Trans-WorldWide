@@ -2,6 +2,7 @@ import React from 'react';
 import { ServiceItem, Language } from '../types';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { SafeImage } from './SafeImage';
 
 interface ServicesCatalogProps {
   services: ServiceItem[];
@@ -16,39 +17,31 @@ const CATALOG_COPY: Record<
     eyebrow2: string;
     title: string;
     subtitle: string;
-    badgeTitle: string;
-    badgeSub: string;
     moreDetails: string;
     quoteBtn: string;
   }
 > = {
   ca: {
-    eyebrow1: 'Enginyeria de Transport Global',
+    eyebrow1: 'Divisions de Transport',
     eyebrow2: 'Catàleg de Serveis',
-    title: 'Vectors de mobilitat d’alt rendiment',
-    subtitle: 'Tres solucions d’avantguarda inspirades en la precisió industrial per gestionar qualsevol escala logística amb màxima eficiència i transparència.',
-    badgeTitle: 'Configurador de Ruta',
-    badgeSub: 'Especificacions tècniques en directe',
+    title: 'Solucions logístiques per a cada escala operativa',
+    subtitle: 'Operem rutes marítimes, terrestres i de repartiment urbà amb seguiment documentat i terminis acordats.',
     moreDetails: 'Més Detalls',
     quoteBtn: 'Cotitzar',
   },
   es: {
-    eyebrow1: 'Ingeniería de Transporte Global',
+    eyebrow1: 'Divisiones de Transporte',
     eyebrow2: 'Catálogo de Servicios',
-    title: 'Vectores de movilidad de alto rendimiento',
-    subtitle: 'Tres soluciones de vanguardia diseñadas con precisión industrial para gestionar cualquier escala logística con máxima eficiencia y transparencia.',
-    badgeTitle: 'Configurador de Ruta',
-    badgeSub: 'Especificaciones técnicas en directo',
+    title: 'Soluciones logísticas para cada escala operativa',
+    subtitle: 'Operamos rutas marítimas, terrestres y de reparto urbano con seguimiento documentado y plazos acordados.',
     moreDetails: 'Más Detalles',
     quoteBtn: 'Cotizar',
   },
   en: {
-    eyebrow1: 'Global Freight Engineering',
+    eyebrow1: 'Freight Divisions',
     eyebrow2: 'Services Catalog',
-    title: 'High-performance mobility vectors',
-    subtitle: 'Three precision-engineered logistics solutions designed to manage supply chains at any scale with full transparency and efficiency.',
-    badgeTitle: 'Route Configurator',
-    badgeSub: 'Live technical specifications',
+    title: 'Logistics solutions built for every supply chain scale',
+    subtitle: 'We manage scheduled ocean, road, and urban last-mile routes backed by documented customs and transit timelines.',
     moreDetails: 'More Details',
     quoteBtn: 'Quote',
   },
@@ -64,67 +57,47 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
 
   return (
     <section id="serveis" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative overflow-hidden">
-      {/* Background architectural fine lines */}
-      <div className="absolute inset-0 opacity-25 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-[#0F2942]/20 to-transparent" />
-        <div className="absolute top-0 right-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-[#0F2942]/20 to-transparent" />
-      </div>
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
-              <span>{t.eyebrow1}</span>
-              <span aria-hidden="true">·</span>
-              <span>{t.eyebrow2}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F2942] text-balance">
-              {t.title}
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#2B4C6B]">
-              {t.subtitle}
-            </p>
+        <div className="max-w-2xl mb-14">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
+            <span>{t.eyebrow1}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t.eyebrow2}</span>
           </div>
-
-          <div className="flex items-center gap-4 text-xs text-[#2B4C6B] border-l-2 border-[#D9027D] pl-4 py-1 bg-[#E7FAEE]/80 pr-4 rounded-r-lg">
-            <div>
-              <div className="text-[#0F2942] font-bold">{t.badgeTitle}</div>
-              <div>{t.badgeSub}</div>
-            </div>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F2942] text-balance">
+            {t.title}
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-[#2B4C6B]">
+            {t.subtitle}
+          </p>
         </div>
 
-        {/* 3 Premium Service Cards in Very Light Green */}
+        {/* 3 Service Cards in Very Light Green */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <article
               key={service.id}
-              className="group relative flex flex-col rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] hover:border-[#D9027D] transition-all duration-300 shadow-lg hover:shadow-2xl overflow-hidden"
+              className="group relative flex flex-col rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] hover:border-[#D9027D] transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden"
             >
-              {/* Image Frame */}
+              {/* Clean Photo Frame without Floating Pill Sandwiches */}
               <div className="relative h-60 sm:h-64 overflow-hidden bg-[#CBE6FA]">
-                <img
+                <SafeImage
                   src={service.image}
                   alt={service.title}
-                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#E7FAEE] via-transparent to-black/20" />
-
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-white bg-[#0F2942]/85 backdrop-blur-md px-2.5 py-1 rounded">
-                    0{index + 1}
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-wide text-[#0F2942] bg-[#E7FAEE]/95 backdrop-blur-md px-2.5 py-1 rounded border border-[#9BE0B8]">
-                    {service.category}
-                  </span>
-                </div>
               </div>
 
               {/* Card Body */}
               <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between">
                 <div>
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#D9027D] mb-2">
+                    <span>0{index + 1}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-[#15803D]">{service.category}</span>
+                  </div>
+
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942] group-hover:text-[#D9027D] transition-colors">
                     {service.title}
                   </h3>
@@ -158,7 +131,7 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
 
                   <button
                     onClick={() => onOpenQuoteWithService(service.title)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-md transition-colors shadow-md shadow-[#D9027D]/25 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-md transition-colors shadow-sm cursor-pointer"
                   >
                     <span>{t.quoteBtn}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

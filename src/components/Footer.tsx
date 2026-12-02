@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUp, ShieldAlert } from 'lucide-react';
 import { TabType, Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { SafeImage } from './SafeImage';
 
 interface FooterProps {
   onSelectTab: (tab: TabType) => void;
@@ -30,26 +31,26 @@ const FOOTER_COPY: Record<
   ca: {
     studentTitle: 'Web de prova generada en l’àmbit estudiantil.',
     studentSub: 'Projecte acadèmic de disseny web i simulació corporativa per a l’empresa fictícia Trans Worldwide.',
-    brandDesc: 'Solucions integrals de transport i logística multimodal d’alta precisió. Enginyeria corporativa, flotes descarbonitzades i connectivitat satel·lital en temps real.',
-    colTabs: 'Pestanyes del Lloc',
-    colVectors: 'Vectors de Flota',
-    colLegal: 'Marc Legal Fictici',
+    brandDesc: 'Operador integral de transport marítim, aeri, terrestre i distribució urbana. Gestió duanera OEA, magatzem refrigerat i seguiment en línia.',
+    colTabs: 'Seccions del Lloc',
+    colVectors: 'Serveis Principals',
+    colLegal: 'Informació Legal',
     tabs: [
       { label: 'Inici', tab: 'inici' },
-      { label: 'Serveis & Configurador', tab: 'serveis' },
-      { label: 'Flota Premium', tab: 'flota' },
-      { label: 'Rutes & Mapa', tab: 'rutes' },
+      { label: 'Serveis i Tarifes', tab: 'serveis' },
+      { label: 'Flota Pròpia', tab: 'flota' },
+      { label: 'Rutes i Corredors', tab: 'rutes' },
       { label: 'Seguiment d’Enviaments', tab: 'tracking' },
       { label: 'Qui Som', tab: 'qui-som' },
-      { label: 'Blog & Innovació', tab: 'blog' },
-      { label: 'Preguntes Freqüents (FAQs)', tab: 'faqs' },
+      { label: 'Publicacions', tab: 'blog' },
+      { label: 'Preguntes Freqüents', tab: 'faqs' },
       { label: 'Contacte Directe', tab: 'contacte' },
     ],
     vectors: [
       { label: 'Transport Internacional', tab: 'serveis' },
       { label: 'Distribució Nacional', tab: 'serveis' },
-      { label: 'Logística d’Última Milla', tab: 'serveis' },
-      { label: 'Telemetria & Seguiment IOT', tab: 'tracking' },
+      { label: 'Distribució Urbana ZBE', tab: 'serveis' },
+      { label: 'Localitzador d’Enviaments', tab: 'tracking' },
     ],
     legalNotice: 'Avís Legal',
     privacy: 'Política de Privacitat',
@@ -61,26 +62,26 @@ const FOOTER_COPY: Record<
   es: {
     studentTitle: 'Web de prueba generada en el ámbito estudiantil.',
     studentSub: 'Proyecto académico de diseño web y simulación corporativa para la empresa ficticia Trans Worldwide.',
-    brandDesc: 'Soluciones integrales de transporte y logística multimodal de alta precisión. Ingeniería corporativa, flotas descarbonizadas y conectividad satelital en tiempo real.',
-    colTabs: 'Pestañas del Sitio',
-    colVectors: 'Vectores de Flota',
-    colLegal: 'Marco Legal Ficticio',
+    brandDesc: 'Operador integral de transporte marítimo, aéreo, terrestre y distribución urbana. Gestión aduanera OEA, almacén refrigerado y seguimiento online.',
+    colTabs: 'Secciones del Sitio',
+    colVectors: 'Servicios Principales',
+    colLegal: 'Información Legal',
     tabs: [
       { label: 'Inicio', tab: 'inici' },
-      { label: 'Servicios & Configurador', tab: 'serveis' },
-      { label: 'Flota Premium', tab: 'flota' },
-      { label: 'Rutas & Mapa', tab: 'rutes' },
+      { label: 'Servicios y Tarifas', tab: 'serveis' },
+      { label: 'Flota Propia', tab: 'flota' },
+      { label: 'Rutas y Corredores', tab: 'rutes' },
       { label: 'Seguimiento de Envíos', tab: 'tracking' },
       { label: 'Quiénes Somos', tab: 'qui-som' },
-      { label: 'Blog & Innovación', tab: 'blog' },
-      { label: 'Preguntas Frecuentes (FAQs)', tab: 'faqs' },
+      { label: 'Publicaciones', tab: 'blog' },
+      { label: 'Preguntas Frecuentes', tab: 'faqs' },
       { label: 'Contacto Directo', tab: 'contacte' },
     ],
     vectors: [
       { label: 'Transporte Internacional', tab: 'serveis' },
       { label: 'Distribución Nacional', tab: 'serveis' },
-      { label: 'Logística de Última Milla', tab: 'serveis' },
-      { label: 'Telemetría & Seguimiento IOT', tab: 'tracking' },
+      { label: 'Distribución Urbana ZBE', tab: 'serveis' },
+      { label: 'Localizador de Envíos', tab: 'tracking' },
     ],
     legalNotice: 'Aviso Legal',
     privacy: 'Política de Privacidad',
@@ -92,26 +93,26 @@ const FOOTER_COPY: Record<
   en: {
     studentTitle: 'Demo website created for student educational purposes.',
     studentSub: 'Academic web design and corporate simulation project for the fictional company Trans Worldwide.',
-    brandDesc: 'Comprehensive high-precision freight and multimodal logistics solutions. Executive engineering, decarbonized fleets, and real-time satellite connectivity.',
+    brandDesc: 'Full-service ocean, air, road freight, and urban delivery operator. Licensed AEO customs clearance, cold warehousing, and live shipment tracking.',
     colTabs: 'Site Sections',
-    colVectors: 'Fleet Vectors',
-    colLegal: 'Fictional Legal',
+    colVectors: 'Core Services',
+    colLegal: 'Legal Information',
     tabs: [
       { label: 'Home', tab: 'inici' },
-      { label: 'Services & Configurator', tab: 'serveis' },
-      { label: 'Premium Fleet', tab: 'flota' },
-      { label: 'Routes & Map', tab: 'rutes' },
+      { label: 'Services & Rates', tab: 'serveis' },
+      { label: 'Owned Fleet', tab: 'flota' },
+      { label: 'Routes & Corridors', tab: 'rutes' },
       { label: 'Shipment Tracking', tab: 'tracking' },
       { label: 'About Us', tab: 'qui-som' },
-      { label: 'Blog & Innovation', tab: 'blog' },
-      { label: 'Frequently Asked Questions', tab: 'faqs' },
+      { label: 'Journal', tab: 'blog' },
+      { label: 'FAQs', tab: 'faqs' },
       { label: 'Direct Contact', tab: 'contacte' },
     ],
     vectors: [
       { label: 'International Freight', tab: 'serveis' },
       { label: 'National Distribution', tab: 'serveis' },
-      { label: 'Last-Mile Logistics', tab: 'serveis' },
-      { label: 'IoT Telemetry & Tracking', tab: 'tracking' },
+      { label: 'Urban LEZ Delivery', tab: 'serveis' },
+      { label: 'Shipment Tracker', tab: 'tracking' },
     ],
     legalNotice: 'Legal Notice',
     privacy: 'Privacy Policy',
@@ -148,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3.5 text-[#0F2942]">
-              <img
+              <SafeImage
                 src="/assets/images/logo_icon_only.png"
                 alt="Trans Worldwide Logo"
                 className="h-16 w-auto object-contain"
@@ -161,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
               {t.brandDesc}
             </p>
             <div className="text-[11px] text-[#0F2942] font-mono font-semibold">
-              HUB GLOBAL BCN · LAT: 41.3851° N · LON: 2.1734° E
+              BARCELONA ZONA FRANCA · 41.3851° N · 2.1734° E
             </div>
           </div>
 
@@ -243,7 +244,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white font-bold transition-colors cursor-pointer shadow-md shadow-[#D9027D]/25"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white font-bold transition-colors cursor-pointer shadow-sm"
           >
             <span>{t.backToTop}</span>
             <ArrowUp className="w-3.5 h-3.5" />

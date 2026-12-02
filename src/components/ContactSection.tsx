@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
+import { SafeImage } from './SafeImage';
 
 const CONTACT_COPY: Record<
   Language,
@@ -12,6 +13,8 @@ const CONTACT_COPY: Record<
     intro: string;
     hqTag: string;
     hqLoc: string;
+    opsTag: string;
+    opsLoc: string;
     addressLabel: string;
     addressLine2: string;
     phoneLabel: string;
@@ -58,9 +61,11 @@ const CONTACT_COPY: Record<
     eyebrow1: 'Centre Operatiu Global',
     eyebrow2: 'Contacte Directe',
     title: 'Parlem sobre la teva operativa logística',
-    intro: 'El nostre equip d’enginyeria de rutes i consultoria operativa respon en menys de 2 hores laborables a qualsevol sol·licitud corporativa.',
+    intro: 'El nostre equip de planificació de rutes i atenció comercial respon en menys de 2 hores laborables a qualsevol sol·licitud d’empresa.',
     hqTag: 'Seu Central',
     hqLoc: 'Edifici Nexus B · Zona Franca Barcelona',
+    opsTag: 'Centre de Despatx',
+    opsLoc: 'Coordinació de trànsits i duanes',
     addressLabel: 'Adreça Central',
     addressLine2: 'Edifici Nexus B, 08039 Barcelona (Zona Franca)',
     phoneLabel: 'Atenció Telefònica',
@@ -69,7 +74,7 @@ const CONTACT_COPY: Record<
     emailSub: 'Atenció a clients B2B i cotitzacions',
     hoursLabel: 'Horari Operatiu',
     hoursMain: 'Dilluns a Divendres, 08:00 – 19:30 CET',
-    hoursSub: 'Suport de monitoratge de càrrega actiu 24/7',
+    hoursSub: 'Suport de seguiment d’expedients 24/7',
     nifLabel: 'Trans Worldwide S.A. · NIF Fictici: A-08992144',
     successTitle: 'Consulta Tramesa Correctament',
     successBody1: 'Gràcies,',
@@ -83,7 +88,7 @@ const CONTACT_COPY: Record<
     anotherBtn: 'Enviar una altra consulta',
     formTitle: 'Sol·licitud de Consulta Operativa',
     formSub: "Enviament directe al departament d'operacions (Formspree connectat).",
-    channelActive: 'Canal Formspree Actiu',
+    channelActive: 'Formspree Connectat',
     errRequired: 'Si us plau, omple tots els camps obligatoris del formulari.',
     errEmail: 'Si us plau, introdueix una adreça de correu electrònic corporativa vàlida.',
     errConsent: 'Cal acceptar la política de tractament de dades per a tràmits operatius.',
@@ -98,9 +103,9 @@ const CONTACT_COPY: Record<
     services: [
       'Transport Internacional',
       'Distribució Nacional',
-      'Logística d’Última Milla',
+      'Distribució Urbana',
       'Gestió de Cadena de Fred',
-      'Auditoria de Flota Sostenible',
+      'Despatx de Duanes OEA',
     ],
     labelMessage: 'Consulta Operativa / Detalls de Càrrega *',
     phMessage: "Indica el volum aproximat, freqüència d'enviaments, requeriments tèrmics o rutes requerides...",
@@ -112,9 +117,11 @@ const CONTACT_COPY: Record<
     eyebrow1: 'Centro Operativo Global',
     eyebrow2: 'Contacto Directo',
     title: 'Hablemos sobre tu operativa logística',
-    intro: 'Nuestro equipo de ingeniería de rutas y consultoría operativa responde en menos de 2 horas laborables a cualquier solicitud corporativa.',
+    intro: 'Nuestro equipo de planificación de rutas y atención comercial responde en menos de 2 horas laborables a cualquier solicitud empresarial.',
     hqTag: 'Sede Central',
     hqLoc: 'Edificio Nexus B · Zona Franca Barcelona',
+    opsTag: 'Centro de Despacho',
+    opsLoc: 'Coordinación de tránsitos y aduanas',
     addressLabel: 'Dirección Central',
     addressLine2: 'Edificio Nexus B, 08039 Barcelona (Zona Franca)',
     phoneLabel: 'Atención Telefónica',
@@ -123,7 +130,7 @@ const CONTACT_COPY: Record<
     emailSub: 'Atención a clientes B2B y cotizaciones',
     hoursLabel: 'Horario Operativo',
     hoursMain: 'Lunes a Viernes, 08:00 – 19:30 CET',
-    hoursSub: 'Soporte de monitorización de carga activo 24/7',
+    hoursSub: 'Soporte de seguimiento de expedientes 24/7',
     nifLabel: 'Trans Worldwide S.A. · NIF Ficticio: A-08992144',
     successTitle: 'Consulta Enviada Correctamente',
     successBody1: 'Gracias,',
@@ -137,7 +144,7 @@ const CONTACT_COPY: Record<
     anotherBtn: 'Enviar otra consulta',
     formTitle: 'Solicitud de Consulta Operativa',
     formSub: 'Envío directo al departamento de operaciones (Formspree conectado).',
-    channelActive: 'Canal Formspree Activo',
+    channelActive: 'Formspree Conectado',
     errRequired: 'Por favor, completa todos los campos obligatorios del formulario.',
     errEmail: 'Por favor, introduce una dirección de correo electrónico corporativa válida.',
     errConsent: 'Es necesario aceptar la política de tratamiento de datos para trámites operativos.',
@@ -152,9 +159,9 @@ const CONTACT_COPY: Record<
     services: [
       'Transporte Internacional',
       'Distribución Nacional',
-      'Logística de Última Milla',
+      'Distribución Urbana',
       'Gestión de Cadena de Frío',
-      'Auditoría de Flota Sostenible',
+      'Despacho de Aduanas OEA',
     ],
     labelMessage: 'Consulta Operativa / Detalles de Carga *',
     phMessage: 'Indica volumen aproximado, frecuencia de envíos, requerimientos térmicos o rutas solicitadas...',
@@ -166,9 +173,11 @@ const CONTACT_COPY: Record<
     eyebrow1: 'Global Operations Center',
     eyebrow2: 'Direct Contact',
     title: 'Discuss your logistics operations',
-    intro: 'Our route engineering and operations consulting team responds within 2 business hours to all corporate inquiries.',
+    intro: 'Our route planning and corporate account team responds within 2 business hours to all operational inquiries.',
     hqTag: 'Headquarters',
     hqLoc: 'Nexus B Building · Zona Franca Barcelona',
+    opsTag: 'Dispatch Floor',
+    opsLoc: 'Freight coordination & customs desk',
     addressLabel: 'Corporate Address',
     addressLine2: 'Nexus B Building, 08039 Barcelona (Zona Franca)',
     phoneLabel: 'Operations Desk',
@@ -177,7 +186,7 @@ const CONTACT_COPY: Record<
     emailSub: 'B2B client desk & freight quotes',
     hoursLabel: 'Operating Hours',
     hoursMain: 'Monday to Friday, 08:00 – 19:30 CET',
-    hoursSub: '24/7 live cargo monitoring & telemetry support',
+    hoursSub: '24/7 active consignment support desk',
     nifLabel: 'Trans Worldwide S.A. · Fictional Tax ID: A-08992144',
     successTitle: 'Inquiry Sent Successfully',
     successBody1: 'Thank you,',
@@ -191,7 +200,7 @@ const CONTACT_COPY: Record<
     anotherBtn: 'Send another inquiry',
     formTitle: 'Operational Inquiry Request',
     formSub: 'Direct submission to our operations desk (Formspree connected).',
-    channelActive: 'Formspree Channel Active',
+    channelActive: 'Formspree Connected',
     errRequired: 'Please complete all required form fields.',
     errEmail: 'Please enter a valid corporate email address.',
     errConsent: 'You must accept data processing terms to submit an operational request.',
@@ -206,9 +215,9 @@ const CONTACT_COPY: Record<
     services: [
       'International Freight',
       'National Distribution',
-      'Last-Mile Logistics',
+      'Urban Distribution',
       'Cold-Chain Management',
-      'Sustainable Fleet Audit',
+      'AEO Customs Clearance',
     ],
     labelMessage: 'Operational Inquiry / Cargo Details *',
     phMessage: 'Specify approximate volume, shipment frequency, thermal requirements, or target corridors...',
@@ -322,10 +331,10 @@ export const ContactSection: React.FC = () => {
     <section id="contacte" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Column: Office Data & Corporate Contact Info */}
+          {/* Left Column: HQ & Dispatch Photos + Contact Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
                 <span>{t.eyebrow1}</span>
                 <span aria-hidden="true">·</span>
                 <span>{t.eyebrow2}</span>
@@ -337,24 +346,36 @@ export const ContactSection: React.FC = () => {
                 {t.intro}
               </p>
 
-              {/* Office Information Cards in Very Light Green */}
+              {/* Office Photos Grid + Info Cards in Very Light Green */}
               <div className="space-y-4">
-                <div className="relative rounded-xl overflow-hidden border border-[#9BE0B8] shadow-sm bg-[#0F2942] group">
-                  <div className="aspect-[16/9] relative overflow-hidden">
-                    <img
-                      src="/assets/images/headquarters_clean.jpg"
-                      alt={t.hqLoc}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 right-4 text-white">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-white bg-[#D9027D] px-2 py-0.5 rounded inline-block mb-1">
-                        {t.hqTag}
-                      </span>
-                      <p className="text-xs font-semibold text-white">
-                        {t.hqLoc}
-                      </p>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="relative rounded-xl overflow-hidden border border-[#9BE0B8] shadow-sm bg-[#0F2942] group">
+                    <div className="aspect-[4/3] relative overflow-hidden">
+                      <SafeImage
+                        src="/assets/images/headquarters_clean.jpg"
+                        alt={t.hqLoc}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-transparent" />
+                      <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#E7FAEE]">{t.hqTag}</div>
+                        <p className="text-xs font-semibold text-white leading-snug">{t.hqLoc}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="relative rounded-xl overflow-hidden border border-[#9BE0B8] shadow-sm bg-[#0F2942] group">
+                    <div className="aspect-[4/3] relative overflow-hidden">
+                      <SafeImage
+                        src="/assets/images/ops_center_real.jpg"
+                        alt={t.opsLoc}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-transparent" />
+                      <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#E7FAEE]">{t.opsTag}</div>
+                        <p className="text-xs font-semibold text-white leading-snug">{t.opsLoc}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -418,7 +439,7 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Premium Contact Form in Very Light Green */}
+          {/* Right Column: Contact Form in Very Light Green */}
           <div className="lg:col-span-7">
             <div className="bg-[#E7FAEE] rounded-2xl p-8 sm:p-10 border border-[#9BE0B8] shadow-xl">
               {submitted ? (
@@ -477,8 +498,7 @@ export const ContactSection: React.FC = () => {
                         {t.formSub}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#CBE6FA] text-[#0F2942] border border-[#8EC5EC] self-start sm:self-auto">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[11px] font-mono font-semibold text-[#15803D]">
                       {t.channelActive}
                     </span>
                   </div>
@@ -590,7 +610,7 @@ export const ContactSection: React.FC = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full group inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-all duration-200 shadow-lg shadow-[#D9027D]/30 active:scale-[0.99] cursor-pointer disabled:opacity-75"
+                      className="w-full group inline-flex items-center justify-center gap-3 px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-colors duration-200 shadow-lg shadow-[#D9027D]/25 active:scale-[0.99] cursor-pointer disabled:opacity-75"
                     >
                       {loading ? (
                         <span>{t.sending}</span>

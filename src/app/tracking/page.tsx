@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Search,
-  Package,
   MapPin,
   Calendar,
   Truck,
@@ -13,10 +12,10 @@ import {
   Warehouse,
   ShieldCheck,
   RefreshCw,
-  Building2,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { Language } from '../../types';
+import { SafeImage } from '../../components/SafeImage';
 
 export interface TrackingRecord {
   tracking_code?: string;
@@ -69,6 +68,7 @@ const TRACKING_COPY: Record<
     pending: string;
     networkFooter: string;
     sheetdbSynced: string;
+    facilityCaption: string;
   }
 > = {
   ca: {
@@ -96,8 +96,9 @@ const TRACKING_COPY: Record<
     locationLabel: 'Ubicació Actual',
     notSpecified: 'No especificat',
     pending: 'Pendent',
-    networkFooter: 'Trans Worldwide Global Logistics Network',
+    networkFooter: 'Trans Worldwide Logistics · Control de Trànsit',
     sheetdbSynced: 'Sincronitzat amb SheetDB',
+    facilityCaption: 'Magatzem de classificació i lectura de codis · Zona Franca Barcelona',
   },
   es: {
     eyebrow: 'Trans Worldwide · Seguimiento de Envíos',
@@ -124,8 +125,9 @@ const TRACKING_COPY: Record<
     locationLabel: 'Ubicación Actual',
     notSpecified: 'No especificado',
     pending: 'Pendiente',
-    networkFooter: 'Trans Worldwide Global Logistics Network',
+    networkFooter: 'Trans Worldwide Logistics · Control de Tránsito',
     sheetdbSynced: 'Sincronizado con SheetDB',
+    facilityCaption: 'Almacén de clasificación y lectura de expediciones · Zona Franca Barcelona',
   },
   en: {
     eyebrow: 'Trans Worldwide · Shipment Tracking',
@@ -152,8 +154,9 @@ const TRACKING_COPY: Record<
     locationLabel: 'Current Location',
     notSpecified: 'Not specified',
     pending: 'Pending',
-    networkFooter: 'Trans Worldwide Global Logistics Network',
+    networkFooter: 'Trans Worldwide Logistics · Transit Desk',
     sheetdbSynced: 'Synced with SheetDB',
+    facilityCaption: 'Cross-dock warehouse & dispatch sorting hub · Zona Franca Barcelona',
   },
 };
 
@@ -261,7 +264,7 @@ export default function TrackingPage() {
   const normalizedStatus = rawStatus.toLowerCase().trim();
   let progressPercentage = 50;
   let progressColor = 'bg-blue-600';
-  let badgeColor = 'bg-blue-100 text-blue-800 border-blue-300';
+  let statusTextColor = 'text-blue-700';
   let statusLabel = t.stepTransit;
 
   if (
@@ -272,7 +275,7 @@ export default function TrackingPage() {
   ) {
     progressPercentage = 100;
     progressColor = 'bg-emerald-500';
-    badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-400';
+    statusTextColor = 'text-emerald-700';
     statusLabel = t.stepDelivered;
   } else if (
     normalizedStatus.includes('magatzem') ||
@@ -282,12 +285,12 @@ export default function TrackingPage() {
   ) {
     progressPercentage = 10;
     progressColor = 'bg-amber-500';
-    badgeColor = 'bg-amber-100 text-amber-800 border-amber-300';
+    statusTextColor = 'text-amber-700';
     statusLabel = t.stepWarehouse;
   } else {
     progressPercentage = 50;
     progressColor = 'bg-blue-600';
-    badgeColor = 'bg-blue-100 text-blue-800 border-blue-300';
+    statusTextColor = 'text-blue-700';
     statusLabel = t.stepTransit;
   }
 
@@ -296,9 +299,8 @@ export default function TrackingPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E7FAEE] border border-[#9BE0B8] text-[#0F2942] text-xs font-bold uppercase tracking-[0.2em] mb-4 shadow-sm">
-            <Package className="w-3.5 h-3.5 text-[#D9027D]" />
-            <span>{t.eyebrow}</span>
+          <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9027D] mb-3">
+            {t.eyebrow}
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#0F2942] mb-4">
@@ -326,7 +328,7 @@ export default function TrackingPage() {
         </div>
 
         {/* Cercador in Very Light Green + Strong Magenta Button */}
-        <div className="bg-[#E7FAEE] p-4 sm:p-6 rounded-2xl border border-[#9BE0B8] shadow-xl mb-8">
+        <div className="bg-[#E7FAEE] p-4 sm:p-6 rounded-2xl border border-[#9BE0B8] shadow-lg mb-8">
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
@@ -344,7 +346,7 @@ export default function TrackingPage() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[#D9027D] hover:bg-[#B80069] text-white font-bold text-sm uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#D9027D]/30 active:scale-[0.98] cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[#D9027D] hover:bg-[#B80069] text-white font-bold text-sm uppercase tracking-wider rounded-xl transition-colors shadow-md active:scale-[0.98] cursor-pointer disabled:opacity-60 whitespace-nowrap"
             >
               {loading ? (
                 <>
@@ -361,11 +363,10 @@ export default function TrackingPage() {
           </form>
 
           <div className="flex items-center justify-between text-[11px] text-[#2B4C6B] mt-3 pt-3 border-t border-[#9BE0B8]">
-            <span className="flex items-center gap-1.5 font-mono font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-mono font-semibold text-[#15803D]">
               {t.dbConnected}
             </span>
-            <span className="hidden sm:inline text-[#2B4C6B]">Trans Worldwide Telemetry</span>
+            <span className="hidden sm:inline text-[#2B4C6B]">Trans Worldwide Logistics</span>
           </div>
         </div>
 
@@ -391,30 +392,29 @@ export default function TrackingPage() {
 
         {/* Targeta de Resultats in Very Light Green */}
         {result && (
-          <div className="bg-[#E7FAEE] rounded-2xl border border-[#9BE0B8] p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="bg-[#E7FAEE] rounded-2xl border border-[#9BE0B8] p-6 sm:p-8 shadow-xl space-y-6 mb-8">
             {/* Top Bar */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#9BE0B8]">
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-[#2B4C6B] font-bold block mb-1">
                   {t.dispatchCode}
                 </span>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-baseline gap-3">
                   <span className="text-2xl sm:text-3xl font-mono font-bold text-[#0F2942] tracking-wide">
                     {trackingCode}
                   </span>
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border ${badgeColor}`}>
-                    {statusLabel}
+                  <span className={`text-sm font-bold uppercase tracking-wider ${statusTextColor}`}>
+                    · {statusLabel}
                   </span>
                   {clientName && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#CBE6FA] text-[#0F2942] border border-[#8EC5EC]">
-                      <Building2 className="w-3.5 h-3.5 text-[#D9027D]" />
-                      {clientName}
+                    <span className="text-xs font-semibold text-[#2B4C6B]">
+                      · {clientName}
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-[#0F2942] font-semibold bg-[#CBE6FA] px-3.5 py-2 rounded-lg border border-[#8EC5EC] self-start sm:self-auto">
+              <div className="flex items-center gap-2 text-xs text-[#15803D] font-semibold self-start sm:self-auto">
                 <ShieldCheck className="w-4 h-4 text-[#15803D]" />
                 <span>{t.verifiedBadge}</span>
               </div>
@@ -505,6 +505,25 @@ export default function TrackingPage() {
             </div>
           </div>
         )}
+
+        {/* Documentary Warehouse & Dispatch Hub Visual Context */}
+        <div className="rounded-2xl overflow-hidden border border-[#9BE0B8] bg-[#E7FAEE] shadow-md grid grid-cols-1 md:grid-cols-2">
+          <div className="aspect-[16/9] md:aspect-auto md:h-48 overflow-hidden">
+            <SafeImage
+              src="/assets/images/warehouse_cold_real.jpg"
+              alt={t.facilityCaption}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="aspect-[16/9] md:aspect-auto md:h-48 overflow-hidden border-t md:border-t-0 md:border-l border-[#9BE0B8]">
+            <SafeImage
+              src="/assets/images/ops_center_real.jpg"
+              alt={t.networkFooter}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+        <p className="text-center text-xs text-[#2B4C6B] mt-2 font-medium">{t.facilityCaption}</p>
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
 import React from 'react';
-import { ShieldCheck, Cpu, Leaf, Compass } from 'lucide-react';
+import { ShieldCheck, Truck, Leaf, Compass } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
+import { SafeImage } from './SafeImage';
 
 const ABOUT_COPY: Record<
   Language,
@@ -18,6 +19,12 @@ const ABOUT_COPY: Record<
     fleetBadge: string;
     fleetTitle: string;
     fleetSub: string;
+    opsBadge: string;
+    opsTitle: string;
+    opsSub: string;
+    warehouseBadge: string;
+    warehouseTitle: string;
+    warehouseSub: string;
     stat1Label: string;
     stat1Sub: string;
     stat2Label: string;
@@ -33,144 +40,162 @@ const ABOUT_COPY: Record<
 > = {
   ca: {
     eyebrow1: 'Qui Som',
-    eyebrow2: 'Propòsit & Identitat',
-    title: 'Redefinim el transport amb enginyeria d’alta gamma',
+    eyebrow2: 'Empresa i Infraestructura',
+    title: 'Compromís operatiu en cada quilòmetre de la cadena logística',
     p1Lead: 'Trans Worldwide',
-    p1Rest: 'és una companyia de transport i logística multimodal d’alta precisió. Inspirant-nos en els estàndards més exigents de l’enginyeria industrial europea, unim flotes modernes, solucions digitals connectades i una infraestructura capil·lar sense emissions.',
-    p2: 'La nostra missió és transformar les cadenes de subministrament globals en circuits intel·ligents, silenciosos i sostenibles, garantint la màxima traçabilitat per a les indústries farmacèutica, aeroespacial, tecnològica i de comerç d’alt valor.',
-    hqBadge: 'Seu Central · Barcelona Tech Hub',
-    hqTitle: "Centre d'Operacions i Intel·ligència Logística",
-    hqSub: "Instal·lacions d'avantguarda amb monitoratge de rutes 24/7, despatx de duanes automatitzat i gestió de flotes connectades.",
-    fleetBadge: 'Flota Pròpia · E-Tron & Euro VI-E',
-    fleetTitle: 'Més de 880 unitats equipades amb aerodinàmica avançada',
-    fleetSub: 'Capacitat de càrrega homogènia, sensors telemàtics de pressió de càrrega i estacions de recàrrega ràpida pròpies.',
+    p1Rest: 'és un operador de transport i logística multimodal amb base a la Zona Franca de Barcelona. Unim flota pròpia de carretera, acords marítims i aeris consolidats i magatzems regulats sota criteris de qualitat europeus.',
+    p2: 'Treballem per a empreses industrials, laboratoris farmacèutics, fabricants tecnològics i cadenes comercials que requereixen puntualitat documental, traçabilitat tèrmica i reducció real d’emissions.',
+    hqBadge: 'Seu Central · Barcelona',
+    hqTitle: 'Edifici Nexus B · Zona Franca',
+    hqSub: 'Direcció operativa, departament de duanes OEA i atenció al client B2B.',
+    fleetBadge: 'Flota Pròpia · 880+ Unitats',
+    fleetTitle: 'Campa logística i manteniment de tractores',
+    fleetSub: 'Tractores pesants Euro VI-E i vehicles elèctrics revisats diàriament en base pròpia.',
+    opsBadge: 'Sala de Trànsit · 24/7',
+    opsTitle: 'Centre de coordinació i despatx de rutes',
+    opsSub: 'Equip de planificació controlant escales portuàries, finestres de descàrrega i incidències.',
+    warehouseBadge: 'Magatzem Regulat · Cadena de Fred',
+    warehouseTitle: 'Plataforma d’emmagatzematge i picking paletitzat',
+    warehouseSub: 'Zones separades de càrrega seca i càmeres calibrades de +2°C a -20°C.',
     stat1Label: 'Superfície Logística',
-    stat1Sub: 'Molls de càrrega intel·ligents',
-    stat2Label: 'Flota Sostenible',
+    stat1Sub: 'Molls de càrrega operatius',
+    stat2Label: 'Flota en Servei',
     stat2Unit: 'Vehicles',
-    stat2Sub: 'Pla de transició verda 2030',
-    stat3Label: 'Traçabilitat Satèl·lit',
-    stat3Sub: "Control d'integritat cada segon",
+    stat2Sub: 'Camions i furgonetes elèctriques',
+    stat3Label: 'Traçabilitat',
+    stat3Sub: 'Seguiment GPS i registre tèrmic',
     pillarPrefix: 'Pilar',
     values: [
       {
-        title: 'Precisió Tecnològica',
-        description: 'Integrem sistemes predictius d’encaminament dinàmic i sensorització IOT contínua per eliminar retards i optimitzar consums.',
+        title: 'Control de Rutes',
+        description: 'Planificació directa des de la sala d’operacions amb confirmació horària de càrrega i descàrrega.',
       },
       {
-        title: 'Sostenibilitat Real',
-        description: 'Liderem la descarbonització logística amb flotes elèctriques pures, vaixells de propulsió híbrida eòlica i biocombustibles.',
+        title: 'Reducció d’Emissions',
+        description: 'Renovació progressiva amb furgonetes elèctriques urbanes, biocombustible HVO i consolidació marítima.',
       },
       {
-        title: 'Seguretat & Fiabilitat',
-        description: 'Garantim un nivell de servei (SLA) del 99.85% amb traçabilitat integral de temperatura, humitat i integritat biomètrica.',
+        title: 'Seguretat Documental',
+        description: 'Operacions sota certificat OEA, custòdia en trànsit i registre continu de temperatura en càrregues sensibles.',
       },
       {
-        title: 'Visió Global Connectada',
-        description: 'Connectem més de 140 països a través de nodes multimodals sincronitzats amb plataformes de dades d’accés obert per als clients.',
+        title: 'Abast Internacional',
+        description: 'Cobertura en més de 140 països gràcies a corresponsals portuaris i aeris consolidats.',
       },
     ],
-    trustTitle: 'Compromís de neutralitat climàtica i certificacions ISO',
-    trustDesc: 'Operacions auditades sota les normes ISO 9001 (Qualitat), ISO 14001 (Gestió Ambiental) i ISO 28000 (Seguretat en la Cadena de Subministrament).',
+    trustTitle: 'Certificacions de qualitat, medi ambient i seguretat',
+    trustDesc: 'Processos auditats anualment conforme a les normes europees ISO 9001, ISO 14001 i ISO 28000.',
   },
   es: {
     eyebrow1: 'Quiénes Somos',
-    eyebrow2: 'Propósito e Identidad',
-    title: 'Redefinimos el transporte con ingeniería de alto nivel',
+    eyebrow2: 'Empresa e Infraestructura',
+    title: 'Compromiso operativo en cada kilómetro de la cadena logística',
     p1Lead: 'Trans Worldwide',
-    p1Rest: 'es una compañía de transporte y logística multimodal de alta precisión. Inspirados en los estándares más exigentes de la ingeniería industrial europea, unimos flotas modernas, soluciones digitales conectadas e infraestructura sin emisiones.',
-    p2: 'Nuestra misión es transformar las cadenas de suministro globales en circuitos inteligentes, silenciosos y sostenibles, garantizando la máxima trazabilidad para los sectores farmacéutico, aeroespacial, tecnológico y de alto valor.',
-    hqBadge: 'Sede Central · Barcelona Tech Hub',
-    hqTitle: 'Centro de Operaciones e Inteligencia Logística',
-    hqSub: 'Instalaciones de vanguardia con monitorización de rutas 24/7, despacho aduanero automatizado y gestión de flotas conectadas.',
-    fleetBadge: 'Flota Propia · E-Tron & Euro VI-E',
-    fleetTitle: 'Más de 880 unidades equipadas con aerodinámica avanzada',
-    fleetSub: 'Capacidad de carga homogénea, sensores telemáticos de presión y estaciones propias de recarga ultrarrápida.',
+    p1Rest: 'es un operador de transporte y logística multimodal con sede en la Zona Franca de Barcelona. Unimos flota propia de carretera, líneas marítimas y aéreas y almacenes regulados bajo estándares europeos.',
+    p2: 'Trabajamos para empresas industriales, laboratorios farmacéuticos, fabricantes y distribuidores que exigen puntualidad documental, control térmico y reducción efectiva de emisiones.',
+    hqBadge: 'Sede Central · Barcelona',
+    hqTitle: 'Edificio Nexus B · Zona Franca',
+    hqSub: 'Dirección operativa, departamento aduanero OEA y atención comercial B2B.',
+    fleetBadge: 'Flota Propia · 880+ Unidades',
+    fleetTitle: 'Base logística y flota de largo recorrido',
+    fleetSub: 'Tractoras pesadas Euro VI-E y vehículos eléctricos revisados en base propia.',
+    opsBadge: 'Sala de Tráfico · 24/7',
+    opsTitle: 'Centro de coordinación y despacho de rutas',
+    opsSub: 'Equipo de tráfico supervisando escalas portuarias, ventanas de descarga e incidencias.',
+    warehouseBadge: 'Almacén Regulado · Cadena de Frío',
+    warehouseTitle: 'Plataforma de almacenaje y preparación paletizada',
+    warehouseSub: 'Áreas diferenciadas de carga seca y cámaras calibradas de +2°C a -20°C.',
     stat1Label: 'Superficie Logística',
-    stat1Sub: 'Muelles de carga inteligentes',
-    stat2Label: 'Flota Sostenible',
+    stat1Sub: 'Muelles de carga operativos',
+    stat2Label: 'Flota en Servicio',
     stat2Unit: 'Vehículos',
-    stat2Sub: 'Plan de transición verde 2030',
-    stat3Label: 'Trazabilidad Satelital',
-    stat3Sub: 'Control de integridad por segundo',
+    stat2Sub: 'Camiones y furgonetas eléctricas',
+    stat3Label: 'Trazabilidad',
+    stat3Sub: 'Seguimiento GPS y registro térmico',
     pillarPrefix: 'Pilar',
     values: [
       {
-        title: 'Precisión Tecnológica',
-        description: 'Integramos sistemas predictivos de enrutamiento dinámico y sensorización IOT continua para eliminar retrasos y optimizar consumos.',
+        title: 'Control de Rutas',
+        description: 'Planificación directa desde nuestra sala de tráfico con confirmación horaria en muelle.',
       },
       {
-        title: 'Sostenibilidad Real',
-        description: 'Lideramos la descarbonización logística con flotas eléctricas puras, buques híbridos eólicos y biocombustibles certificados.',
+        title: 'Reducción de Emisiones',
+        description: 'Renovación continua con furgonetas eléctricas urbanas, combustible HVO y grupaje marítimo.',
       },
       {
-        title: 'Seguridad y Fiabilidad',
-        description: 'Garantizamos un nivel de servicio (SLA) del 99.85% con trazabilidad integral de temperatura, humedad y sellado biométrico.',
+        title: 'Seguridad Documental',
+        description: 'Operativa certificada OEA, custodia en tránsito y control continuo de temperatura en cargas críticas.',
       },
       {
-        title: 'Visión Global Conectada',
-        description: 'Conectamos más de 140 países mediante nodos multimodales sincronizados con plataformas de datos abiertas para clientes.',
+        title: 'Alcance Internacional',
+        description: 'Cobertura en más de 140 países mediante red consolidada de puertos y aeropuertos.',
       },
     ],
-    trustTitle: 'Compromiso de neutralidad climática y certificaciones ISO',
-    trustDesc: 'Operaciones auditadas bajo las normas ISO 9001 (Calidad), ISO 14001 (Gestión Ambiental) e ISO 28000 (Seguridad en la Cadena de Suministro).',
+    trustTitle: 'Certificaciones de calidad, medio ambiente y seguridad',
+    trustDesc: 'Procesos auditados anualmente conforme a las normas europeas ISO 9001, ISO 14001 e ISO 28000.',
   },
   en: {
     eyebrow1: 'About Us',
-    eyebrow2: 'Purpose & Identity',
-    title: 'Redefining freight with high-precision engineering',
+    eyebrow2: 'Company & Facilities',
+    title: 'Operational reliability across every mile of your supply chain',
     p1Lead: 'Trans Worldwide',
-    p1Rest: 'is a high-precision multimodal transport and logistics operator. Built upon rigorous industrial engineering standards, we unite next-generation fleets, connected telemetry software, and zero-emission corridor infrastructure.',
-    p2: 'Our mission is to transform global supply chains into intelligent, quiet, and sustainable corridors, ensuring uninterrupted cold-chain and security traceability for pharmaceutical, aerospace, and high-tech industries.',
-    hqBadge: 'Headquarters · Barcelona Tech Hub',
-    hqTitle: 'Operations & Logistics Intelligence Center',
-    hqSub: 'State-of-the-art command facility featuring 24/7 corridor telemetry, automated customs clearance, and connected fleet dispatch.',
-    fleetBadge: 'Owned Fleet · E-Tron & Euro VI-E',
-    fleetTitle: 'Over 880 units equipped with advanced aerodynamics',
-    fleetSub: 'Standardized cargo bays, dynamic load-balance telemetry sensors, and proprietary fast-charging corridors.',
-    stat1Label: 'Logistics Footprint',
-    stat1Sub: 'Smart automated loading bays',
-    stat2Label: 'Clean Fleet',
+    p1Rest: 'is a multimodal freight forwarder and logistics operator headquartered in Barcelona Zona Franca. We combine an owned European road fleet with scheduled ocean/air capacity and temperature-controlled warehousing.',
+    p2: 'We serve industrial manufacturers, pharmaceutical laboratories, and commercial distributors that depend on punctual transit times, compliant customs filings, and verifiable emissions reporting.',
+    hqBadge: 'Headquarters · Barcelona',
+    hqTitle: 'Nexus B Building · Zona Franca',
+    hqSub: 'Executive operations, AEO customs brokerage team, and B2B client support.',
+    fleetBadge: 'Owned Fleet · 880+ Units',
+    fleetTitle: 'Barcelona truck yard & long-haul fleet',
+    fleetSub: 'Euro VI-E heavy tractors and urban electric vans maintained in-house.',
+    opsBadge: 'Dispatch Room · 24/7',
+    opsTitle: 'Traffic planning & route operations center',
+    opsSub: 'Dispatch coordinators tracking port cut-offs, dock appointments, and active transit.',
+    warehouseBadge: 'Regulated Depot · Cold Chain',
+    warehouseTitle: 'High-bay pallet warehousing & cross-docking',
+    warehouseSub: 'Dedicated ambient zones alongside calibrated +2°C to -20°C cold rooms.',
+    stat1Label: 'Warehouse Footprint',
+    stat1Sub: 'Active loading docks',
+    stat2Label: 'Active Fleet',
     stat2Unit: 'Vehicles',
-    stat2Sub: '2030 green transition plan',
-    stat3Label: 'Satellite Traceability',
-    stat3Sub: 'Second-by-second cargo audit',
+    stat2Sub: 'Heavy trucks & electric vans',
+    stat3Label: 'Traceability',
+    stat3Sub: 'GPS & calibrated thermal logs',
     pillarPrefix: 'Pillar',
     values: [
       {
-        title: 'Technological Precision',
-        description: 'Predictive dynamic routing and continuous IoT telemetry eliminate bottlenecks and minimize energy overhead.',
+        title: 'Route Supervision',
+        description: 'Direct coordination from our operations floor with verified loading and unloading appointments.',
       },
       {
-        title: 'Verified Sustainability',
-        description: 'Driving freight decarbonization with all-electric trucks, wind-assisted ocean vessels, and certified e-fuels.',
+        title: 'Verified Decarbonization',
+        description: 'Steady transition to electric city delivery vans, renewable HVO diesel, and consolidated sea freight.',
       },
       {
-        title: 'Security & Reliability',
-        description: 'We uphold a 99.85% SLA backed by continuous temperature, humidity, and biometric seal monitoring.',
+        title: 'Customs & Cargo Security',
+        description: 'AEO-authorized customs clearance alongside continuous thermal supervision for sensitive stock.',
       },
       {
-        title: 'Connected Global Reach',
-        description: 'Linking over 140 countries through synchronized multimodal hubs with open telemetry APIs for enterprise clients.',
+        title: 'International Network',
+        description: 'Door-to-door logistics spanning 140+ countries through established port and airport partners.',
       },
     ],
-    trustTitle: 'Climate neutrality commitment & ISO certifications',
-    trustDesc: 'Operations independently audited under ISO 9001 (Quality), ISO 14001 (Environmental Management), and ISO 28000 (Supply Chain Security).',
+    trustTitle: 'Quality, environmental, and supply chain security certifications',
+    trustDesc: 'Operations audited annually under European standards ISO 9001, ISO 14001, and ISO 28000.',
   },
 };
 
 export const AboutSection: React.FC = () => {
   const { language } = useLanguage();
   const t = ABOUT_COPY[language];
-  const icons = [Cpu, Leaf, ShieldCheck, Compass];
+  const icons = [Truck, Leaf, ShieldCheck, Compass];
 
   return (
     <section id="qui-som" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Narrative Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
               <span>{t.eyebrow1}</span>
               <span aria-hidden="true">·</span>
               <span>{t.eyebrow2}</span>
@@ -188,75 +213,107 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Corporate Facilities & Fleet Visual Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
-          <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-lg bg-[#0F2942] group">
-            <div className="aspect-[4/5] sm:aspect-[3/4] lg:h-full relative overflow-hidden">
-              <img
+        {/* Expanded 4-Photo Documentary Infrastructure Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+            <div className="aspect-[16/10] relative overflow-hidden">
+              <SafeImage
                 src="/assets/images/headquarters_clean.jpg"
                 alt={t.hqTitle}
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/95 via-[#0F2942]/30 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#E7FAEE] bg-[#D9027D] px-2.5 py-1 rounded inline-block">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
                   {t.hqBadge}
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight">
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
                   {t.hqTitle}
                 </h3>
-                <p className="text-xs text-[#CBE6FA] line-clamp-2">
-                  {t.hqSub}
-                </p>
+                <p className="text-xs text-[#CBE6FA]">{t.hqSub}</p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 flex flex-col justify-between gap-8">
-            <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-lg bg-[#0F2942] group">
-              <div className="aspect-[16/9] relative overflow-hidden">
-                <img
-                  src="/assets/images/fleet_clean.jpg"
-                  alt={t.fleetTitle}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/95 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-white bg-[#D9027D] px-2.5 py-1 rounded inline-block">
-                    {t.fleetBadge}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-white">
-                    {t.fleetTitle}
-                  </h3>
-                  <p className="text-xs text-[#CBE6FA]">
-                    {t.fleetSub}
-                  </p>
+          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+            <div className="aspect-[16/10] relative overflow-hidden">
+              <SafeImage
+                src="/assets/images/ops_center_real.jpg"
+                alt={t.opsTitle}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                  {t.opsBadge}
                 </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                  {t.opsTitle}
+                </h3>
+                <p className="text-xs text-[#CBE6FA]">{t.opsSub}</p>
               </div>
             </div>
+          </div>
 
-            {/* Strategic highlights strip in Very Light Green */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
-                <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat1Label}</div>
-                <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">125.000 <span className="text-xs font-sans text-[#D9027D] font-bold">m²</span></div>
-                <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat1Sub}</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
-                <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat2Label}</div>
-                <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">880+ <span className="text-xs font-sans text-[#D9027D] font-bold">{t.stat2Unit}</span></div>
-                <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat2Sub}</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm col-span-2 sm:col-span-1">
-                <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat3Label}</div>
-                <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">100% <span className="text-xs font-sans text-[#D9027D] font-bold">IOT</span></div>
-                <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat3Sub}</p>
+          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+            <div className="aspect-[16/10] relative overflow-hidden">
+              <SafeImage
+                src="/assets/images/fleet_clean.jpg"
+                alt={t.fleetTitle}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                  {t.fleetBadge}
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                  {t.fleetTitle}
+                </h3>
+                <p className="text-xs text-[#CBE6FA]">{t.fleetSub}</p>
               </div>
             </div>
+          </div>
+
+          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+            <div className="aspect-[16/10] relative overflow-hidden">
+              <SafeImage
+                src="/assets/images/warehouse_cold_real.jpg"
+                alt={t.warehouseTitle}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                  {t.warehouseBadge}
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
+                  {t.warehouseTitle}
+                </h3>
+                <p className="text-xs text-[#CBE6FA]">{t.warehouseSub}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Strategic highlights strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
+          <div className="p-5 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+            <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat1Label}</div>
+            <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">125.000 <span className="text-xs font-sans text-[#D9027D] font-bold">m²</span></div>
+            <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat1Sub}</p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+            <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat2Label}</div>
+            <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">880+ <span className="text-xs font-sans text-[#D9027D] font-bold">{t.stat2Unit}</span></div>
+            <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat2Sub}</p>
+          </div>
+
+          <div className="p-5 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+            <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat3Label}</div>
+            <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">100% <span className="text-xs font-sans text-[#D9027D] font-bold">GPS</span></div>
+            <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat3Sub}</p>
           </div>
         </div>
 
@@ -267,11 +324,11 @@ export const AboutSection: React.FC = () => {
             return (
               <div
                 key={item.title}
-                className="bg-[#E7FAEE] rounded-xl p-7 border border-[#9BE0B8] shadow-sm hover:shadow-lg hover:border-[#D9027D] transition-all duration-300 group flex flex-col justify-between"
+                className="bg-[#E7FAEE] rounded-xl p-7 border border-[#9BE0B8] shadow-sm hover:shadow-md hover:border-[#D9027D] transition-all duration-200 group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#CBE6FA] border border-[#8EC5EC] flex items-center justify-center text-[#D9027D] mb-6 group-hover:bg-[#D9027D] group-hover:text-white transition-colors duration-200">
-                    <Icon className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-lg bg-[#CBE6FA] border border-[#8EC5EC] flex items-center justify-center text-[#D9027D] mb-5 group-hover:bg-[#D9027D] group-hover:text-white transition-colors duration-200">
+                    <Icon className="w-5 h-5" />
                   </div>
                   <div className="text-xs font-mono text-[#D9027D] font-bold mb-1">{t.pillarPrefix} 0{idx + 1}</div>
                   <h3 className="text-lg font-bold text-[#0F2942] mb-2">{item.title}</h3>
@@ -283,7 +340,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Corporate Trust Strip */}
-        <div className="mt-16 p-8 bg-[#E7FAEE] rounded-xl border border-[#9BE0B8] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-14 p-7 bg-[#E7FAEE] rounded-xl border border-[#9BE0B8] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
             <h4 className="text-base font-bold text-[#0F2942]">
               {t.trustTitle}
@@ -292,10 +349,12 @@ export const AboutSection: React.FC = () => {
               {t.trustDesc}
             </p>
           </div>
-          <div className="flex items-center gap-4 shrink-0 text-xs font-bold text-[#0F2942] uppercase tracking-wider">
-            <span className="px-3 py-1.5 rounded bg-[#CBE6FA] border border-[#8EC5EC]">ISO 9001</span>
-            <span className="px-3 py-1.5 rounded bg-[#CBE6FA] border border-[#8EC5EC]">ISO 14001</span>
-            <span className="px-3 py-1.5 rounded bg-[#CBE6FA] border border-[#8EC5EC]">ISO 28000</span>
+          <div className="flex items-center gap-3 shrink-0 text-xs font-mono font-bold text-[#0F2942] uppercase tracking-wider">
+            <span>ISO 9001</span>
+            <span aria-hidden="true" className="text-[#D9027D]">·</span>
+            <span>ISO 14001</span>
+            <span aria-hidden="true" className="text-[#D9027D]">·</span>
+            <span>ISO 28000</span>
           </div>
         </div>
       </div>

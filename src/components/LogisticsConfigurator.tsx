@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sliders, Zap, ShieldCheck, Thermometer, Clock, ArrowRight, Check, Sparkles, Box } from 'lucide-react';
+import { Sliders, Zap, ShieldCheck, Thermometer, Clock, ArrowRight, Check, Box } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
 
@@ -11,7 +11,8 @@ interface LogisticsConfiguratorProps {
 const CONFIG_COPY: Record<
   Language,
   {
-    eyebrow: string;
+    eyebrow1: string;
+    eyebrow2: string;
     title: string;
     subtitle: string;
     step1: string;
@@ -25,6 +26,7 @@ const CONFIG_COPY: Record<
     step5Title: string;
     step5Desc: string;
     previewTitle: string;
+    previewBadge: string;
     labelVector: string;
     labelWindow: string;
     labelCargo: string;
@@ -47,132 +49,138 @@ const CONFIG_COPY: Record<
   }
 > = {
   ca: {
-    eyebrow: 'Configurador Dinàmic de Servei',
-    title: 'Personalitza la teva solució de transport',
-    subtitle: 'Ajusta en temps real les variables de la teva cadena logística: tipus de vector, règim de temps, control tèrmic i telemetria satel·lital.',
-    step1: '1. Tipologia de Vector Logístic',
+    eyebrow1: 'Calculadora de Servei',
+    eyebrow2: 'Tarifa Orientativa',
+    title: 'Configura la teva tramesa',
+    subtitle: 'Selecciona la modalitat de transport, el termini d’entrega, les condicions de la càrrega i el pes per obtenir una estimació immediata.',
+    step1: '1. Modalitat de Transport',
     services: [
-      { id: 'internacional', label: 'Internacional', sub: 'Multimodal aeri & marítim' },
-      { id: 'nacional', label: 'Nacional', sub: 'Corredor elèctric peninsular' },
-      { id: 'ultima_milla', label: 'Última Milla', sub: 'Micro-hubs & pods urbans' },
+      { id: 'internacional', label: 'Internacional', sub: 'Marítim FCL/LCL i aeri' },
+      { id: 'nacional', label: 'Nacional', sub: 'Camions troncals 24h' },
+      { id: 'ultima_milla', label: 'Distribució Urbana', sub: 'Furgonetes elèctriques ZBE' },
     ],
-    step2: '2. Règim de Velocitat de Lliurament',
-    speedStandard: 'Estàndard Eco',
-    speedExpress: 'Exprés Prioritari',
-    step3: '3. Tipologia de Càrrega i Requisits Especials',
+    step2: '2. Termini d’Entrega',
+    speedStandard: 'Estàndard',
+    speedExpress: 'Urgent / Exprés',
+    step3: '3. Tipologia de Mercaderia',
     cargos: [
-      { id: 'general', label: 'General / Industrial', desc: 'Paletitzat estàndard' },
-      { id: 'refrigerada', label: 'Refrigerada / Farmàcia', desc: 'IOT -20°C a +15°C' },
-      { id: 'fragil', label: 'Fràgil / Alt Valor', desc: 'Amortiment cinètic' },
+      { id: 'general', label: 'General / Palets', desc: 'Càrrega seca estàndard' },
+      { id: 'refrigerada', label: 'Refrigerada / Farma', desc: 'Control tèrmic -20°C a +15°C' },
+      { id: 'fragil', label: 'Fràgil / Delicada', desc: 'Subjecció i amortiment especial' },
     ],
-    step4: '4. Pes de la Càrrega (kg)',
-    step5Title: 'Seguiment Avançat Satel·lital & IOT',
-    step5Desc: 'Monitoratge per segon de vibracions, temperatura, humitat i obertura biomètrica de portes.',
-    previewTitle: 'Vista Prèvia · Servei Configurat',
-    labelVector: 'Vector Principal',
-    labelWindow: 'Finestra d’Entrega',
-    labelCargo: 'Modalitat de Càrrega',
-    labelWeight: 'Massa Total',
-    labelTelemetry: 'Telemetria IOT',
-    telemetryActive: 'Activa (Canal 24/7)',
-    telemetryBasic: 'Bàsica',
-    labelEmissions: 'Emissions Evitades',
-    estLabel: 'Tarifa Estimada Personalitzada',
-    estNote: 'Preu orientatiu sense IVA subjecte a auditoria dimensional i inspecció duanera.',
-    cta: 'Sol·licitar Cotització Personalitzada',
+    step4: '4. Pes Brut Estimat (kg)',
+    step5Title: 'Seguiment GPS i Registre Tèrmic Avançat',
+    step5Desc: 'Inclou alertes de temperatura, ubicació contínua i comprovant digital d’entrega signat.',
+    previewTitle: 'Resum del Servei',
+    previewBadge: 'Càlcul orientatiu',
+    labelVector: 'Servei',
+    labelWindow: 'Termini Estimat',
+    labelCargo: 'Tipus de Càrrega',
+    labelWeight: 'Pes Total',
+    labelTelemetry: 'Control i Seguiment',
+    telemetryActive: 'GPS + Registre Tèrmic',
+    telemetryBasic: 'Seguiment Estàndard',
+    labelEmissions: 'Reducció d’Emissions',
+    estLabel: 'Import Estimat Sense IVA',
+    estNote: 'Tarifa orientativa subjecta a cubicatge real, codis postals exactes i tràmits duaners.',
+    cta: 'Sol·licitar Pressupost Formal',
     hours: {
       intlExpress: '48 - 72 h',
-      intlStd: '5 - 7 dies',
+      intlStd: '5 - 10 dies',
       natExpress: '< 12 h (Nocturn)',
-      natStd: '24 h',
-      lastExpress: '45 - 60 min',
-      lastStd: '2 - 3 h',
+      natStd: '24 h laborables',
+      lastExpress: '1 - 2 h',
+      lastStd: 'Franja matí / tarda',
     },
   },
   es: {
-    eyebrow: 'Configurador Dinámico de Servicio',
-    title: 'Personaliza tu solución de transporte',
-    subtitle: 'Ajusta en tiempo real las variables de tu cadena logística: tipo de vector, régimen horario, control térmico y telemetría satelital.',
-    step1: '1. Tipología de Vector Logístico',
+    eyebrow1: 'Calculadora de Servicio',
+    eyebrow2: 'Tarifa Orientativa',
+    title: 'Configura tu envío',
+    subtitle: 'Selecciona la modalidad de transporte, el plazo de entrega, las condiciones de la mercancía y el peso para obtener una estimación inmediata.',
+    step1: '1. Modalidad de Transporte',
     services: [
-      { id: 'internacional', label: 'Internacional', sub: 'Multimodal aéreo & marítimo' },
-      { id: 'nacional', label: 'Nacional', sub: 'Corredor eléctrico peninsular' },
-      { id: 'ultima_milla', label: 'Última Milla', sub: 'Micro-hubs & pods urbanos' },
+      { id: 'internacional', label: 'Internacional', sub: 'Marítimo FCL/LCL y aéreo' },
+      { id: 'nacional', label: 'Nacional', sub: 'Camiones troncales 24h' },
+      { id: 'ultima_milla', label: 'Distribución Urbana', sub: 'Furgonetas eléctricas ZBE' },
     ],
-    step2: '2. Régimen de Velocidad de Entrega',
-    speedStandard: 'Estándar Eco',
-    speedExpress: 'Exprés Prioritario',
-    step3: '3. Tipología de Carga y Requisitos Especiales',
+    step2: '2. Plazo de Entrega',
+    speedStandard: 'Estándar',
+    speedExpress: 'Urgente / Exprés',
+    step3: '3. Tipología de Mercancía',
     cargos: [
-      { id: 'general', label: 'General / Industrial', desc: 'Paletizado estándar' },
-      { id: 'refrigerada', label: 'Refrigerada / Farmacia', desc: 'IOT -20°C a +15°C' },
-      { id: 'fragil', label: 'Frágil / Alto Valor', desc: 'Amortiguación cinética' },
+      { id: 'general', label: 'General / Palés', desc: 'Carga seca estándar' },
+      { id: 'refrigerada', label: 'Refrigerada / Farma', desc: 'Control térmico -20°C a +15°C' },
+      { id: 'fragil', label: 'Frágil / Delicada', desc: 'Sujeción y amortiguación especial' },
     ],
-    step4: '4. Peso de la Carga (kg)',
-    step5Title: 'Seguimiento Avanzado Satelital & IOT',
-    step5Desc: 'Monitorización por segundo de vibraciones, temperatura, humedad y apertura biométrica de puertas.',
-    previewTitle: 'Vista Previa · Servicio Configurado',
-    labelVector: 'Vector Principal',
-    labelWindow: 'Ventana de Entrega',
-    labelCargo: 'Modalidad de Carga',
-    labelWeight: 'Masa Total',
-    labelTelemetry: 'Telemetría IOT',
-    telemetryActive: 'Activa (Canal 24/7)',
-    telemetryBasic: 'Básica',
-    labelEmissions: 'Emisiones Evitadas',
-    estLabel: 'Tarifa Estimada Personalizada',
-    estNote: 'Precio orientativo sin IVA sujeto a auditoría dimensional e inspección aduanera.',
-    cta: 'Solicitar Cotización Personalizada',
+    step4: '4. Peso Bruto Estimado (kg)',
+    step5Title: 'Seguimiento GPS y Registro Térmico Avanzado',
+    step5Desc: 'Incluye alertas de temperatura, localización continua y albarán digital firmado en descarga.',
+    previewTitle: 'Resumen del Servicio',
+    previewBadge: 'Cálculo orientativo',
+    labelVector: 'Servicio',
+    labelWindow: 'Plazo Estimado',
+    labelCargo: 'Tipo de Carga',
+    labelWeight: 'Peso Total',
+    labelTelemetry: 'Control y Seguimiento',
+    telemetryActive: 'GPS + Registro Térmico',
+    telemetryBasic: 'Seguimiento Estándar',
+    labelEmissions: 'Reducción de Emisiones',
+    estLabel: 'Importe Estimado Sin IVA',
+    estNote: 'Tarifa orientativa sujeta a cubicaje real, códigos postales exactos y despacho aduanero.',
+    cta: 'Solicitar Presupuesto Formal',
     hours: {
       intlExpress: '48 - 72 h',
-      intlStd: '5 - 7 días',
+      intlStd: '5 - 10 días',
       natExpress: '< 12 h (Nocturno)',
-      natStd: '24 h',
-      lastExpress: '45 - 60 min',
-      lastStd: '2 - 3 h',
+      natStd: '24 h laborables',
+      lastExpress: '1 - 2 h',
+      lastStd: 'Franja mañana / tarde',
     },
   },
   en: {
-    eyebrow: 'Dynamic Service Configurator',
-    title: 'Configure your freight solution',
-    subtitle: 'Tune your supply chain parameters in real time: transport vector, transit speed, cold-chain controls, and satellite telemetry.',
-    step1: '1. Logistics Vector Type',
+    eyebrow1: 'Freight Rate Calculator',
+    eyebrow2: 'Indicative Estimate',
+    title: 'Configure your shipment',
+    subtitle: 'Select transport mode, transit priority, cargo handling requirements, and weight to calculate an immediate rate estimate.',
+    step1: '1. Transport Mode',
     services: [
-      { id: 'internacional', label: 'International', sub: 'Multimodal air & ocean' },
-      { id: 'nacional', label: 'National', sub: 'Peninsular electric corridor' },
-      { id: 'ultima_milla', label: 'Last-Mile', sub: 'Micro-hubs & urban pods' },
+      { id: 'internacional', label: 'International', sub: 'Ocean FCL/LCL & air freight' },
+      { id: 'nacional', label: 'National', sub: '24h mainland linehaul' },
+      { id: 'ultima_milla', label: 'Urban Delivery', sub: 'Electric LEZ delivery vans' },
     ],
-    step2: '2. Delivery Speed Tier',
-    speedStandard: 'Eco Standard',
+    step2: '2. Transit Priority',
+    speedStandard: 'Standard',
     speedExpress: 'Priority Express',
-    step3: '3. Cargo Classification & Special Handling',
+    step3: '3. Cargo Classification',
     cargos: [
-      { id: 'general', label: 'General / Industrial', desc: 'Standard palletized' },
-      { id: 'refrigerada', label: 'Cold-Chain / Pharma', desc: 'IoT -20°C to +15°C' },
-      { id: 'fragil', label: 'Fragile / High Value', desc: 'Kinetic dampening' },
+      { id: 'general', label: 'General / Palletized', desc: 'Standard dry freight' },
+      { id: 'refrigerada', label: 'Cold-Chain / Pharma', desc: 'Controlled -20°C to +15°C' },
+      { id: 'fragil', label: 'Fragile / Delicate', desc: 'Reinforced air-ride bracing' },
     ],
-    step4: '4. Cargo Weight (kg)',
-    step5Title: 'Advanced Satellite & IoT Tracking',
-    step5Desc: 'Per-second monitoring of shock vectors, temperature, humidity, and biometric door seals.',
-    previewTitle: 'Live Preview · Configured Service',
-    labelVector: 'Primary Vector',
-    labelWindow: 'Delivery Window',
-    labelCargo: 'Cargo Modality',
-    labelWeight: 'Total Mass',
-    labelTelemetry: 'IoT Telemetry',
-    telemetryActive: 'Active (24/7 Feed)',
-    telemetryBasic: 'Standard',
-    labelEmissions: 'Avoided Emissions',
-    estLabel: 'Estimated Custom Rate',
-    estNote: 'Indicative net quote subject to dimensional audit and customs clearance.',
-    cta: 'Request Custom Quote',
+    step4: '4. Estimated Gross Weight (kg)',
+    step5Title: 'GPS Tracking & Thermal Compliance Log',
+    step5Desc: 'Includes setpoint excursion alerts, live route updates, and electronic proof of delivery.',
+    previewTitle: 'Shipment Summary',
+    previewBadge: 'Indicative quote',
+    labelVector: 'Service',
+    labelWindow: 'Transit Window',
+    labelCargo: 'Cargo Type',
+    labelWeight: 'Total Weight',
+    labelTelemetry: 'Tracking & Telemetry',
+    telemetryActive: 'GPS + Thermal Logging',
+    telemetryBasic: 'Standard Tracking',
+    labelEmissions: 'Emissions Reduction',
+    estLabel: 'Estimated Net Rate (Excl. VAT)',
+    estNote: 'Indicative estimate subject to exact pallet dimensions, postal codes, and customs duties.',
+    cta: 'Request Formal Quote',
     hours: {
       intlExpress: '48 - 72 hrs',
-      intlStd: '5 - 7 days',
+      intlStd: '5 - 10 days',
       natExpress: '< 12 hrs (Overnight)',
-      natStd: '24 hrs',
-      lastExpress: '45 - 60 min',
-      lastStd: '2 - 3 hrs',
+      natStd: '24 business hrs',
+      lastExpress: '1 - 2 hrs',
+      lastStd: 'AM / PM slot',
     },
   },
 };
@@ -202,7 +210,7 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
     ? (deliverySpeed === 'expres' ? t.hours.natExpress : t.hours.natStd)
     : (deliverySpeed === 'expres' ? t.hours.lastExpress : t.hours.lastStd);
 
-  const co2Reduction = serviceType === 'internacional' ? '38%' : serviceType === 'nacional' ? '62%' : '100%';
+  const co2Reduction = serviceType === 'internacional' ? '32%' : serviceType === 'nacional' ? '48%' : '100%';
 
   const activeServiceLabel = t.services.find((s) => s.id === serviceType)?.label || serviceType;
   const activeCargoLabel = t.cargos.find((c) => c.id === cargoType)?.label || cargoType;
@@ -213,7 +221,7 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
         ? language === 'en' ? 'International Freight' : language === 'es' ? 'Transporte Internacional' : 'Transport Internacional'
         : serviceType === 'nacional'
         ? language === 'en' ? 'National Distribution' : language === 'es' ? 'Distribución Nacional' : 'Distribució Nacional'
-        : language === 'en' ? 'Last-Mile Logistics' : language === 'es' ? 'Logística de Última Milla' : 'Logística d’Última Milla';
+        : language === 'en' ? 'Urban Distribution' : language === 'es' ? 'Distribución Urbana' : 'Distribució Urbana';
     onOpenQuoteWithDetails(mappedService);
   };
 
@@ -228,11 +236,11 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
             <Sliders className="w-4 h-4" />
-            <span>{t.eyebrow}</span>
+            <span>{t.eyebrow1}</span>
             <span aria-hidden="true">·</span>
-            <span>MMI Tech Suite</span>
+            <span>{t.eyebrow2}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance text-[#0F2942]">
             {t.title}
@@ -245,7 +253,7 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
         {/* 2-Column Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls Column in Pastel Blue */}
-          <div className="lg:col-span-7 rounded-2xl p-6 sm:p-8 border shadow-xl bg-[#CBE6FA] border-[#8EC5EC] space-y-7">
+          <div className="lg:col-span-7 rounded-2xl p-6 sm:p-8 border shadow-lg bg-[#CBE6FA] border-[#8EC5EC] space-y-7">
             {/* Step 1: Service Type */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-3">
@@ -257,9 +265,9 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
                     key={s.id}
                     type="button"
                     onClick={() => setServiceType(s.id)}
-                    className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
+                    className={`p-4 rounded-xl border text-left transition-all cursor-pointer relative overflow-hidden ${
                       serviceType === s.id
-                        ? 'border-[#D9027D] bg-[#E7FAEE] ring-2 ring-[#D9027D] shadow-md'
+                        ? 'border-[#D9027D] bg-[#E7FAEE] ring-2 ring-[#D9027D] shadow-sm'
                         : 'border-[#9BE0B8] hover:border-[#D9027D] bg-[#E7FAEE]/75'
                     }`}
                   >
@@ -288,9 +296,9 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
                 <button
                   type="button"
                   onClick={() => setDeliverySpeed('standard')}
-                  className={`py-3 px-4 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`py-3 px-4 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     deliverySpeed === 'standard'
-                      ? 'bg-[#D9027D] text-white shadow-md shadow-[#D9027D]/25'
+                      ? 'bg-[#D9027D] text-white shadow-sm'
                       : 'text-[#0F2942] hover:bg-[#CBE6FA]/50'
                   }`}
                 >
@@ -300,9 +308,9 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
                 <button
                   type="button"
                   onClick={() => setDeliverySpeed('expres')}
-                  className={`py-3 px-4 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`py-3 px-4 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     deliverySpeed === 'expres'
-                      ? 'bg-[#D9027D] text-white shadow-md shadow-[#D9027D]/25'
+                      ? 'bg-[#D9027D] text-white shadow-sm'
                       : 'text-[#0F2942] hover:bg-[#CBE6FA]/50'
                   }`}
                 >
@@ -325,7 +333,7 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
                       key={c.id}
                       type="button"
                       onClick={() => setCargoType(c.id)}
-                      className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                         cargoType === c.id
                           ? 'border-[#D9027D] bg-[#E7FAEE] ring-2 ring-[#D9027D] shadow-sm'
                           : 'border-[#9BE0B8] hover:border-[#D9027D] bg-[#E7FAEE]/75'
@@ -385,13 +393,13 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
               <button
                 type="button"
                 onClick={() => setAdvancedTracking(!advancedTracking)}
-                className={`w-14 h-8 rounded-full p-1 transition-colors duration-300 cursor-pointer relative shrink-0 ${
-                  advancedTracking ? 'bg-[#D9027D] shadow-md shadow-[#D9027D]/30' : 'bg-[#8EC5EC]'
+                className={`w-14 h-8 rounded-full p-1 transition-colors duration-200 cursor-pointer relative shrink-0 ${
+                  advancedTracking ? 'bg-[#D9027D]' : 'bg-[#8EC5EC]'
                 }`}
                 aria-label="Toggle advanced tracking"
               >
                 <div
-                  className={`w-6 h-6 rounded-full bg-white shadow-md transform transition-transform duration-300 ${
+                  className={`w-6 h-6 rounded-full bg-white shadow transform transition-transform duration-200 ${
                     advancedTracking ? 'translate-x-6' : 'translate-x-0'
                   } flex items-center justify-center`}
                 >
@@ -401,20 +409,15 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Live Preview Card in Very Light Green */}
+          {/* Right Column: Summary Card in Very Light Green */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl p-6 sm:p-7 border shadow-xl relative overflow-hidden bg-[#E7FAEE] border-[#9BE0B8]">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#D9027D]" />
-
+            <div className="rounded-2xl p-6 sm:p-7 border shadow-lg relative overflow-hidden bg-[#E7FAEE] border-[#9BE0B8]">
               <div className="flex items-center justify-between pb-4 border-b border-[#9BE0B8] mb-5">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#D9027D] animate-pulse" />
-                  <span className="text-xs uppercase tracking-widest font-mono text-[#0F2942] font-bold">
-                    {t.previewTitle}
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#CBE6FA] text-[#0F2942] border border-[#8EC5EC]">
-                  LIVE CALC
+                <span className="text-xs uppercase tracking-wider font-mono text-[#0F2942] font-bold">
+                  {t.previewTitle}
+                </span>
+                <span className="text-xs font-mono font-semibold text-[#15803D]">
+                  {t.previewBadge}
                 </span>
               </div>
 
@@ -471,7 +474,7 @@ export const LogisticsConfigurator: React.FC<LogisticsConfiguratorProps> = ({
                 <button
                   type="button"
                   onClick={handleRequestQuote}
-                  className="w-full group inline-flex items-center justify-center gap-3 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-xl transition-all duration-300 shadow-lg shadow-[#D9027D]/30 active:scale-[0.98] cursor-pointer animate-neon-pulse"
+                  className="w-full group inline-flex items-center justify-center gap-3 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-xl transition-colors duration-200 shadow-lg shadow-[#D9027D]/25 active:scale-[0.98] cursor-pointer"
                 >
                   <span>{t.cta}</span>
                   <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Globe2, Navigation, ArrowRight, ShieldCheck, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
+import { SafeImage } from './SafeImage';
 
 type RegionKey = 'europe' | 'asia' | 'americas';
 
@@ -16,6 +17,8 @@ interface RouteItem {
   co2Savings: string;
   hubs: string[];
   description: string;
+  image: string;
+  imageCaption: string;
   pathCoordinates: string;
 }
 
@@ -23,29 +26,33 @@ const ROUTES_BY_LANG: Record<Language, RouteItem[]> = {
   ca: [
     {
       id: 'corredor-mediterrani-nordic',
-      name: 'Corredor Transeuropeu Blau',
+      name: 'Corredor Transeuropeu per Carretera',
       regionKey: 'europe',
       regionLabel: 'Europa',
       transitTime: '18 - 24 hores',
       frequency: 'Sortides diàries cada 2 hores',
-      mode: 'Electrificat Troncal + H₂ Verd',
-      co2Savings: '-58% vs. gasoil clàssic',
-      hubs: ['Barcelona (Zona Franca)', 'Lió Hyper-Hub', 'Frankfurt Terminal 3', 'Rotterdam Port'],
-      description: 'Connexió troncal d’alta velocitat que uneix la península ibèrica amb el cor industrial d’Alemanya i els Països Baixos mitjançant combois elèctrics de megawatt charging.',
-      pathCoordinates: 'M 400 360 Q 420 310 460 270 T 520 210',
+      mode: 'Tractores Elèctriques i Euro VI-E HVO',
+      co2Savings: '-48% emissions vs. dièsel estàndard',
+      hubs: ['Barcelona (Zona Franca)', 'Lió', 'Frankfurt', 'Port de Rotterdam'],
+      description: 'Connexió troncal directa entre la península ibèrica i els principals pols industrials de França, Alemanya i els Països Baixos amb doble conductor.',
+      image: '/assets/images/highway_truck_clean.jpg',
+      imageCaption: 'Transport pesant regular entre Barcelona, Lió i Rotterdam',
+      pathCoordinates: 'M 410 265 Q 430 230 450 210 T 475 190',
     },
     {
       id: 'corredor-pacific-asia',
-      name: 'Corredor Transpacífic Seda Digital',
+      name: 'Ruta Marítima i Aèria Àsia-Mediterrani',
       regionKey: 'asia',
       regionLabel: 'Àsia',
-      transitTime: '3.5 dies (Aeri) / 11 dies (Marítim)',
-      frequency: '4 vols xàrter setmanals / 2 vaixells eòlics',
-      mode: 'Vaixell Híbrid Veles Rígides + Càrrega Aèria Directa',
-      co2Savings: '-42% d’empremta marítima',
-      hubs: ['Port de Barcelona', 'Dubai Gateway Air', 'Singapur Hub Marítim', 'Shanghai Tech Zone'],
-      description: 'Enllaç marítim i aeri ultraràpid per a càrrega d’alta tecnologia i semiconductors, optimitzat per models predictius de navegació marina.',
-      pathCoordinates: 'M 420 360 Q 600 390 750 420 T 880 340',
+      transitTime: '3 - 4 dies (Aeri) / 18 dies (Marítim)',
+      frequency: '4 consolidacions aèries setmanals / 2 sortides marítimes',
+      mode: 'Contenidor Marítim FCL/LCL + Càrrega Aèria',
+      co2Savings: '-32% per consolidació portuària',
+      hubs: ['Port de Barcelona', 'Dubai Jebel Ali', 'Singapur', 'Xangai'],
+      description: 'Enllaç regular de contenidors FCL/LCL i càrrega aèria per a electrònica, tèxtil i maquinària industrial amb seguiment duaner complet.',
+      image: '/assets/images/port_terminal_real.jpg',
+      imageCaption: 'Operativa de càrrega i descàrrega de contenidors al Port de Barcelona',
+      pathCoordinates: 'M 410 265 Q 600 320 710 330 T 810 260',
     },
     {
       id: 'corredor-transatlantic-america',
@@ -54,39 +61,45 @@ const ROUTES_BY_LANG: Record<Language, RouteItem[]> = {
       regionLabel: 'Amèrica',
       transitTime: '24 - 48 hores porta a porta',
       frequency: '5 freqüències setmanals',
-      mode: 'Aeronaval Sincronitzat + Distribució Interestatal',
-      co2Savings: '-34% d’emissions logístiques',
-      hubs: ['Barcelona Terminal T1', 'Hub Atlàntic Açores', 'Nova York JFK Logistics', 'Miami Gateway Hub'],
-      description: 'Via transatlàntica prioritària per a trameses farmacèutiques sensibles a la temperatura amb traçabilitat contínua per satèl·lit i duanes anticipades.',
-      pathCoordinates: 'M 390 350 Q 260 320 180 330 T 120 380',
+      mode: 'Xàrter Aeri + Distribució Terrestre',
+      co2Savings: '-28% en rutes optimitzades',
+      hubs: ['Barcelona El Prat', 'Madrid Barajas', 'Nova York JFK', 'Miami'],
+      description: 'Via aèria prioritària per a mercaderia farmacèutica, recanvis d’automoció i comerç urgent amb tramitació duanera anticipada.',
+      image: '/assets/images/air_cargo_real.jpg',
+      imageCaption: 'Càrrega de contenidors aeris ULD amb destinació Nord-amèrica',
+      pathCoordinates: 'M 410 265 Q 310 235 240 230 T 185 245',
     },
   ],
   es: [
     {
       id: 'corredor-mediterrani-nordic',
-      name: 'Corredor Transeuropeo Azul',
+      name: 'Corredor Transeuropeo por Carretera',
       regionKey: 'europe',
       regionLabel: 'Europa',
       transitTime: '18 - 24 horas',
       frequency: 'Salidas diarias cada 2 horas',
-      mode: 'Electrificado Troncal + H₂ Verde',
-      co2Savings: '-58% vs. diésel clásico',
-      hubs: ['Barcelona (Zona Franca)', 'Lyon Hyper-Hub', 'Frankfurt Terminal 3', 'Rotterdam Port'],
-      description: 'Conexión troncal de alta velocidad que une la península ibérica con el corazón industrial de Alemania y los Países Bajos mediante flotas eléctricas de carga megavatio.',
-      pathCoordinates: 'M 400 360 Q 420 310 460 270 T 520 210',
+      mode: 'Tractoras Eléctricas y Euro VI-E HVO',
+      co2Savings: '-48% emisiones vs. diésel estándar',
+      hubs: ['Barcelona (Zona Franca)', 'Lyon', 'Fráncfort', 'Puerto de Róterdam'],
+      description: 'Conexión troncal directa entre la península ibérica y los principales polos industriales de Francia, Alemania y Países Bajos con doble conductor.',
+      image: '/assets/images/highway_truck_clean.jpg',
+      imageCaption: 'Transporte pesado regular entre Barcelona, Lyon y Róterdam',
+      pathCoordinates: 'M 410 265 Q 430 230 450 210 T 475 190',
     },
     {
       id: 'corredor-pacific-asia',
-      name: 'Corredor Transpacífico Seda Digital',
+      name: 'Ruta Marítima y Aérea Asia-Mediterráneo',
       regionKey: 'asia',
       regionLabel: 'Asia',
-      transitTime: '3.5 días (Aéreo) / 11 días (Marítimo)',
-      frequency: '4 vuelos chárter semanales / 2 buques eólicos',
-      mode: 'Buque Híbrido Velas Rígidas + Carga Aérea Directa',
-      co2Savings: '-42% de huella marítima',
-      hubs: ['Puerto de Barcelona', 'Dubai Gateway Air', 'Singapur Hub Marítimo', 'Shanghai Tech Zone'],
-      description: 'Enlace marítimo y aéreo ultrarrápido para carga de alta tecnología y semiconductores, optimizado por modelos predictivos de navegación.',
-      pathCoordinates: 'M 420 360 Q 600 390 750 420 T 880 340',
+      transitTime: '3 - 4 días (Aéreo) / 18 días (Marítimo)',
+      frequency: '4 consolidaciones aéreas semanales / 2 salidas marítimas',
+      mode: 'Contenedor Marítimo FCL/LCL + Carga Aérea',
+      co2Savings: '-32% por consolidación portuaria',
+      hubs: ['Puerto de Barcelona', 'Dubái Jebel Ali', 'Singapur', 'Shanghái'],
+      description: 'Enlace regular de contenedores FCL/LCL y carga aérea para electrónica, textil y maquinaria industrial con despacho aduanero completo.',
+      image: '/assets/images/port_terminal_real.jpg',
+      imageCaption: 'Operativa de carga y descarga de contenedores en el Puerto de Barcelona',
+      pathCoordinates: 'M 410 265 Q 600 320 710 330 T 810 260',
     },
     {
       id: 'corredor-transatlantic-america',
@@ -95,39 +108,45 @@ const ROUTES_BY_LANG: Record<Language, RouteItem[]> = {
       regionLabel: 'América',
       transitTime: '24 - 48 horas puerta a puerta',
       frequency: '5 frecuencias semanales',
-      mode: 'Aeronaval Sincronizado + Distribución Interestatal',
-      co2Savings: '-34% de emisiones logísticas',
-      hubs: ['Barcelona Terminal T1', 'Hub Atlántico Azores', 'Nueva York JFK Logistics', 'Miami Gateway Hub'],
-      description: 'Vía transatlántica prioritaria para envíos farmacéuticos sensibles a la temperatura con trazabilidad satelital y despacho aduanero anticipado.',
-      pathCoordinates: 'M 390 350 Q 260 320 180 330 T 120 380',
+      mode: 'Chárter Aéreo + Distribución Terrestre',
+      co2Savings: '-28% en rutas optimizadas',
+      hubs: ['Barcelona El Prat', 'Madrid Barajas', 'Nueva York JFK', 'Miami'],
+      description: 'Vía aérea prioritaria para mercancía farmacéutica, repuestos de automoción y envíos urgentes con tramitación aduanera anticipada.',
+      image: '/assets/images/air_cargo_real.jpg',
+      imageCaption: 'Carga de contenedores aéreos ULD con destino Norteamérica',
+      pathCoordinates: 'M 410 265 Q 310 235 240 230 T 185 245',
     },
   ],
   en: [
     {
       id: 'corredor-mediterrani-nordic',
-      name: 'Blue Trans-European Corridor',
+      name: 'Trans-European Road Corridor',
       regionKey: 'europe',
       regionLabel: 'Europe',
       transitTime: '18 - 24 hours',
       frequency: 'Daily departures every 2 hours',
-      mode: 'Electrified Trunk + Green H₂',
-      co2Savings: '-58% vs. conventional diesel',
-      hubs: ['Barcelona (Zona Franca)', 'Lyon Hyper-Hub', 'Frankfurt Terminal 3', 'Rotterdam Port'],
-      description: 'High-speed heavy trunk corridor linking Iberia with the industrial hubs of Germany and the Netherlands via megawatt-charged electric fleets.',
-      pathCoordinates: 'M 400 360 Q 420 310 460 270 T 520 210',
+      mode: 'Electric Tractors & Euro VI-E HVO',
+      co2Savings: '-48% emissions vs. standard diesel',
+      hubs: ['Barcelona (Zona Franca)', 'Lyon', 'Frankfurt', 'Port of Rotterdam'],
+      description: 'Direct heavy linehaul connecting Iberia with industrial hubs across France, Germany, and the Netherlands via relay driver teams.',
+      image: '/assets/images/highway_truck_clean.jpg',
+      imageCaption: 'Scheduled heavy haulage linking Barcelona, Lyon, and Rotterdam',
+      pathCoordinates: 'M 410 265 Q 430 230 450 210 T 475 190',
     },
     {
       id: 'corredor-pacific-asia',
-      name: 'Digital Silk Trans-Pacific Corridor',
+      name: 'Asia-Mediterranean Ocean & Air Bridge',
       regionKey: 'asia',
       regionLabel: 'Asia',
-      transitTime: '3.5 days (Air) / 11 days (Ocean)',
-      frequency: '4 weekly air charters / 2 wind-hybrid vessels',
-      mode: 'Rigid-Sail Hybrid Vessel + Direct Air Freight',
-      co2Savings: '-42% maritime footprint',
-      hubs: ['Port of Barcelona', 'Dubai Gateway Air', 'Singapore Maritime Hub', 'Shanghai Tech Zone'],
-      description: 'High-priority ocean and air bridge for semiconductors and advanced technology freight, guided by predictive marine routing analytics.',
-      pathCoordinates: 'M 420 360 Q 600 390 750 420 T 880 340',
+      transitTime: '3 - 4 days (Air) / 18 days (Ocean)',
+      frequency: '4 weekly air consolidations / 2 ocean sailings',
+      mode: 'FCL/LCL Ocean Container + Air Cargo',
+      co2Savings: '-32% via port consolidation',
+      hubs: ['Port of Barcelona', 'Dubai Jebel Ali', 'Singapore', 'Shanghai'],
+      description: 'Scheduled ocean container and consolidated air freight for electronics, apparel, and industrial tooling with full customs clearance.',
+      image: '/assets/images/port_terminal_real.jpg',
+      imageCaption: 'Gantry crane container vessel operations at Port of Barcelona',
+      pathCoordinates: 'M 410 265 Q 600 320 710 330 T 810 260',
     },
     {
       id: 'corredor-transatlantic-america',
@@ -136,11 +155,13 @@ const ROUTES_BY_LANG: Record<Language, RouteItem[]> = {
       regionLabel: 'Americas',
       transitTime: '24 - 48 hours door-to-door',
       frequency: '5 weekly frequencies',
-      mode: 'Synchronized Air-Sea + Interstate Distribution',
-      co2Savings: '-34% logistics emissions',
-      hubs: ['Barcelona Terminal T1', 'Azores Atlantic Hub', 'New York JFK Logistics', 'Miami Gateway Hub'],
-      description: 'Priority transatlantic lane tailored for temperature-sensitive pharmaceutical freight with continuous satellite telemetry and pre-cleared customs.',
-      pathCoordinates: 'M 390 350 Q 260 320 180 330 T 120 380',
+      mode: 'Air Cargo Uplift + Road Distribution',
+      co2Savings: '-28% on optimized routings',
+      hubs: ['Barcelona El Prat', 'Madrid Barajas', 'New York JFK', 'Miami'],
+      description: 'Priority air lane engineered for pharmaceutical shipments, automotive spares, and urgent commercial consignments with pre-cleared customs.',
+      image: '/assets/images/air_cargo_real.jpg',
+      imageCaption: 'Airport tarmac loading of aluminum ULD containers bound for North America',
+      pathCoordinates: 'M 410 265 Q 310 235 240 230 T 185 245',
     },
   ],
 };
@@ -157,19 +178,21 @@ const ROUTES_UI: Record<
     hubLabel: string;
     hubName: string;
     freqLabel: string;
+    modeLabel: string;
     regions: { key: RegionKey; label: string }[];
   }
 > = {
   ca: {
     eyebrow1: 'Xarxa de Rutes Globals',
-    eyebrow2: 'Corredors Intercontinentals',
-    title: 'Mobilitat connectada a escala planetària',
-    subtitle: 'Connectem els tres grans eixos del comerç mundial amb rutes predictives i control d’emissions garantit per contracte.',
-    mapTitle: 'Visualitzador Satel·lital de Corredors',
-    mapStatus: 'TRAÇABILITAT ACTIVA',
-    hubLabel: 'Punt Neuràlgic:',
-    hubName: 'Port Tecnològic de Barcelona',
+    eyebrow2: 'Corredors Comercials',
+    title: 'Connexions logístiques entre tres continents',
+    subtitle: 'Operem corredors regulars terrestres, marítims i aeris des de la nostra base a Barcelona cap als principals ports i aeroports del món.',
+    mapTitle: 'Esquema de Corredors Actius',
+    mapStatus: 'Xarxa Regular',
+    hubLabel: 'Hub Principal:',
+    hubName: 'Port de Barcelona · Zona Franca',
     freqLabel: 'Freqüència:',
+    modeLabel: 'Modalitat:',
     regions: [
       { key: 'europe', label: 'Europa' },
       { key: 'asia', label: 'Àsia' },
@@ -178,14 +201,15 @@ const ROUTES_UI: Record<
   },
   es: {
     eyebrow1: 'Red de Rutas Globales',
-    eyebrow2: 'Corredores Intercontinentales',
-    title: 'Movilidad conectada a escala planetaria',
-    subtitle: 'Conectamos los tres grandes ejes del comercio mundial con rutas predictivas y control de emisiones garantizado por contrato.',
-    mapTitle: 'Visualizador Satelital de Corredores',
-    mapStatus: 'TRAZABILIDAD ACTIVA',
-    hubLabel: 'Punto Neurálgico:',
-    hubName: 'Puerto Tecnológico de Barcelona',
+    eyebrow2: 'Corredores Comerciales',
+    title: 'Conexiones logísticas entre tres continentes',
+    subtitle: 'Operamos corredores regulares terrestres, marítimos y aéreos desde nuestra base en Barcelona hacia los principales puertos y aeropuertos.',
+    mapTitle: 'Esquema de Corredores Activos',
+    mapStatus: 'Red Regular',
+    hubLabel: 'Hub Principal:',
+    hubName: 'Puerto de Barcelona · Zona Franca',
     freqLabel: 'Frecuencia:',
+    modeLabel: 'Modalidad:',
     regions: [
       { key: 'europe', label: 'Europa' },
       { key: 'asia', label: 'Asia' },
@@ -194,14 +218,15 @@ const ROUTES_UI: Record<
   },
   en: {
     eyebrow1: 'Global Route Network',
-    eyebrow2: 'Intercontinental Corridors',
-    title: 'Connected mobility on a global scale',
-    subtitle: 'Linking the three major axes of global trade through predictive routing and contractually audited emissions reductions.',
-    mapTitle: 'Satellite Corridor Visualizer',
-    mapStatus: 'LIVE TRACEABILITY',
-    hubLabel: 'Central Hub:',
-    hubName: 'Port of Barcelona Tech Terminal',
+    eyebrow2: 'Trade Corridors',
+    title: 'Freight connections across three continents',
+    subtitle: 'Scheduled road, ocean, and air corridors departing daily from our Barcelona hub to key international seaports and cargo airports.',
+    mapTitle: 'Active Corridor Overview',
+    mapStatus: 'Scheduled Network',
+    hubLabel: 'Primary Hub:',
+    hubName: 'Port of Barcelona · Zona Franca',
     freqLabel: 'Frequency:',
+    modeLabel: 'Mode:',
     regions: [
       { key: 'europe', label: 'Europe' },
       { key: 'asia', label: 'Asia' },
@@ -228,7 +253,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
               <Globe2 className="w-4 h-4 text-[#D9027D]" />
               <span>{t.eyebrow1}</span>
               <span aria-hidden="true">·</span>
@@ -249,9 +274,9 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                 key={reg.key}
                 type="button"
                 onClick={() => setActiveRegion(reg.key)}
-                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   activeRegion === reg.key
-                    ? 'bg-[#D9027D] text-white shadow-md shadow-[#D9027D]/25'
+                    ? 'bg-[#D9027D] text-white shadow-sm'
                     : 'text-[#0F2942] hover:bg-[#E7FAEE]'
                 }`}
               >
@@ -261,86 +286,87 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
           </div>
         </div>
 
-        {/* Interactive World Map & Route Explorer */}
+        {/* Route Map + Corridor Photo Explorer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Map Canvas in Pastel Blue */}
-          <div className="lg:col-span-7 rounded-2xl p-6 sm:p-8 border shadow-xl relative overflow-hidden flex flex-col justify-between bg-[#CBE6FA] border-[#8EC5EC]">
-            <div className="flex items-center justify-between pb-3 border-b border-[#8EC5EC] z-10">
+          {/* Left Panel: Architectural Corridor Map + Selected Corridor Real Photo */}
+          <div className="lg:col-span-7 rounded-2xl p-6 sm:p-7 border shadow-lg flex flex-col justify-between gap-5 bg-[#CBE6FA] border-[#8EC5EC]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#8EC5EC]">
               <div className="flex items-center gap-2">
                 <Navigation className="w-4 h-4 text-[#D9027D]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F2942]">
                   {t.mapTitle}
                 </span>
               </div>
-              <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-[#E7FAEE] text-[#15803D] border border-[#9BE0B8]">
+              <span className="text-xs font-mono font-semibold text-[#15803D]">
                 {t.mapStatus}
               </span>
             </div>
 
-            {/* Vector Map */}
-            <div className="relative my-6 aspect-[16/9] w-full flex items-center justify-center">
-              <svg viewBox="0 0 1000 500" className="w-full h-full text-[#1E4E79]">
-                <defs>
-                  <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#D9027D" stopOpacity="0.95" />
-                    <stop offset="50%" stopColor="#E11D8D" stopOpacity="1" />
-                    <stop offset="100%" stopColor="#0F2942" stopOpacity="0.9" />
-                  </linearGradient>
-                  <filter id="glow">
-                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
-                    <feMerge>
-                      <feMergeNode in="coloredBlur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
+            {/* Corridor Photography Preview */}
+            <div className="relative rounded-xl overflow-hidden aspect-[16/9] border border-[#8EC5EC] bg-[#0F2942]">
+              <SafeImage
+                src={selectedRoute.image}
+                alt={selectedRoute.name}
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/85 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-4 right-4 text-white">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#E7FAEE]">
+                  {selectedRoute.regionLabel} · {selectedRoute.transitTime}
+                </div>
+                <div className="text-sm sm:text-base font-bold">{selectedRoute.imageCaption}</div>
+              </div>
+            </div>
 
-                {/* Continents */}
-                <path d="M 120 120 Q 200 100 240 180 T 180 320 Q 150 360 120 400 Z" fill="currentColor" opacity="0.25" />
-                <path d="M 230 330 Q 300 370 280 460 T 230 490 Z" fill="currentColor" opacity="0.2" />
-                <path d="M 420 140 Q 520 130 540 220 T 440 280 Q 400 290 390 250 Z" fill="currentColor" opacity="0.35" />
-                <path d="M 420 280 Q 530 290 520 440 T 430 470 Z" fill="currentColor" opacity="0.2" />
-                <path d="M 540 130 Q 820 120 860 260 T 720 390 Q 640 370 560 300 Z" fill="currentColor" opacity="0.3" />
-                <path d="M 780 390 Q 890 380 870 470 T 790 460 Z" fill="currentColor" opacity="0.2" />
+            {/* Clean Vector Route Schematic (Zero Glow / Zero Pulse) */}
+            <div className="relative aspect-[16/7] w-full flex items-center justify-center bg-[#D6ECFC] rounded-xl border border-[#8EC5EC] p-2">
+              <svg viewBox="0 0 1000 460" className="w-full h-full text-[#1E4E79]">
+                <path d="M 120 110 Q 200 90 240 170 T 180 300 Q 150 330 120 370 Z" fill="currentColor" opacity="0.2" />
+                <path d="M 230 310 Q 300 340 280 420 T 230 445 Z" fill="currentColor" opacity="0.18" />
+                <path d="M 410 130 Q 520 120 540 210 T 440 265 Q 400 275 390 240 Z" fill="currentColor" opacity="0.3" />
+                <path d="M 420 270 Q 530 280 520 410 T 430 435 Z" fill="currentColor" opacity="0.18" />
+                <path d="M 540 120 Q 820 110 860 250 T 720 365 Q 640 345 560 280 Z" fill="currentColor" opacity="0.24" />
+                <path d="M 780 365 Q 890 355 870 435 T 790 425 Z" fill="currentColor" opacity="0.18" />
 
                 {routes.map((r) => {
                   const isSelected = selectedRoute.id === r.id;
                   return (
-                    <g key={r.id}>
-                      <path
-                        d={r.pathCoordinates}
-                        fill="none"
-                        stroke={isSelected ? 'url(#routeGradient)' : '#64748B'}
-                        strokeWidth={isSelected ? '4' : '1.5'}
-                        strokeDasharray={isSelected ? '8 4' : '4 4'}
-                        filter={isSelected ? 'url(#glow)' : undefined}
-                        className={isSelected ? 'animate-pulse' : ''}
-                      />
-                    </g>
+                    <path
+                      key={r.id}
+                      d={r.pathCoordinates}
+                      fill="none"
+                      stroke={isSelected ? '#D9027D' : '#64748B'}
+                      strokeWidth={isSelected ? '3.5' : '1.5'}
+                      strokeDasharray={isSelected ? '8 4' : '4 4'}
+                    />
                   );
                 })}
 
-                <circle cx="410" cy="265" r="7" fill="#D9027D" className="animate-ping opacity-75" />
-                <circle cx="410" cy="265" r="5" fill="#D9027D" />
-                <text x="418" y="255" fill="#0F2942" fontSize="12" fontWeight="bold" fontFamily="monospace">BCN HUB</text>
+                <circle cx="410" cy="265" r="6" fill="#D9027D" />
+                <text x="422" y="260" fill="#0F2942" fontSize="13" fontWeight="bold" fontFamily="monospace">
+                  BARCELONA HUB
+                </text>
 
-                <circle cx="465" cy="210" r="4" fill="#0F2942" />
-                <circle cx="445" cy="195" r="4" fill="#0F2942" />
-                <circle cx="210" cy="220" r="4" fill="#0F2942" />
-                <circle cx="810" cy="270" r="4" fill="#0F2942" />
-                <circle cx="590" cy="290" r="4" fill="#0F2942" />
+                <circle cx="475" cy="190" r="4.5" fill="#0F2942" />
+                <text x="484" y="188" fill="#0F2942" fontSize="11" fontFamily="monospace">RTM</text>
+
+                <circle cx="185" cy="245" r="4.5" fill="#0F2942" />
+                <text x="150" y="240" fill="#0F2942" fontSize="11" fontFamily="monospace">JFK</text>
+
+                <circle cx="810" cy="260" r="4.5" fill="#0F2942" />
+                <text x="818" y="256" fill="#0F2942" fontSize="11" fontFamily="monospace">SHA</text>
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#8EC5EC] text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#8EC5EC] text-xs font-mono">
               <span className="text-[#0F2942]">
                 {t.hubLabel} <strong className="text-[#D9027D]">{t.hubName}</strong>
               </span>
-              <span className="text-[#2B4C6B]">Lat: 41.3851° N · Long: 2.1734° E</span>
+              <span className="text-[#2B4C6B]">41.3851° N · 2.1734° E</span>
             </div>
           </div>
 
-          {/* Route Details Column in Very Light Green */}
+          {/* Right Panel: Route Details Cards in Very Light Green */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
             {routes.map((route) => {
               const isSelected = selectedRoute.id === route.id;
@@ -348,24 +374,24 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                 <div
                   key={route.id}
                   onClick={() => setActiveRegion(route.regionKey)}
-                  className={`p-5 sm:p-6 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                  className={`p-5 sm:p-6 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#E7FAEE] border-[#D9027D] shadow-xl ring-2 ring-[#D9027D]/30'
-                      : 'bg-[#E7FAEE]/75 hover:bg-[#E7FAEE] border-[#9BE0B8]'
+                      ? 'bg-[#E7FAEE] border-[#D9027D] shadow-lg ring-1 ring-[#D9027D]'
+                      : 'bg-[#E7FAEE]/80 hover:bg-[#E7FAEE] border-[#9BE0B8]'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#CBE6FA] text-[#0F2942] border border-[#8EC5EC]">
+                  <div className="flex items-center justify-between mb-2 text-xs font-mono">
+                    <span className="font-bold uppercase tracking-wider text-[#D9027D]">
                       {route.regionLabel}
                     </span>
-                    <span className="text-xs font-mono font-bold text-[#15803D]">
+                    <span className="font-bold text-[#15803D]">
                       {route.transitTime}
                     </span>
                   </div>
 
                   <h3 className="text-lg font-bold text-[#0F2942] mb-1.5 flex items-center justify-between">
                     <span>{route.name}</span>
-                    {isSelected && <ArrowRight className="w-4 h-4 text-[#D9027D]" />}
+                    {isSelected && <ArrowRight className="w-4 h-4 text-[#D9027D] shrink-0" />}
                   </h3>
 
                   <p className="text-xs mb-3 leading-relaxed text-[#2B4C6B]">
@@ -385,15 +411,8 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 mt-3 pt-2">
-                    {route.hubs.map((hub) => (
-                      <span
-                        key={hub}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#CBE6FA]/70 text-[#0F2942] border border-[#8EC5EC]"
-                      >
-                        {hub}
-                      </span>
-                    ))}
+                  <div className="mt-3 pt-2.5 border-t border-[#9BE0B8]/50 text-[11px] font-mono text-[#0F2942]">
+                    {route.hubs.join(' · ')}
                   </div>
                 </div>
               );

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Timer, Star, CheckCircle, TrendingUp, Activity } from 'lucide-react';
+import { Timer, Star, CheckCircle, TrendingUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
 
@@ -14,128 +14,124 @@ const KPI_COPY: Record<
     eyebrow2: string;
     title: string;
     subtitle: string;
-    syncBadge: string;
-    indexLabel: string;
+    syncNote: string;
     items: {
       label: string;
       unit: string;
       sub: string;
       trend: string;
-      badge: string;
+      category: string;
     }[];
   }
 > = {
   ca: {
-    eyebrow1: 'Panell de KPI en Temps Real',
-    eyebrow2: 'Telemetria Central',
-    title: 'Mètriques de rendiment operatiu',
-    subtitle: 'Dades agregades en viu procedents de la xarxa de satèl·lits i centres logístics automatitzats de Trans Worldwide.',
-    syncBadge: 'Sincronitzat amb Hubs BCN / RTM',
-    indexLabel: 'Índex',
+    eyebrow1: 'Indicadors d’Activitat',
+    eyebrow2: 'Control Operatiu',
+    title: 'Mètriques de rendiment anual',
+    subtitle: 'Resultats operatius consolidats entre les nostres delegacions de Barcelona, Madrid i Rotterdam.',
+    syncNote: 'Dades auditades · Exercici 2026',
     items: [
       {
-        label: 'Temps Mitjà de Lliurament',
+        label: 'Temps Mitjà de Lliurament Nacional',
         unit: 'h',
-        sub: 'Reducció del 34% vs. mitjana del sector',
-        trend: '+12.5% velocitat',
-        badge: 'SLA Express',
+        sub: 'Rutes nocturnes entre plataformes peninsulars',
+        trend: 'Servei en 24h garantit',
+        category: 'Distribució',
       },
       {
         label: 'Índex de Satisfacció B2B',
         unit: '%',
-        sub: 'Basat en 1.840 auditories corporatives',
-        trend: '4.98 / 5.0 Global',
-        badge: 'Excel·lència',
+        sub: 'Basat en 1.840 enquestes a clients corporatius',
+        trend: '4.92 / 5.0 Valoració',
+        category: 'Qualitat',
       },
       {
-        label: 'Taxa de Puntualitat Garantida',
+        label: 'Taxa de Puntualitat en Descàrrega',
         unit: '%',
-        sub: 'Compliment de finestres horàries certificades',
-        trend: 'Zero incidències crítiques',
-        badge: 'Auditada ISO 9001',
+        sub: 'Compliment de finestres horàries assignades',
+        trend: 'Control de flota 24/7',
+        category: 'ISO 9001',
       },
       {
         label: 'Volum Mensual de Càrrega',
         unit: 't',
-        sub: 'Mercaderia mobilitzada en trànsit actiu',
-        trend: '+18.2% creixement 2026',
-        badge: 'Capacitat Neta',
+        sub: 'Mercaderia paletitzada i contenidors gestionats',
+        trend: '+14.8% creixement anual',
+        category: 'Capacitat',
       },
     ],
   },
   es: {
-    eyebrow1: 'Panel KPI en Tiempo Real',
-    eyebrow2: 'Telemetría Central',
-    title: 'Métricas de rendimiento operativo',
-    subtitle: 'Datos agregados en vivo procedentes de la red satelital y centros logísticos automatizados de Trans Worldwide.',
-    syncBadge: 'Sincronizado con Hubs BCN / RTM',
-    indexLabel: 'Índice',
+    eyebrow1: 'Indicadores de Actividad',
+    eyebrow2: 'Control Operativo',
+    title: 'Métricas de rendimiento anual',
+    subtitle: 'Resultados operativos consolidados entre nuestras delegaciones de Barcelona, Madrid y Róterdam.',
+    syncNote: 'Datos auditados · Ejercicio 2026',
     items: [
       {
-        label: 'Tiempo Medio de Entrega',
+        label: 'Tiempo Medio de Entrega Nacional',
         unit: 'h',
-        sub: 'Reducción del 34% vs. media del sector',
-        trend: '+12.5% velocidad',
-        badge: 'SLA Express',
+        sub: 'Rutas nocturnas entre plataformas peninsulares',
+        trend: 'Servicio 24h garantizado',
+        category: 'Distribución',
       },
       {
         label: 'Índice de Satisfacción B2B',
         unit: '%',
-        sub: 'Basado en 1.840 auditorías corporativas',
-        trend: '4.98 / 5.0 Global',
-        badge: 'Excelencia',
+        sub: 'Basado en 1.840 encuestas a clientes corporativos',
+        trend: '4.92 / 5.0 Valoración',
+        category: 'Calidad',
       },
       {
-        label: 'Tasa de Puntualidad Garantizada',
+        label: 'Tasa de Puntualidad en Descarga',
         unit: '%',
-        sub: 'Cumplimiento de ventanas horarias certificadas',
-        trend: 'Cero incidencias críticas',
-        badge: 'Auditada ISO 9001',
+        sub: 'Cumplimiento de ventanas horarias asignadas',
+        trend: 'Control de flota 24/7',
+        category: 'ISO 9001',
       },
       {
         label: 'Volumen Mensual de Carga',
         unit: 't',
-        sub: 'Mercancía movilizada en tránsito activo',
-        trend: '+18.2% crecimiento 2026',
-        badge: 'Capacidad Neta',
+        sub: 'Mercancía paletizada y contenedores gestionados',
+        trend: '+14.8% crecimiento anual',
+        category: 'Capacidad',
       },
     ],
   },
   en: {
-    eyebrow1: 'Real-Time KPI Dashboard',
-    eyebrow2: 'Central Telemetry',
-    title: 'Operational performance metrics',
-    subtitle: 'Live aggregated telemetry from Trans Worldwide satellite networks and automated logistics hubs.',
-    syncBadge: 'Synced with BCN / RTM Hubs',
-    indexLabel: 'Index',
+    eyebrow1: 'Activity Benchmarks',
+    eyebrow2: 'Operations Review',
+    title: 'Annual performance metrics',
+    subtitle: 'Consolidated operational performance across our Barcelona, Madrid, and Rotterdam depots.',
+    syncNote: 'Audited figures · FY 2026',
     items: [
       {
-        label: 'Average Delivery Time',
+        label: 'Average Domestic Delivery Time',
         unit: 'h',
-        sub: '34% faster than industry benchmark',
-        trend: '+12.5% velocity',
-        badge: 'Express SLA',
+        sub: 'Nightly scheduled linehaul across mainland depots',
+        trend: '24h guaranteed lane',
+        category: 'Linehaul',
       },
       {
-        label: 'B2B Satisfaction Index',
+        label: 'B2B Client Satisfaction',
         unit: '%',
-        sub: 'Based on 1,840 corporate audits',
-        trend: '4.98 / 5.0 Global',
-        badge: 'Excellence',
+        sub: 'Across 1,840 annual corporate shipper surveys',
+        trend: '4.92 / 5.0 Rating',
+        category: 'Quality',
       },
       {
-        label: 'Guaranteed On-Time Rate',
+        label: 'On-Time Dock Arrival',
         unit: '%',
-        sub: 'Certified delivery window compliance',
-        trend: 'Zero critical incidents',
-        badge: 'ISO 9001 Audited',
+        sub: 'Certified adherence to scheduled unloading slots',
+        trend: '24/7 fleet dispatch',
+        category: 'ISO 9001',
       },
       {
-        label: 'Monthly Cargo Volume',
+        label: 'Monthly Freight Volume',
         unit: 't',
-        sub: 'Freight mobilized in active transit',
-        trend: '+18.2% growth 2026',
-        badge: 'Net Capacity',
+        sub: 'Palletized road cargo and container shipments',
+        trend: '+14.8% YoY volume',
+        category: 'Capacity',
       },
     ],
   },
@@ -149,8 +145,8 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
   const [monthlyVolume, setMonthlyVolume] = useState(0);
 
   useEffect(() => {
-    const duration = 1800;
-    const steps = 60;
+    const duration = 1200;
+    const steps = 40;
     const interval = duration / steps;
     let step = 0;
 
@@ -160,15 +156,15 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
       const ease = 1 - Math.pow(1 - progress, 3);
 
       setDeliveryHours(Number((18.4 * ease).toFixed(1)));
-      setSatisfaction(Number((99.2 * ease).toFixed(1)));
-      setPunctuality(Number((99.85 * ease).toFixed(2)));
+      setSatisfaction(Number((98.6 * ease).toFixed(1)));
+      setPunctuality(Number((99.4 * ease).toFixed(1)));
       setMonthlyVolume(Math.round(48500 * ease));
 
       if (step >= steps) {
         clearInterval(timer);
         setDeliveryHours(18.4);
-        setSatisfaction(99.2);
-        setPunctuality(99.85);
+        setSatisfaction(98.6);
+        setPunctuality(99.4);
         setMonthlyVolume(48500);
       }
     }, interval);
@@ -191,8 +187,7 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
-              <Activity className="w-4 h-4 text-[#D9027D] animate-pulse" />
+            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
               <span>{t.eyebrow1}</span>
               <span aria-hidden="true">·</span>
               <span>{t.eyebrow2}</span>
@@ -205,9 +200,8 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-mono py-2 px-3.5 rounded-lg border bg-[#CBE6FA] border-[#8EC5EC] shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-ping" />
-            <span className="text-[#0F2942] font-bold uppercase">{t.syncBadge}</span>
+          <div className="text-xs font-mono text-[#15803D] font-bold shrink-0">
+            {t.syncNote}
           </div>
         </div>
 
@@ -218,17 +212,15 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
             return (
               <div
                 key={kpi.label}
-                className="group relative rounded-2xl p-6 sm:p-7 border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between overflow-hidden cursor-default bg-[#CBE6FA] border-[#8EC5EC] hover:border-[#D9027D]"
+                className="group relative rounded-2xl p-6 sm:p-7 border transition-colors duration-200 flex flex-col justify-between bg-[#CBE6FA] border-[#8EC5EC] hover:border-[#D9027D]"
               >
-                <div className="absolute -right-12 -top-12 w-32 h-32 rounded-full bg-[#E7FAEE]/60 blur-2xl transition-all duration-500 pointer-events-none" />
-
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] flex items-center justify-center text-[#D9027D] group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-lg bg-[#E7FAEE] border border-[#9BE0B8] flex items-center justify-center text-[#D9027D]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#E7FAEE] text-[#0F2942] border border-[#9BE0B8] font-semibold">
-                      {kpi.badge}
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#2B4C6B] font-semibold">
+                      {kpi.category}
                     </span>
                   </div>
 
@@ -246,9 +238,8 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#8EC5EC] flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-[#15803D] font-bold">{kpi.trend}</span>
-                  <span className="text-[#2B4C6B]">{t.indexLabel} #{index + 1}</span>
+                <div className="mt-6 pt-4 border-t border-[#8EC5EC] text-[11px] font-mono text-[#15803D] font-bold">
+                  {kpi.trend}
                 </div>
               </div>
             );

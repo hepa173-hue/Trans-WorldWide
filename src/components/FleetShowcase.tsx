@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Truck, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
+import { SafeImage } from './SafeImage';
 
 export interface FleetVehicle {
   id: string;
@@ -22,188 +23,188 @@ export interface FleetVehicle {
 const FLEET_DATA_BY_LANG: Record<Language, FleetVehicle[]> = {
   ca: [
     {
-      id: 'e-tron-hauler',
-      name: 'TW E-Tron Hauler X1',
+      id: 'heavy-tractor-fleet',
+      name: 'Tractora Longa Distància FH/E',
       category: 'Camió Pesant',
-      tagline: 'Transport pesant d’emissió zero per a corredors troncals intercontinentals',
-      image: '/assets/images/fleet_electric_truck_1793896736442.jpg',
+      tagline: 'Transport pesant per a càrrega completa en corredors nacionals i europeus',
+      image: '/assets/images/fleet_clean.jpg',
       specs: {
-        capacity: '44 Tonelades (33 Palets)',
-        range: '820 km (Megawatt Charging)',
+        capacity: '40 Tonelades (33 Palets)',
+        range: '750 - 1.200 km per jornada',
         speed: '90 km/h (Autolimitada)',
-        power: '750 kW (1.020 CV elèctrics)',
+        power: 'Elèctrica i Euro VI-E HVO',
       },
       features: [
-        'Cabina aerodinàmica de coeficient Cx 0.22 inspirada en enginyeria d’alta precisió.',
-        'Megawatt Charging System (MCS): recàrrega de 20% a 80% en només 28 minuts.',
-        'Conducció assistida N3 amb visió nocturna LIDAR per a rutes sense incidències.',
-        'Sensorització de pes dinàmic per eix amb equilibri automàtic de suspensió pneumàtica.',
+        'Semiremolcs lona tauliner i caixa tancada frigorífica bi-temperatura.',
+        'Control de pressió de càrrega per eix i seguiment GPS per a cada matrícula.',
+        'Assistència activa a la frenada i manteniment de carril per a rutes nocturnes.',
+        'Compatibilitat amb combustible renovable HVO i punts de càrrega ràpida.',
       ],
-      description: 'El buc insígnia de la flota de carretera de Trans Worldwide. Dissenyat amb arquitectura elèctrica de 800V per garantir el màxim rendiment en autopistes sense generar cap gram d’emissió directa.',
+      description: 'La base principal de la flota de carretera de Trans Worldwide. Unitats renovades periòdicament per garantir fiabilitat mecànica i puntualitat entre plataformes europees.',
     },
     {
-      id: 'cyberlogic-van',
-      name: 'CyberLogic Urban Pod',
-      category: 'Furgoneta Urbana',
-      tagline: 'Mobilitat urbana capil·lar d’alta eficiència per a centres històrics i zones ZBE',
-      image: '/assets/images/fleet_urban_van_1793896736916.jpg',
+      id: 'urban-electric-van',
+      name: 'Furgoneta Urbana Elèctrica',
+      category: 'Furgoneta de Repartiment',
+      tagline: 'Distribució silenciosa i sense emissions per a centres històrics i zones ZBE',
+      image: '/assets/images/urban_van_real.jpg',
       specs: {
-        capacity: '1.800 kg / 12 m³ de volum',
-        range: '380 km urbans',
+        capacity: '1.400 kg / 11 m³ de volum',
+        range: '320 km cicle urbà',
         speed: '80 km/h màxima',
-        power: '150 kW síncron permanent',
+        power: '100% Elèctrica (0 emissions)',
       },
       features: [
-        'Radis de gir ultracompacte per maniobrar en carrers estrets i zones perimetrals.',
-        'Compartiment interior modular amb prestatgeries robotitzades i refrigeració dual.',
-        'Signatura lluminosa LED de seguretat per a vianants i funcionament 100% silenciós (< 42 dB).',
-        'Portes corredisses automàtiques amb reconeixement de proximitat de l’operador.',
+        'Accés autoritzat a totes les zones de baixes emissions i àrees de càrrega urbana.',
+        'Doble porta lateral i posterior per facilitar la descàrrega ràpida amb transpaleta.',
+        'Compartiment adaptable per a paqueteria comercial, farmàcia o temperatura controlada.',
+        'Sistema de confirmació digital d’entrega vinculat al seguiment en línia.',
       ],
-      description: 'La furgoneta elèctrica que reuneix el disseny funcional i l’eficiència operativa de darrera generació, adaptada per a les entregues d’últim quilòmetre més exigents.',
+      description: 'Vehicle comercial lleuger preparat per al repartiment diari a ciutats amb restriccions mediambientals, optimitzat per a parades freqüents en comerç i distribució.',
     },
     {
-      id: 'aether-cargo-drone',
-      name: 'Aether Cargo Drone V4',
-      category: 'Dron de Càrrega',
-      tagline: 'Vol autònom d’emergència per a mostres biomèdiques i recanvis industrials crítics',
-      image: '/assets/images/fleet_cargo_drone_1793896737464.jpg',
+      id: 'air-cargo-freighter',
+      name: 'Càrrega Aèria Xàrter & ULD',
+      category: 'Transport Aeri',
+      tagline: 'Enllaços aeris urgents per a mercaderia crítica, sanitària i recanvis industrials',
+      image: '/assets/images/air_cargo_real.jpg',
       specs: {
-        capacity: '120 kg de càrrega neta',
-        range: '160 km d’abast de vol',
-        speed: '140 km/h de creuer',
-        power: '8 rotors coaxials de carboni',
+        capacity: 'Contenidors ULD i Palets AKE',
+        range: 'Cobertura Intercontinental',
+        speed: '24 - 48 hores porta a porta',
+        power: 'Xàrters i càrrega regular',
       },
       features: [
-        'Càpsula estanca refrigerada de grau clínic amb bateria independent.',
-        'Navegació satel·lital multiconstel·lació redundada amb sistemes anticol·lisió IA.',
-        'Aterratge i lliurament vertical de precisió centimètrica sobre plataformes TW Hub.',
-        'Capacitat operativa en condicions meteorològiques de vent de fins a 65 km/h.',
+        'Manipulació directa a pista i coordinació prioritària en terminals de càrrega aèria.',
+        'Contenidors isotèrmics qualificats per a producte farmacèutic i mostres clíniques.',
+        'Tramitació duanera anticipada abans de l’aterratge per accelerar l’alliberament.',
+        'Enllaç immediat amb furgoneta dedicada des de l’aeroport fins a destinació.',
       ],
-      description: 'El nostre vector aeri no tripulat connecta terminals marítimes, laboratoris i centres de producció de forma instantània, esquivant qualsevol congestió de trànsit terrestre.',
+      description: 'Servei aeri destinat a expedicions on el termini de lliurament és determinant, combinant espai reservat en línies regulars i operacions xàrter.',
     },
   ],
   es: [
     {
-      id: 'e-tron-hauler',
-      name: 'TW E-Tron Hauler X1',
+      id: 'heavy-tractor-fleet',
+      name: 'Tractora Larga Distancia FH/E',
       category: 'Camión Pesado',
-      tagline: 'Transporte pesado de cero emisiones para corredores troncales intercontinentales',
-      image: '/assets/images/fleet_electric_truck_1793896736442.jpg',
+      tagline: 'Transporte pesado para carga completa en corredores nacionales y europeos',
+      image: '/assets/images/fleet_clean.jpg',
       specs: {
-        capacity: '44 Toneladas (33 Palets)',
-        range: '820 km (Megawatt Charging)',
+        capacity: '40 Toneladas (33 Palés)',
+        range: '750 - 1.200 km por jornada',
         speed: '90 km/h (Autolimitada)',
-        power: '750 kW (1.020 CV eléctricos)',
+        power: 'Eléctrica y Euro VI-E HVO',
       },
       features: [
-        'Cabina aerodinámica de coeficiente Cx 0.22 diseñada con ingeniería de precisión.',
-        'Megawatt Charging System (MCS): recarga del 20% al 80% en solo 28 minutos.',
-        'Conducción asistida N3 con visión nocturna LIDAR para rutas sin incidencias.',
-        'Sensorización dinámica de carga por eje con ajuste neumático automático.',
+        'Semirremolques lona tauliner y caja cerrada frigorífica bitemperatura.',
+        'Control de peso por eje y seguimiento GPS asociado a cada matrícula.',
+        'Asistencia activa de frenado y mantenimiento de carril para rutas nocturnas.',
+        'Compatibilidad con biocombustible renovable HVO y recarga en base.',
       ],
-      description: 'El buque insignia de la flota terrestre de Trans Worldwide. Diseñado con arquitectura eléctrica de 800V para garantizar máximo rendimiento sin emisiones directas.',
+      description: 'La base principal de la flota de carretera de Trans Worldwide. Unidades renovadas periódicamente para garantizar fiabilidad mecánica y puntualidad entre plataformas.',
     },
     {
-      id: 'cyberlogic-van',
-      name: 'CyberLogic Urban Pod',
-      category: 'Furgoneta Urbana',
-      tagline: 'Movilidad urbana capilar de alta eficiencia para centros históricos y zonas ZBE',
-      image: '/assets/images/fleet_urban_van_1793896736916.jpg',
+      id: 'urban-electric-van',
+      name: 'Furgoneta Urbana Eléctrica',
+      category: 'Furgoneta de Reparto',
+      tagline: 'Distribución silenciosa y sin emisiones para centros urbanos y zonas ZBE',
+      image: '/assets/images/urban_van_real.jpg',
       specs: {
-        capacity: '1.800 kg / 12 m³ de volumen',
-        range: '380 km urbanos',
+        capacity: '1.400 kg / 11 m³ de volumen',
+        range: '320 km ciclo urbano',
         speed: '80 km/h máxima',
-        power: '150 kW síncrono permanente',
+        power: '100% Eléctrica (0 emisiones)',
       },
       features: [
-        'Radio de giro ultracompacto para maniobrar en calles estrechas y centros históricos.',
-        'Compartimento modular con estanterías robotizadas y refrigeración dual.',
-        'Señalización LED de seguridad peatonal y funcionamiento silencioso (< 42 dB).',
-        'Puertas correderas automáticas con reconocimiento de proximidad del operador.',
+        'Acceso autorizado a todas las zonas de bajas emisiones y áreas de carga y descarga.',
+        'Doble puerta lateral y trasera para agilizar el reparto con carretilla.',
+        'Compartimento adaptable para paquetería, farmacia o temperatura controlada.',
+        'Confirmación digital de entrega vinculada al seguimiento online.',
       ],
-      description: 'La furgoneta eléctrica que combina diseño corporativo y eficiencia operativa de última generación para las entregas de última milla más exigentes.',
+      description: 'Vehículo comercial ligero preparado para el reparto diario en ciudades con restricciones ambientales, optimizado para paradas frecuentes en comercio.',
     },
     {
-      id: 'aether-cargo-drone',
-      name: 'Aether Cargo Drone V4',
-      category: 'Dron de Carga',
-      tagline: 'Vuelo autónomo de emergencia para muestras biomédicas y repuestos críticos',
-      image: '/assets/images/fleet_cargo_drone_1793896737464.jpg',
+      id: 'air-cargo-freighter',
+      name: 'Carga Aérea Chárter & ULD',
+      category: 'Transporte Aéreo',
+      tagline: 'Enlaces aéreos urgentes para mercancía crítica, sanitaria y repuestos industriales',
+      image: '/assets/images/air_cargo_real.jpg',
       specs: {
-        capacity: '120 kg de carga neta',
-        range: '160 km de alcance de vuelo',
-        speed: '140 km/h de crucero',
-        power: '8 rotores coaxiales de carbono',
+        capacity: 'Contenedores ULD y Palés AKE',
+        range: 'Cobertura Intercontinental',
+        speed: '24 - 48 horas puerta a puerta',
+        power: 'Chárteres y carga regular',
       },
       features: [
-        'Cápsula estanca refrigerada de grado clínico con batería independiente.',
-        'Navegación satelital redundante con sistemas anticolisión asistidos por IA.',
-        'Aterrizaje y entrega vertical de precisión centimétrica en plataformas TW Hub.',
-        'Operativa garantizada con vientos de hasta 65 km/h.',
+        'Manipulación directa en pista y coordinación prioritaria en terminales aéreas.',
+        'Contenedores isotérmicos cualificados para producto farmacéutico y clínico.',
+        'Despacho aduanero anticipado antes del aterrizaje para acelerar la entrega.',
+        'Enlace inmediato con furgoneta dedicada desde el aeropuerto hasta destino.',
       ],
-      description: 'Nuestro vector aéreo no tripulado conecta terminales marítimas, laboratorios y plantas industriales de forma instantánea evitando cualquier congestión vial.',
+      description: 'Servicio aéreo destinado a expediciones donde el plazo es determinante, combinando espacio reservado en vuelos regulares y chárteres dedicados.',
     },
   ],
   en: [
     {
-      id: 'e-tron-hauler',
-      name: 'TW E-Tron Hauler X1',
+      id: 'heavy-tractor-fleet',
+      name: 'Long-Haul Tractor Fleet FH/E',
       category: 'Heavy Truck',
-      tagline: 'Zero-emission heavy freight for intercontinental trunk corridors',
-      image: '/assets/images/fleet_electric_truck_1793896736442.jpg',
+      tagline: 'Full-truckload heavy freight across domestic and European corridors',
+      image: '/assets/images/fleet_clean.jpg',
       specs: {
-        capacity: '44 Tons (33 Pallets)',
-        range: '820 km (Megawatt Charging)',
+        capacity: '40 Tons (33 Euro Pallets)',
+        range: '750 - 1,200 km daily cycle',
         speed: '90 km/h (Governed)',
-        power: '750 kW (1,020 HP Electric)',
+        power: 'Electric & Euro VI-E HVO',
       },
       features: [
-        'Aerodynamic cab with Cx 0.22 drag coefficient for long-haul range efficiency.',
-        'Megawatt Charging System (MCS): 20% to 80% recharge in just 28 minutes.',
-        'Level-3 ADAS assisted driving with night-vision LIDAR telemetry.',
-        'Dynamic axle weight sensors with automatic pneumatic suspension leveling.',
+        'Curtain-sider tautliners and dual-temperature reefer box semi-trailers.',
+        'Axle load monitoring and continuous GPS visibility per tractor unit.',
+        'Active emergency braking and lane-keep assist for overnight linehaul.',
+        'Compatible with renewable HVO hydrotreated fuel and depot charging.',
       ],
-      description: 'The flagship of Trans Worldwide road freight. Engineered on an 800V electric architecture to sustain highway performance with zero tailpipe emissions.',
+      description: 'The backbone of Trans Worldwide road haulage. Regularly renewed tractors delivering dependable mechanical uptime across European logistics parks.',
     },
     {
-      id: 'cyberlogic-van',
-      name: 'CyberLogic Urban Pod',
-      category: 'Urban Van',
-      tagline: 'High-efficiency capillary urban mobility for low-emission city zones',
-      image: '/assets/images/fleet_urban_van_1793896736916.jpg',
+      id: 'urban-electric-van',
+      name: 'Electric Urban Delivery Van',
+      category: 'Delivery Van',
+      tagline: 'Quiet zero-tailpipe city logistics for historic districts and low-emission zones',
+      image: '/assets/images/urban_van_real.jpg',
       specs: {
-        capacity: '1,800 kg / 12 m³ volume',
-        range: '380 km urban cycle',
-        speed: '80 km/h top speed',
-        power: '150 kW permanent synchronous',
+        capacity: '1,400 kg / 11 m³ cargo bay',
+        range: '320 km urban cycle',
+        speed: '80 km/h city rating',
+        power: '100% Electric (0 g CO₂)',
       },
       features: [
-        'Ultracompact turning radius for tight historic districts and loading bays.',
-        'Modular interior bay with automated racking and dual-zone cooling.',
-        'Pedestrian LED safety signature and near-silent operation (< 42 dB).',
-        'Hands-free automatic sliding doors with operator proximity key.',
+        'Full permit clearance inside European urban low-emission zones.',
+        'Wide side and rear doors enabling fast trolley and pallet handling.',
+        'Configurable interior bays for commercial parcels, pharmacy, or chilled stock.',
+        'Digital signature proof of delivery synced directly to client tracking.',
       ],
-      description: 'Our purpose-built electric urban van combining corporate design discipline with efficiency for demanding metropolitan last-mile operations.',
+      description: 'Purpose-equipped light commercial vans engineered for frequent multi-drop routes in dense retail districts and pedestrianized streets.',
     },
     {
-      id: 'aether-cargo-drone',
-      name: 'Aether Cargo Drone V4',
-      category: 'Cargo Drone',
-      tagline: 'Autonomous rapid-response flight for biomedical samples and critical parts',
-      image: '/assets/images/fleet_cargo_drone_1793896737464.jpg',
+      id: 'air-cargo-freighter',
+      name: 'Air Cargo Freighter & ULD',
+      category: 'Air Freight',
+      tagline: 'Priority air uplifts for urgent medical cargo, electronics, and spare parts',
+      image: '/assets/images/air_cargo_real.jpg',
       specs: {
-        capacity: '120 kg net payload',
-        range: '160 km flight range',
-        speed: '140 km/h cruise',
-        power: '8 coaxial carbon rotors',
+        capacity: 'ULD Containers & AKE Pallets',
+        range: 'Intercontinental Reach',
+        speed: '24 - 48 hrs door-to-door',
+        power: 'Scheduled & Charter Uplift',
       },
       features: [
-        'Clinical-grade sealed cold-chain capsule with dedicated battery reserve.',
-        'Redundant multi-constellation GNSS navigation with AI obstacle avoidance.',
-        'Centimeter-accurate vertical landing on automated TW Hub pads.',
-        'All-weather rated operations in sustained winds up to 65 km/h.',
+        'Direct tarmac high-loader handling and priority cargo terminal clearance.',
+        'Passive and active thermal ULDs certified for healthcare shipments.',
+        'Pre-arrival electronic customs filing to eliminate airport dwell times.',
+        'Dedicated sprint van connection from destination airport to consignee.',
       ],
-      description: 'Our unmanned aerial vector links maritime terminals, laboratories, and manufacturing facilities instantaneously, bypassing surface congestion.',
+      description: 'Time-critical air logistics uniting blocked capacity on commercial cargo carriers with rapid airport-to-door ground transport.',
     },
   ],
 };
@@ -215,9 +216,7 @@ const FLEET_UI: Record<
     eyebrow2: string;
     title: string;
     subtitle: string;
-    badgeTitle: string;
-    badgeSub: string;
-    modelPrefix: string;
+    unitPrefix: string;
     labelCapacity: string;
     labelRange: string;
     labelSpeed: string;
@@ -231,59 +230,53 @@ const FLEET_UI: Record<
   }
 > = {
   ca: {
-    eyebrow1: 'Flota Tecnològica Premium',
-    eyebrow2: 'Enginyeria d’Avantguarda',
-    title: 'Vehicles dissenyats per a màxima precisió',
-    subtitle: 'Una gamma de vehicles elèctrics, aerodinàmics i connectats pensats per establir nous estàndards de velocitat, autonomia i sostenibilitat.',
-    badgeTitle: 'ZERO EMISSIONS DIRECTES',
-    badgeSub: 'Flota pròpia de nova generació',
-    modelPrefix: 'Model',
+    eyebrow1: 'Flota i Mitjans Propis',
+    eyebrow2: 'Equipament Operatiu',
+    title: 'Vehicles preparats per a cada tipologia de ruta',
+    subtitle: 'Des de tractores de llarg recorregut i furgonetes elèctriques urbanes fins a enllaços de càrrega aèria urgent.',
+    unitPrefix: 'Unitat',
     labelCapacity: 'Capacitat',
-    labelRange: 'Autonomia',
-    labelSpeed: 'Velocitat de Creuer',
-    labelPower: 'Propulsió Neta',
-    viewDetails: 'Veure Detalls',
-    reserveVector: 'Reservar Vector',
-    modalSub: 'Enginyeria Oficial',
-    modalFeaturesTitle: 'Innovacions & Equipament de Sèrie',
+    labelRange: 'Autonomia / Abast',
+    labelSpeed: 'Velocitat / Termini',
+    labelPower: 'Propulsió / Modalitat',
+    viewDetails: 'Veure Fitxa',
+    reserveVector: 'Sol·licitar Vehicle',
+    modalSub: 'Especificació Oficial',
+    modalFeaturesTitle: 'Equipament i Capacitats Operatives',
     closeBtn: 'Tancar',
     quoteBtn: 'Demanar Cotització',
   },
   es: {
-    eyebrow1: 'Flota Tecnológica Premium',
-    eyebrow2: 'Ingeniería de Vanguardia',
-    title: 'Vehículos diseñados para máxima precisión',
-    subtitle: 'Una gama de vehículos eléctricos, aerodinámicos y conectados para establecer nuevos estándares de velocidad, autonomía y sostenibilidad.',
-    badgeTitle: 'CERO EMISIONES DIRECTAS',
-    badgeSub: 'Flota propia de nueva generación',
-    modelPrefix: 'Modelo',
+    eyebrow1: 'Flota y Medios Propios',
+    eyebrow2: 'Equipamiento Operativo',
+    title: 'Vehículos preparados para cada tipología de ruta',
+    subtitle: 'Desde tractoras de largo recorrido y furgonetas eléctricas urbanas hasta enlaces de carga aérea urgente.',
+    unitPrefix: 'Unidad',
     labelCapacity: 'Capacidad',
-    labelRange: 'Autonomía',
-    labelSpeed: 'Velocidad de Crucero',
-    labelPower: 'Propulsión Neta',
-    viewDetails: 'Ver Detalles',
-    reserveVector: 'Reservar Vector',
-    modalSub: 'Ingeniería Oficial',
-    modalFeaturesTitle: 'Innovaciones y Equipamiento de Serie',
+    labelRange: 'Autonomía / Alcance',
+    labelSpeed: 'Velocidad / Plazo',
+    labelPower: 'Propulsión / Modalidad',
+    viewDetails: 'Ver Ficha',
+    reserveVector: 'Solicitar Vehículo',
+    modalSub: 'Especificación Oficial',
+    modalFeaturesTitle: 'Equipamiento y Capacidades Operativas',
     closeBtn: 'Cerrar',
     quoteBtn: 'Solicitar Cotización',
   },
   en: {
-    eyebrow1: 'Premium Tech Fleet',
-    eyebrow2: 'Precision Engineering',
-    title: 'Vehicles built for operational precision',
-    subtitle: 'A dedicated lineup of electric, aerodynamic, and connected freight assets setting new benchmarks in range, speed, and sustainability.',
-    badgeTitle: 'ZERO DIRECT EMISSIONS',
-    badgeSub: 'Next-generation owned fleet',
-    modelPrefix: 'Model',
+    eyebrow1: 'Owned Fleet & Uplift',
+    eyebrow2: 'Operational Assets',
+    title: 'Vehicles matched to every freight corridor',
+    subtitle: 'From long-haul highway tractors and electric urban delivery vans to priority tarmac air cargo capacity.',
+    unitPrefix: 'Unit',
     labelCapacity: 'Capacity',
-    labelRange: 'Range',
-    labelSpeed: 'Cruise Speed',
-    labelPower: 'Powertrain',
+    labelRange: 'Range / Reach',
+    labelSpeed: 'Speed / Transit',
+    labelPower: 'Drivetrain / Mode',
     viewDetails: 'View Specs',
-    reserveVector: 'Reserve Unit',
-    modalSub: 'Official Engineering',
-    modalFeaturesTitle: 'Standard Equipment & Telemetry',
+    reserveVector: 'Book Asset',
+    modalSub: 'Fleet Specification',
+    modalFeaturesTitle: 'Standard Equipment & Operational Features',
     closeBtn: 'Close',
     quoteBtn: 'Request Quote',
   },
@@ -310,58 +303,46 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
     <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#CBE6FA] text-[#0F2942] border-b border-[#8EC5EC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
-              <Truck className="w-4 h-4 text-[#D9027D]" />
-              <span>{t.eyebrow1}</span>
-              <span aria-hidden="true">·</span>
-              <span>{t.eyebrow2}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance text-[#0F2942]">
-              {t.title}
-            </h2>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#2B4C6B]">
-              {t.subtitle}
-            </p>
+        <div className="max-w-2xl mb-14">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
+            <Truck className="w-4 h-4 text-[#D9027D]" />
+            <span>{t.eyebrow1}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t.eyebrow2}</span>
           </div>
-
-          <div className="text-xs font-mono text-[#0F2942] border-l-2 border-[#D9027D] pl-4 py-1.5 bg-[#E7FAEE] pr-4 rounded-r-lg">
-            <span className="font-bold text-[#15803D]">{t.badgeTitle}</span>
-            <div className="text-[#2B4C6B] font-sans text-[11px]">{t.badgeSub}</div>
-          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance text-[#0F2942]">
+            {t.title}
+          </h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#2B4C6B]">
+            {t.subtitle}
+          </p>
         </div>
 
-        {/* 3 Premium Vehicle Cards in Very Light Green */}
+        {/* 3 Realistic Fleet Cards in Very Light Green */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {fleet.map((vehicle, idx) => (
             <article
               key={vehicle.id}
-              className="group relative rounded-2xl border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl overflow-hidden flex flex-col justify-between bg-[#E7FAEE] border-[#9BE0B8] hover:border-[#D9027D]"
+              className="group relative rounded-2xl border transition-all duration-300 hover:shadow-xl overflow-hidden flex flex-col justify-between bg-[#E7FAEE] border-[#9BE0B8] hover:border-[#D9027D]"
             >
-              {/* Vehicle Image Frame */}
+              {/* Clean Photo Frame */}
               <div className="relative h-64 sm:h-72 overflow-hidden bg-[#CBE6FA]">
-                <img
+                <SafeImage
                   src={vehicle.image}
                   alt={vehicle.name}
-                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#E7FAEE] via-transparent to-black/20" />
-
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-white bg-[#0F2942]/85 backdrop-blur-md px-2.5 py-1 rounded">
-                    {t.modelPrefix} 0{idx + 1}
-                  </span>
-                  <span className="text-[10px] font-semibold tracking-wide text-[#0F2942] bg-[#E7FAEE]/95 backdrop-blur-md px-2.5 py-1 rounded border border-[#9BE0B8]">
-                    {vehicle.category}
-                  </span>
-                </div>
               </div>
 
               {/* Vehicle Body Info */}
               <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between">
                 <div>
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#D9027D] mb-2">
+                    <span>{t.unitPrefix} 0{idx + 1}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-[#15803D]">{vehicle.category}</span>
+                  </div>
+
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942] group-hover:text-[#D9027D] transition-colors">
                     {vehicle.name}
                   </h3>
@@ -408,7 +389,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenQuoteWithVehicle(vehicle.name)}
-                      className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] transition-colors shadow-md shadow-[#D9027D]/25 cursor-pointer"
+                      className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] transition-colors shadow-sm cursor-pointer"
                     >
                       {t.reserveVector}
                     </button>
@@ -433,7 +414,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
             </button>
 
             <div className="aspect-[16/9] rounded-xl overflow-hidden mb-6 border border-[#9BE0B8]">
-              <img
+              <SafeImage
                 src={selectedVehicle.image}
                 alt={selectedVehicle.name}
                 className="w-full h-full object-cover"

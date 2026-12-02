@@ -3,6 +3,7 @@ import { getBlogPosts } from '../data/servicesData';
 import { Language } from '../types';
 import { ArrowUpRight, X, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { SafeImage } from './SafeImage';
 
 interface BlogSectionProps {
   isLightMode?: boolean;
@@ -21,28 +22,28 @@ const BLOG_UI: Record<
   }
 > = {
   ca: {
-    eyebrow1: 'Coneixement & Recerca',
-    eyebrow2: 'Blog Corporatiu',
-    title: 'Innovació en moviment',
-    subtitle: 'Anàlisis sobre descarbonització, telemetria d’última generació i l’evolució del transport connectat.',
+    eyebrow1: 'Actualitat Logística',
+    eyebrow2: 'Publicacions',
+    title: 'Notes operatives i sostenibilitat en ruta',
+    subtitle: 'Casos pràctics sobre consolidació portuària, repartiment elèctric urbà i gestió de cadena de fred.',
     readArticle: 'Llegir Article',
     closeAria: "Tancar modal d'article",
     closeBtn: 'Tancar Lectura',
   },
   es: {
-    eyebrow1: 'Conocimiento e Investigación',
-    eyebrow2: 'Blog Corporativo',
-    title: 'Innovación en movimiento',
-    subtitle: 'Análisis sobre descarbonización, telemetría de última generación y la evolución del transporte conectado.',
+    eyebrow1: 'Actualidad Logística',
+    eyebrow2: 'Publicaciones',
+    title: 'Notas operativas y sostenibilidad en ruta',
+    subtitle: 'Casos prácticos sobre consolidación portuaria, reparto eléctrico urbano y gestión de cadena de frío.',
     readArticle: 'Leer Artículo',
     closeAria: 'Cerrar modal de artículo',
     closeBtn: 'Cerrar Lectura',
   },
   en: {
-    eyebrow1: 'Insights & Research',
-    eyebrow2: 'Corporate Journal',
-    title: 'Innovation in motion',
-    subtitle: 'Technical briefs on freight decarbonization, next-generation telemetry, and connected corridor architecture.',
+    eyebrow1: 'Freight Insights',
+    eyebrow2: 'Operations Journal',
+    title: 'Field notes & supply chain sustainability',
+    subtitle: 'Practical case studies covering container terminal turnaround, electric urban vans, and pharmaceutical cold storage.',
     readArticle: 'Read Article',
     closeAria: 'Close article modal',
     closeBtn: 'Close Reader',
@@ -60,20 +61,18 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
   return (
     <section id="blog" className="py-24 relative transition-colors duration-300 bg-[#DCF7E6] text-[#0F2942] border-y border-[#9BE0B8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-3">
-              <span>{t.eyebrow1}</span>
-              <span aria-hidden="true">·</span>
-              <span>{t.eyebrow2}</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance text-[#0F2942]">
-              {t.title}
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#2B4C6B]">
-              {t.subtitle}
-            </p>
+        <div className="max-w-2xl mb-14">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
+            <span>{t.eyebrow1}</span>
+            <span aria-hidden="true">·</span>
+            <span>{t.eyebrow2}</span>
           </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance text-[#0F2942]">
+            {t.title}
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-[#2B4C6B]">
+            {t.subtitle}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -81,30 +80,27 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
             <article
               key={post.id}
               onClick={() => setSelectedPostId(post.id)}
-              className="group rounded-2xl border transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between cursor-pointer overflow-hidden bg-[#CBE6FA] border-[#8EC5EC] hover:border-[#D9027D]"
+              className="group rounded-2xl border transition-all duration-300 hover:shadow-xl flex flex-col justify-between cursor-pointer overflow-hidden bg-[#CBE6FA] border-[#8EC5EC] hover:border-[#D9027D]"
             >
               {post.image && (
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#0F2942]">
-                  <img
+                  <SafeImage
                     src={post.image}
                     alt={post.title}
-                    className="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-700 ease-out"
-                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/60 via-transparent to-transparent" />
-                  <div className="absolute top-3 left-3">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#D9027D] text-white shadow">
-                      {post.category}
-                    </span>
-                  </div>
                 </div>
               )}
 
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-1 text-[11px] text-[#15803D] font-bold mb-3">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{post.readTime}</span>
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold mb-3 text-[#D9027D]">
+                    <span className="uppercase">{post.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1 text-[#15803D]">
+                      <Clock className="w-3.5 h-3.5" />
+                      {post.readTime}
+                    </span>
                   </div>
 
                   <h3 className="text-lg sm:text-xl font-bold group-hover:text-[#D9027D] transition-colors leading-snug mb-3 text-[#0F2942]">
@@ -135,16 +131,26 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
           <div className="bg-[#E7FAEE] text-[#0F2942] rounded-xl border border-[#9BE0B8] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
             <button
               onClick={() => setSelectedPostId(null)}
-              className="absolute top-5 right-5 p-2 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer"
+              className="absolute top-5 right-5 z-10 p-2 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer"
               aria-label={t.closeAria}
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3 text-xs text-[#D9027D] font-bold mb-3">
+            {selectedPost.image && (
+              <div className="aspect-[16/9] rounded-lg overflow-hidden border border-[#9BE0B8] mb-5">
+                <SafeImage
+                  src={selectedPost.image}
+                  alt={selectedPost.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#D9027D] font-bold mb-3">
               <span className="uppercase tracking-wider">{selectedPost.category}</span>
               <span aria-hidden="true">·</span>
-              <span>{selectedPost.readTime}</span>
+              <span className="text-[#15803D]">{selectedPost.readTime}</span>
               <span aria-hidden="true">·</span>
               <span className="text-[#2B4C6B]">{selectedPost.date}</span>
             </div>

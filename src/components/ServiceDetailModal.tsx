@@ -2,6 +2,7 @@ import React from 'react';
 import { ServiceItem, Language } from '../types';
 import { X, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { SafeImage } from './SafeImage';
 
 interface ServiceDetailModalProps {
   service: ServiceItem | null;
@@ -25,32 +26,32 @@ const MODAL_UI: Record<
   ca: {
     closeAria: 'Tancar fitxa tècnica',
     techSheet: 'Fitxa Tècnica',
-    overviewTitle: 'Visió General del Vector',
-    metricsTitle: 'Mètriques Operatives de Rendiment',
-    featuresTitle: 'Capacitats & Enginyeria de Flota',
+    overviewTitle: 'Descripció del Servei',
+    metricsTitle: 'Indicadors Operatius',
+    featuresTitle: 'Capacitats i Equipament',
     specsTitle: 'Especificacions Tècniques',
     closeBtn: 'Tancar',
-    quoteBtn: 'Sol·licitar Cotització per aquest Vector',
+    quoteBtn: 'Sol·licitar Cotització',
   },
   es: {
     closeAria: 'Cerrar ficha técnica',
     techSheet: 'Ficha Técnica',
-    overviewTitle: 'Visión General del Vector',
-    metricsTitle: 'Métricas Operativas de Rendimiento',
-    featuresTitle: 'Capacidades e Ingeniería de Flota',
+    overviewTitle: 'Descripción del Servicio',
+    metricsTitle: 'Indicadores Operativos',
+    featuresTitle: 'Capacidades y Equipamiento',
     specsTitle: 'Especificaciones Técnicas',
     closeBtn: 'Cerrar',
-    quoteBtn: 'Solicitar Cotización para este Vector',
+    quoteBtn: 'Solicitar Cotización',
   },
   en: {
     closeAria: 'Close technical datasheet',
     techSheet: 'Technical Datasheet',
-    overviewTitle: 'Vector Overview',
-    metricsTitle: 'Operational Performance Metrics',
-    featuresTitle: 'Fleet Engineering & Capabilities',
+    overviewTitle: 'Service Overview',
+    metricsTitle: 'Operational Performance',
+    featuresTitle: 'Fleet Capabilities & Equipment',
     specsTitle: 'Technical Specifications',
     closeBtn: 'Close',
-    quoteBtn: 'Request Quote for this Vector',
+    quoteBtn: 'Request Freight Quote',
   },
 };
 
@@ -75,21 +76,20 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        {/* Hero Image within modal */}
+        {/* Clean Hero Photo within modal */}
         <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#CBE6FA]">
-          <img
+          <SafeImage
             src={service.image}
             alt={service.title}
             className="w-full h-full object-cover object-center"
-            referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-black/25" />
 
           <div className="absolute bottom-6 left-6 right-6">
-            <span className="text-xs uppercase tracking-widest text-white font-mono font-bold bg-[#D9027D] px-2.5 py-1 rounded">
+            <div className="text-xs uppercase tracking-widest text-[#E7FAEE] font-mono font-bold">
               {service.category} · {t.techSheet}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2">
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
               {service.title}
             </h2>
           </div>
@@ -126,7 +126,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             </div>
           </div>
 
-          {/* Key Engineering Features */}
+          {/* Key Features */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-3">
               {t.featuresTitle}
@@ -170,7 +170,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 onClose();
                 onOpenQuoteWithService(service.title);
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-colors shadow-lg shadow-[#D9027D]/30 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-colors shadow-md cursor-pointer"
             >
               <span>{t.quoteBtn}</span>
               <ArrowRight className="w-4 h-4" />

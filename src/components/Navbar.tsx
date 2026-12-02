@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Sun, Moon, Globe } from 'lucide-react';
 import { TabType, Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { SafeImage } from './SafeImage';
 
 interface NavbarProps {
   activeTab: TabType;
@@ -120,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectTab('inici')}
             className="flex items-center gap-3 tracking-tight group whitespace-nowrap shrink-0 text-left cursor-pointer"
           >
-            <img
+            <SafeImage
               src="/assets/images/logo_icon_only.png"
               alt="Trans Worldwide Logo"
               className="h-12 sm:h-14 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300"
@@ -256,7 +257,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className={`px-3 py-2 text-sm font-medium rounded-md text-left transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#D9027D]/10 text-[#D9027D] font-bold border-l-4 border-[#D9027D]'
+                      ? 'bg-[#D9027D]/15 text-[#D9027D] font-bold'
                       : 'text-[#0F2942] hover:bg-[#CBE6FA]/60'
                   }`}
                 >
