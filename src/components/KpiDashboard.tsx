@@ -182,7 +182,7 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
   ];
 
   return (
-    <section className="py-20 relative overflow-hidden transition-colors duration-300 bg-[#DCF7E6] text-[#0F2942] border-y border-[#9BE0B8]">
+    <section className="py-20 relative overflow-hidden transition-colors duration-300 bg-[#E6F1FC] text-[#0F2942] border-y border-[#C9DFF4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
@@ -200,23 +200,23 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
             </p>
           </div>
 
-          <div className="text-xs font-mono text-[#15803D] font-bold shrink-0">
+          <div className="text-xs font-mono text-[#0E4D92] font-bold shrink-0">
             {t.syncNote}
           </div>
         </div>
 
-        {/* 4 Cards Grid in Pastel Blue over Very Light Green Section */}
+        {/* 4 Cards Grid in Crisp Ice Blue over Soft Corporate Blue Section */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {t.items.map((kpi, index) => {
             const Icon = icons[index];
             return (
               <div
                 key={kpi.label}
-                className="group relative rounded-2xl p-6 sm:p-7 border transition-colors duration-200 flex flex-col justify-between bg-[#CBE6FA] border-[#8EC5EC] hover:border-[#D9027D]"
+                className="group relative rounded-2xl p-6 sm:p-7 border transition-colors duration-200 flex flex-col justify-between bg-[#F8FBFF] border-[#C9DFF4] hover:border-[#D9027D]"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#E7FAEE] border border-[#9BE0B8] flex items-center justify-center text-[#D9027D]">
+                    <div className="w-10 h-10 rounded-lg bg-[#EDF5FD] border border-[#C9DFF4] flex items-center justify-center text-[#D9027D]">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-[11px] font-mono uppercase tracking-wider text-[#2B4C6B] font-semibold">
@@ -238,7 +238,7 @@ export const KpiDashboard: React.FC<KpiDashboardProps> = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#8EC5EC] text-[11px] font-mono text-[#15803D] font-bold">
+                <div className="mt-6 pt-4 border-t border-[#C9DFF4] text-[11px] font-mono text-[#0E4D92] font-bold">
                   {kpi.trend}
                 </div>
               </div>

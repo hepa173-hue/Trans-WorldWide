@@ -132,9 +132,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
   };
 
   return (
-    <footer className="bg-[#B9DDF8] text-[#1E3A5F] border-t border-[#8EC5EC] relative">
-      {/* Student Notice Banner in Very Light Green */}
-      <div className="bg-[#E7FAEE] text-[#0F2942] py-3 px-4 border-b border-[#9BE0B8]">
+    <footer className="bg-[#E1EEF9] text-[#1E3A5F] border-t border-[#C9DFF4] relative">
+      {/* Student Notice Banner in Crisp Ice Blue */}
+      <div className="bg-[#F8FBFF] text-[#0F2942] py-3 px-4 border-b border-[#C9DFF4]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-[#D9027D] shrink-0" />
@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#8EC5EC]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#C9DFF4]">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3.5 text-[#0F2942]">
@@ -232,7 +232,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
         </div>
 
         {/* Bottom Bar & Educational Indicator */}
-        <div className="pt-8 border-t border-[#8EC5EC] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="pt-8 border-t border-[#C9DFF4] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="text-[#1E3A5F] text-center sm:text-left space-y-1">
             <p className="font-semibold">
               © {new Date().getFullYear()} Trans Worldwide Logistics. {t.copyrightSub}

@@ -49,3 +49,15 @@ export interface TrackingData {
 export type TabType = 'inici' | 'serveis' | 'flota' | 'rutes' | 'tracking' | 'qui-som' | 'blog' | 'faqs' | 'contacte';
 
 export type Language = 'ca' | 'es' | 'en';
+
+export type QuoteCategory = 'urba' | 'nacional' | 'internacional';
+
+export type TransportBodyType = 'lona' | 'cisterna' | 'adr';
+
+export interface QuotePreset {
+  category?: QuoteCategory;
+  transportType?: TransportBodyType;
+  km?: number;
+  urgent?: boolean;
+}
+

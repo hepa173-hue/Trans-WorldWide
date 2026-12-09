@@ -109,61 +109,38 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#B9DDF8]/95 backdrop-blur-md shadow-md border-b border-[#8EC5EC] py-2'
-          : 'bg-[#CBE6FA]/90 backdrop-blur-sm border-b border-[#9CD0F5] py-2.5'
+          ? 'bg-[#E1EEF9]/95 backdrop-blur-md shadow-md border-b border-[#C9DFF4] py-2'
+          : 'bg-[#EFF6FC]/95 backdrop-blur-sm border-b border-[#D2E4F5] py-2.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-          {/* Zone 1: Brand Wordmark with large frameless unclipped logo */}
+          {/* Zone 1: Brand Wordmark with large frameless unclipped magenta-accented logo */}
           <button
             type="button"
             onClick={() => onSelectTab('inici')}
-            className="flex items-center gap-3 tracking-tight group whitespace-nowrap shrink-0 text-left cursor-pointer"
+            className="flex items-center gap-3.5 tracking-tight group whitespace-nowrap shrink-0 text-left cursor-pointer"
           >
             <SafeImage
               src="/assets/images/logo_icon_only.png"
               alt="Trans Worldwide Logo"
-              className="h-12 sm:h-14 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300"
+              className="h-12 sm:h-16 w-auto object-contain transform group-hover:scale-105 transition-transform duration-300"
             />
             <div className="flex flex-col">
               <span className="text-base sm:text-lg font-bold tracking-wider uppercase font-['IBM_Plex_Sans'] text-[#0F2942]">
                 Trans Worldwide
               </span>
-              <span className="text-[10px] tracking-[0.25em] font-semibold uppercase -mt-0.5 text-[#1B4965]">
+              <span className="text-[10px] tracking-[0.25em] font-semibold uppercase -mt-0.5 text-[#D9027D]">
                 Smart Logistics
               </span>
             </div>
           </button>
 
-          {/* Zone 2: Navigation Links as Tab Switchers */}
-          <nav className="hidden xl:flex items-center gap-4">
-            {copy.links.map((link) => {
-              const isActive = activeTab === link.tab;
-              return (
-                <button
-                  key={link.tab}
-                  type="button"
-                  onClick={() => onSelectTab(link.tab)}
-                  className={`text-xs font-semibold uppercase tracking-wider transition-colors relative py-1 whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'text-[#D9027D] font-bold'
-                      : 'text-[#133857] hover:text-[#D9027D]'
-                  } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D9027D] after:transition-all after:duration-200 ${
-                    isActive ? 'after:w-full' : 'after:w-0 hover:after:w-full'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Zone 3: Language Switcher + Theme Toggle + Strong Magenta CTA */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          {/* Zone 2: Language Switcher + Theme Toggle + Strong Magenta CTA */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             {/* CA | ES | EN Language Selector */}
             <div
-              className="inline-flex items-center p-1 rounded-lg border bg-[#E7FAEE] border-[#9BE0B8]"
+              className="inline-flex items-center p-1 rounded-lg border bg-[#F8FBFF] border-[#C9DFF4]"
               role="group"
               aria-label={copy.langLabel}
             >
@@ -176,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`px-2 py-1 rounded text-[11px] font-bold tracking-wider transition-colors cursor-pointer ${
                     language === lang.code
                       ? 'bg-[#D9027D] text-white shadow-sm'
-                      : 'text-[#0F2942] hover:bg-[#CBE6FA]/70'
+                      : 'text-[#0F2942] hover:bg-[#E1EEF9]'
                   }`}
                 >
                   {lang.label}
@@ -187,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2 rounded-lg border bg-[#E7FAEE] hover:bg-[#DCF7E6] border-[#9BE0B8] text-[#0F2942] transition-all cursor-pointer flex items-center justify-center"
+              className="p-2 rounded-lg border bg-[#F8FBFF] hover:bg-[#E6F1FC] border-[#C9DFF4] text-[#0F2942] transition-all cursor-pointer flex items-center justify-center"
               title={isLightMode ? copy.themeTitleLight : copy.themeTitleDark}
               aria-label={copy.themeTitleLight}
             >
@@ -204,9 +181,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile controls */}
-          <div className="flex xl:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-2">
             {/* Compact language selector on mobile topbar */}
-            <div className="flex sm:hidden items-center p-0.5 rounded-md border bg-[#E7FAEE] border-[#9BE0B8]">
+            <div className="flex items-center p-0.5 rounded-md border bg-[#F8FBFF] border-[#C9DFF4]">
               {languages.map((lang) => (
                 <button
                   key={lang.code}
@@ -224,7 +201,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2 rounded-md border bg-[#E7FAEE] border-[#9BE0B8] text-[#0F2942] text-xs cursor-pointer sm:hidden"
+              className="p-2 rounded-md border bg-[#F8FBFF] border-[#C9DFF4] text-[#0F2942] text-xs cursor-pointer"
               aria-label="Toggle tema"
             >
               {isLightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#D9027D]" />}
@@ -232,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md border bg-[#E7FAEE] border-[#9BE0B8] text-[#0F2942] transition-colors cursor-pointer"
+              className="p-2 rounded-md border bg-[#F8FBFF] border-[#C9DFF4] text-[#0F2942] transition-colors cursor-pointer"
               aria-label={copy.menuAria}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -243,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile dropdown */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-b px-4 pt-3 pb-6 mt-2 space-y-3 shadow-2xl bg-[#E7FAEE] border-[#9BE0B8]">
+        <div className="md:hidden border-b px-4 pt-3 pb-6 mt-2 space-y-3 shadow-2xl bg-[#F8FBFF] border-[#C9DFF4]">
           <div className="flex flex-col space-y-2">
             {copy.links.map((link) => {
               const isActive = activeTab === link.tab;
@@ -258,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`px-3 py-2 text-sm font-medium rounded-md text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#D9027D]/15 text-[#D9027D] font-bold'
-                      : 'text-[#0F2942] hover:bg-[#CBE6FA]/60'
+                      : 'text-[#0F2942] hover:bg-[#EFF6FC]'
                   }`}
                 >
                   {link.label}
@@ -266,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               );
             })}
           </div>
-          <div className="pt-2 border-t border-[#9BE0B8]">
+          <div className="pt-2 border-t border-[#C9DFF4]">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

@@ -59,7 +59,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
   const selectedPost = selectedPostId ? posts.find((p) => p.id === selectedPostId) || null : null;
 
   return (
-    <section id="blog" className="py-24 relative transition-colors duration-300 bg-[#DCF7E6] text-[#0F2942] border-y border-[#9BE0B8]">
+    <section id="blog" className="py-24 relative transition-colors duration-300 bg-[#E6F1FC] text-[#0F2942] border-y border-[#C9DFF4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
           <div className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#D9027D] uppercase mb-3">
@@ -80,7 +80,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
             <article
               key={post.id}
               onClick={() => setSelectedPostId(post.id)}
-              className="group rounded-2xl border transition-all duration-300 hover:shadow-xl flex flex-col justify-between cursor-pointer overflow-hidden bg-[#CBE6FA] border-[#8EC5EC] hover:border-[#D9027D]"
+              className="group rounded-2xl border transition-all duration-300 hover:shadow-xl flex flex-col justify-between cursor-pointer overflow-hidden bg-[#F8FBFF] border-[#C9DFF4] hover:border-[#D9027D]"
             >
               {post.image && (
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#0F2942]">
@@ -97,7 +97,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
                   <div className="flex items-center gap-2 text-xs font-mono font-bold mb-3 text-[#D9027D]">
                     <span className="uppercase">{post.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1 text-[#15803D]">
+                    <span className="inline-flex items-center gap-1 text-[#0E4D92]">
                       <Clock className="w-3.5 h-3.5" />
                       {post.readTime}
                     </span>
@@ -112,7 +112,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#8EC5EC] flex items-center justify-between">
+                <div className="pt-4 border-t border-[#C9DFF4] flex items-center justify-between">
                   <span className="text-[11px] text-[#2B4C6B] font-medium">{post.date}</span>
                   <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-[#D9027D] text-white text-xs font-bold uppercase tracking-wider group-hover:bg-[#B80069] transition-colors shadow-sm">
                     <span>{t.readArticle}</span>
@@ -128,7 +128,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
       {/* Blog Article Reader Modal */}
       {selectedPost && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2942]/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#E7FAEE] text-[#0F2942] rounded-xl border border-[#9BE0B8] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+          <div className="bg-[#F8FBFF] text-[#0F2942] rounded-xl border border-[#C9DFF4] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
             <button
               onClick={() => setSelectedPostId(null)}
               className="absolute top-5 right-5 z-10 p-2 rounded-lg bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer"
@@ -138,7 +138,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
             </button>
 
             {selectedPost.image && (
-              <div className="aspect-[16/9] rounded-lg overflow-hidden border border-[#9BE0B8] mb-5">
+              <div className="aspect-[16/9] rounded-lg overflow-hidden border border-[#C9DFF4] mb-5">
                 <SafeImage
                   src={selectedPost.image}
                   alt={selectedPost.title}
@@ -150,7 +150,7 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#D9027D] font-bold mb-3">
               <span className="uppercase tracking-wider">{selectedPost.category}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#15803D]">{selectedPost.readTime}</span>
+              <span className="text-[#0E4D92]">{selectedPost.readTime}</span>
               <span aria-hidden="true">·</span>
               <span className="text-[#2B4C6B]">{selectedPost.date}</span>
             </div>
@@ -159,13 +159,13 @@ export const BlogSection: React.FC<BlogSectionProps> = () => {
               {selectedPost.title}
             </h3>
 
-            <div className="space-y-4 text-[#2B4C6B] text-sm sm:text-base leading-relaxed border-t border-[#9BE0B8] pt-6">
+            <div className="space-y-4 text-[#2B4C6B] text-sm sm:text-base leading-relaxed border-t border-[#C9DFF4] pt-6">
               {selectedPost.content.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#9BE0B8] flex justify-end">
+            <div className="mt-8 pt-6 border-t border-[#C9DFF4] flex justify-end">
               <button
                 onClick={() => setSelectedPostId(null)}
                 className="px-6 py-2 text-xs font-bold uppercase tracking-wider bg-[#D9027D] hover:bg-[#B80069] text-white rounded-md transition-colors cursor-pointer"

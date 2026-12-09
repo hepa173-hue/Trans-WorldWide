@@ -115,7 +115,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
   const t = HERO_COPY[language];
 
   return (
-    <section id="inici" className="relative min-h-[88vh] flex flex-col justify-between pt-20 pb-12 overflow-hidden bg-[#CBE6FA]">
+    <section id="inici" className="relative min-h-[88vh] flex flex-col justify-between pt-14 sm:pt-16 pb-12 overflow-hidden bg-[#EFF6FC]">
       {/* Background Hero Photograph */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <SafeImage
@@ -123,8 +123,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
           alt="Trans Worldwide Fleet on European Highway"
           className="w-full h-full object-cover object-center opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#CBE6FA] via-[#CBE6FA]/85 to-[#D8EEFC]/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#CBE6FA] via-transparent to-[#B8DDF8]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#EFF6FC] via-[#EFF6FC]/85 to-[#F5F9FE]/65" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#EFF6FC] via-transparent to-[#E1EEF9]/70" />
       </div>
 
       {/* Main Content Container */}
@@ -140,7 +140,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm tracking-[0.18em] text-[#0F2942] font-bold uppercase">
                 <span>{t.eyebrowBrand}</span>
                 <span aria-hidden="true" className="text-[#D9027D]">·</span>
-                <span className="text-[#166534]">{t.eyebrowSub}</span>
+                <span className="text-[#0E4D92]">{t.eyebrowSub}</span>
               </div>
             </div>
 
@@ -165,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
               <button
                 type="button"
                 onClick={onNavigateToServices}
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-bold tracking-wider uppercase text-[#D9027D] bg-[#E7FAEE] hover:bg-[#DCF7E6] border-2 border-[#D9027D] rounded-md shadow-sm transition-colors duration-200 active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-bold tracking-wider uppercase text-[#D9027D] bg-[#F8FBFF] hover:bg-[#E6F1FC] border-2 border-[#D9027D] rounded-md shadow-sm transition-colors duration-200 active:scale-[0.98] whitespace-nowrap cursor-pointer"
               >
                 <span>{t.ctaServices}</span>
               </button>
@@ -174,17 +174,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
 
           {/* Right Photographic Operations Collage */}
           <div className="lg:col-span-5">
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#E7FAEE]/95 border border-[#9BE0B8] shadow-xl space-y-3">
-              <div className="flex items-center justify-between pb-2.5 border-b border-[#9BE0B8]/70 text-xs">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FBFF]/95 border border-[#C9DFF4] shadow-xl space-y-3">
+              <div className="flex items-center justify-between pb-2.5 border-b border-[#C9DFF4]/80 text-xs">
                 <span className="uppercase tracking-wider text-[#0F2942] font-bold">
                   {t.telemetryTitle}
                 </span>
-                <span className="text-[#15803D] font-mono font-semibold">
+                <span className="text-[#0E4D92] font-mono font-semibold">
                   {t.telemetryStatus}
                 </span>
               </div>
 
-              <div className="relative rounded-xl overflow-hidden aspect-[16/9] border border-[#9BE0B8]">
+              <div className="relative rounded-xl overflow-hidden aspect-[16/9] border border-[#C9DFF4]">
                 <SafeImage
                   src="/assets/images/fleet_clean.jpg"
                   alt={t.hubTitle}
@@ -193,13 +193,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-2.5 left-3 right-3 text-white text-xs">
                   <div className="font-semibold text-white">{t.hubTitle}</div>
-                  <div className="text-[11px] text-[#E7FAEE]">{t.hubSub}</div>
+                  <div className="text-[11px] text-[#E6F1FC]">{t.hubSub}</div>
                 </div>
               </div>
 
               {/* Additional Operational Photos */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="relative rounded-lg overflow-hidden aspect-[16/10] border border-[#9BE0B8]">
+                <div className="relative rounded-lg overflow-hidden aspect-[16/10] border border-[#C9DFF4]">
                   <SafeImage
                     src="/assets/images/port_terminal_real.jpg"
                     alt={t.thumb1Title}
@@ -210,7 +210,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
                     {t.thumb1Title}
                   </span>
                 </div>
-                <div className="relative rounded-lg overflow-hidden aspect-[16/10] border border-[#9BE0B8]">
+                <div className="relative rounded-lg overflow-hidden aspect-[16/10] border border-[#C9DFF4]">
                   <SafeImage
                     src="/assets/images/warehouse_cold_real.jpg"
                     alt={t.thumb2Title}
@@ -224,13 +224,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
               </div>
 
               <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-                <div className="p-2.5 rounded-lg bg-[#CBE6FA]/70 border border-[#8EC5EC]">
+                <div className="p-2.5 rounded-lg bg-[#EDF5FD] border border-[#C9DFF4]">
                   <span className="text-[#1E3A5F] text-[10px] block font-semibold">{t.unitsLabel}</span>
                   <span className="text-[#0F2942] font-mono font-bold text-base">880+</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#DCF7E6] border border-[#9BE0B8]">
-                  <span className="text-[#166534] text-[10px] block font-semibold">{t.co2Label}</span>
-                  <span className="text-[#15803D] font-mono font-bold text-base">-32.4%</span>
+                <div className="p-2.5 rounded-lg bg-[#E6F1FC] border border-[#C9DFF4]">
+                  <span className="text-[#0E4D92] text-[10px] block font-semibold">{t.co2Label}</span>
+                  <span className="text-[#D9027D] font-mono font-bold text-base">-32.4%</span>
                 </div>
               </div>
             </div>
@@ -238,10 +238,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
         </div>
       </div>
 
-      {/* 4-Column KPI Metrics Strip in Very Light Green */}
+      {/* 4-Column KPI Metrics Strip in Very Light Corporate Blue */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 sm:p-6 bg-[#E7FAEE]/95 rounded-xl border border-[#9BE0B8] shadow-lg">
-          <div className="space-y-1 pr-4 border-r border-[#9BE0B8]/70">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 sm:p-6 bg-[#F8FBFF]/95 rounded-xl border border-[#C9DFF4] shadow-lg">
+          <div className="space-y-1 pr-4 border-r border-[#C9DFF4]/80">
             <div className="flex items-center gap-2 text-[#D9027D] text-xs font-bold uppercase tracking-wider">
               <Gauge className="w-3.5 h-3.5" />
               <span>{t.kpi1Label}</span>
@@ -252,7 +252,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
             <p className="text-xs text-[#2B4C6B]">{t.kpi1Sub}</p>
           </div>
 
-          <div className="space-y-1 px-0 sm:px-4 border-r-0 sm:border-r border-[#9BE0B8]/70">
+          <div className="space-y-1 px-0 sm:px-4 border-r-0 sm:border-r border-[#C9DFF4]/80">
             <div className="flex items-center gap-2 text-[#D9027D] text-xs font-bold uppercase tracking-wider">
               <Globe2 className="w-3.5 h-3.5" />
               <span>{t.kpi2Label}</span>
@@ -263,7 +263,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuote, onNavigat
             <p className="text-xs text-[#2B4C6B]">{t.kpi2Sub}</p>
           </div>
 
-          <div className="space-y-1 pr-4 border-r border-[#9BE0B8]/70 mt-4 sm:mt-0">
+          <div className="space-y-1 pr-4 border-r border-[#C9DFF4]/80 mt-4 sm:mt-0">
             <div className="flex items-center gap-2 text-[#D9027D] text-xs font-bold uppercase tracking-wider">
               <Zap className="w-3.5 h-3.5" />
               <span>{t.kpi3Label}</span>

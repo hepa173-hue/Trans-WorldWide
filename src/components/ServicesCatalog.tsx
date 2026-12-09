@@ -56,7 +56,7 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
   const t = CATALOG_COPY[language];
 
   return (
-    <section id="serveis" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative overflow-hidden">
+    <section id="serveis" className="py-24 bg-[#EFF6FC] text-[#0F2942] relative overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mb-14">
@@ -73,15 +73,15 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
           </p>
         </div>
 
-        {/* 3 Service Cards in Very Light Green */}
+        {/* 3 Service Cards in Very Light Corporate Blue */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <article
               key={service.id}
-              className="group relative flex flex-col rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] hover:border-[#D9027D] transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden"
+              className="group relative flex flex-col rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] hover:border-[#D9027D] transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden"
             >
-              {/* Clean Photo Frame without Floating Pill Sandwiches */}
-              <div className="relative h-60 sm:h-64 overflow-hidden bg-[#CBE6FA]">
+              {/* Clean Photo Frame */}
+              <div className="relative h-60 sm:h-64 overflow-hidden bg-[#E1EEF9]">
                 <SafeImage
                   src={service.image}
                   alt={service.title}
@@ -95,13 +95,13 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#D9027D] mb-2">
                     <span>0{index + 1}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#15803D]">{service.category}</span>
+                    <span className="text-[#0E4D92]">{service.category}</span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942] group-hover:text-[#D9027D] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs text-[#15803D] font-bold mt-1 mb-3">
+                  <p className="text-xs text-[#0E4D92] font-bold mt-1 mb-3">
                     {service.subtitle}
                   </p>
                   <p className="text-sm text-[#2B4C6B] leading-relaxed mb-6">
@@ -109,7 +109,7 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
                   </p>
 
                   {/* Technical Specs Strip */}
-                  <div className="grid grid-cols-2 gap-2.5 py-4 my-2 border-y border-[#9BE0B8] text-xs">
+                  <div className="grid grid-cols-2 gap-2.5 py-4 my-2 border-y border-[#C9DFF4] text-xs">
                     {service.specs.slice(0, 4).map((spec) => (
                       <div key={spec.label} className="flex flex-col">
                         <span className="text-[#3F5E78] text-[11px] font-medium">{spec.label}</span>
@@ -120,7 +120,7 @@ export const ServicesCatalog: React.FC<ServicesCatalogProps> = ({
                 </div>
 
                 {/* Card Actions: Strong Magenta Buttons */}
-                <div className="pt-6 mt-4 flex items-center justify-between gap-3 border-t border-[#9BE0B8]/70">
+                <div className="pt-6 mt-4 flex items-center justify-between gap-3 border-t border-[#C9DFF4]/80">
                   <button
                     onClick={() => onSelectService(service)}
                     className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[#D9027D] hover:text-[#9D015A] transition-colors cursor-pointer py-1.5"

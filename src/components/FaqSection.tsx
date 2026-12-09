@@ -199,7 +199,7 @@ export const FaqSection: React.FC<FaqSectionProps> = () => {
   };
 
   return (
-    <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#CBE6FA] text-[#0F2942] border-b border-[#8EC5EC]">
+    <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#EFF6FC] text-[#0F2942] border-b border-[#C9DFF4]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -226,7 +226,7 @@ export const FaqSection: React.FC<FaqSectionProps> = () => {
                 className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   activeCategory === cat.key
                     ? 'bg-[#D9027D] text-white shadow-sm'
-                    : 'bg-[#E7FAEE] text-[#0F2942] hover:bg-[#DCF7E6] border border-[#9BE0B8]'
+                    : 'bg-[#F8FBFF] text-[#0F2942] hover:bg-[#E6F1FC] border border-[#C9DFF4]'
                 }`}
               >
                 {cat.label}
@@ -235,17 +235,17 @@ export const FaqSection: React.FC<FaqSectionProps> = () => {
           </div>
         </div>
 
-        {/* Accordions Container in Very Light Green */}
+        {/* Accordions Container in Crisp Ice Blue */}
         <div className="space-y-3.5">
           {filteredFaqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-[#E7FAEE] ${
+                className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-[#F8FBFF] ${
                   isOpen
                     ? 'border-[#D9027D] shadow-md ring-1 ring-[#D9027D]/30'
-                    : 'border-[#9BE0B8] hover:border-[#D9027D]'
+                    : 'border-[#C9DFF4] hover:border-[#D9027D]'
                 }`}
               >
                 <button
@@ -265,7 +265,7 @@ export const FaqSection: React.FC<FaqSectionProps> = () => {
 
                   <div
                     className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'rotate-180 bg-[#D9027D] text-white' : 'bg-[#CBE6FA] text-[#0F2942]'
+                      isOpen ? 'rotate-180 bg-[#D9027D] text-white' : 'bg-[#EDF5FD] text-[#0F2942]'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -273,7 +273,7 @@ export const FaqSection: React.FC<FaqSectionProps> = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-2 text-xs sm:text-sm text-[#2B4C6B] leading-relaxed border-t border-[#9BE0B8] animate-in fade-in duration-200">
+                  <div className="px-5 sm:px-6 pb-6 pt-2 text-xs sm:text-sm text-[#2B4C6B] leading-relaxed border-t border-[#C9DFF4] animate-in fade-in duration-200">
                     <p>{faq.answer}</p>
                   </div>
                 )}

@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { X, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { X, ArrowRight, CheckCircle2, Zap, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { Language } from '../types';
+import { Language, QuoteCategory, QuotePreset, TransportBodyType } from '../types';
+import {
+  CATEGORY_RATES,
+  TRANSPORT_RATES,
+  URGENT_SURCHARGE_PCT,
+  calculateFreightQuote,
+} from '../utils/pricing';
 
 interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultService?: string;
+  preset?: QuotePreset;
 }
 
 const QUOTE_COPY: Record<
@@ -16,212 +22,226 @@ const QUOTE_COPY: Record<
     eyebrow: string;
     title: string;
     subtitle: string;
+    labelCategory: string;
+    categories: { value: QuoteCategory; label: string }[];
+    labelTransport: string;
+    transports: { value: TransportBodyType; label: string }[];
+    labelKm: string;
+    kmRateHint: string;
+    labelUrgent: string;
+    urgentNo: string;
+    urgentYes: string;
+    breakdownTitle: string;
+    rowBase: string;
+    rowKm: string;
+    rowTransport: string;
+    rowUrgent: string;
+    estTitle: string;
+    estNote: string;
+    submitBtn: string;
     successTitle: string;
-    successPre: string;
-    successMid: string;
-    successTo: string;
+    successDesc: string;
     codeLabel: string;
-    validity: string;
+    summaryCategory: string;
+    summaryTransport: string;
+    summaryKm: string;
+    summaryUrgent: string;
+    yesLabel: string;
+    noLabel: string;
     recalcBtn: string;
     closeBtn: string;
-    labelVector: string;
-    serviceOptions: { value: string; label: string }[];
-    labelOrigin: string;
-    phOrigin: string;
-    labelDest: string;
-    phDest: string;
-    labelWeight: string;
-    labelCargo: string;
-    cargoOptions: string[];
-    labelSpeed: string;
-    speedStd: string;
-    speedExp: string;
-    estTitle: string;
-    co2Prefix: string;
-    co2Suffix: string;
-    submitBtn: string;
   }
 > = {
   ca: {
-    closeAria: 'Tancar calculador de cotització',
-    eyebrow: 'Calculadora de Servei',
-    title: 'Demanar Cotització de Transport',
-    subtitle: 'Calcula l’estimació instantània del teu transport multimodal segons volum, pes i requisits ecològics.',
-    successTitle: 'Cotització Pre-assignada amb Èxit',
-    successPre: 'Hem generat el pressupost estimat de',
-    successMid: 'per al teu enviament des de',
-    successTo: 'fins a',
-    codeLabel: 'Codi de Reserva Oficial',
-    validity: 'Vàlid durant 14 dies laborables per a qualsevol operació corporativa.',
-    recalcBtn: 'Recalcular Cotització',
-    closeBtn: 'Tancar Finestra',
-    labelVector: 'Vector de Servei',
-    serviceOptions: [
-      { value: 'Transport Internacional', label: 'Transport Internacional (Marítim i Aeri)' },
-      { value: 'Distribució Nacional', label: 'Distribució Nacional (Tràilers i Camió 24h)' },
-      { value: 'Distribució Urbana', label: 'Distribució Urbana (Furgonetes Elèctriques ZBE)' },
+    closeAria: 'Tancar finestra de cotització',
+    eyebrow: 'Cotització Ràpida',
+    title: 'Demanar Cotització',
+    subtitle: 'Tarifa orientativa segons categoria, tipus de transport, quilòmetres i urgència.',
+    labelCategory: 'Categoria',
+    categories: [
+      { value: 'urba', label: 'Urbà (45 € base · 1,05 €/km)' },
+      { value: 'nacional', label: 'Nacional (90 € base · 1,25 €/km)' },
+      { value: 'internacional', label: 'Internacional (190 € base · 1,55 €/km)' },
     ],
-    labelOrigin: 'Origen de la Càrrega',
-    phOrigin: "Ciutat o codi postal d'origen",
-    labelDest: 'Destinació Final',
-    phDest: 'Ciutat o codi postal de destinació',
-    labelWeight: 'Pes Brut Estimat (kg)',
-    labelCargo: 'Tipologia de Càrrega',
-    cargoOptions: [
-      'Càrrega Estàndard / Paletitzada',
-      'Temperatura Controlada (Fred)',
-      'Mercaderia Fràgil d’Alt Valor',
-      'Càrrega Voluminosa / Industrial',
+    labelTransport: 'Tipus de Transport',
+    transports: [
+      { value: 'lona', label: 'Lona (Tarifa base)' },
+      { value: 'cisterna', label: 'Cisterna (+25%)' },
+      { value: 'adr', label: 'ADR — Mercaderies perilloses (+40%)' },
     ],
-    labelSpeed: 'Règim d’Enviament',
-    speedStd: 'Standard Eco-Optimitzat',
-    speedExp: 'Express Urgent Prioritari',
-    estTitle: 'Estimació Tarifària Neta',
-    co2Prefix: 'Estalvi ecològic: ~',
-    co2Suffix: 'kg de CO₂ evitats',
-    submitBtn: 'Generar Oferta Formal',
+    labelKm: 'Quilòmetres (km)',
+    kmRateHint: '€/km aplicat:',
+    labelUrgent: 'Servei Urgent',
+    urgentNo: 'No · Estàndard',
+    urgentYes: `Sí · Urgent (+${URGENT_SURCHARGE_PCT}%)`,
+    breakdownTitle: 'Desglossament genèric',
+    rowBase: 'Sortida base',
+    rowKm: 'Trajecte',
+    rowTransport: 'Suplement vehicle',
+    rowUrgent: 'Urgència',
+    estTitle: 'Preu Estimat (sense IVA)',
+    estNote: 'Tarifa genèrica orientativa.',
+    submitBtn: 'Confirmar Cotització',
+    successTitle: 'Cotització Registrada',
+    successDesc: 'Hem registrat la teva estimació genèrica amb aquestes dades:',
+    codeLabel: 'Referència',
+    summaryCategory: 'Categoria',
+    summaryTransport: 'Tipus',
+    summaryKm: 'Distància',
+    summaryUrgent: 'Servei Urgent',
+    yesLabel: 'Sí (+35%)',
+    noLabel: 'No (Estàndard)',
+    recalcBtn: 'Modificar dades',
+    closeBtn: 'Tancar',
   },
   es: {
-    closeAria: 'Cerrar calculadora de cotización',
-    eyebrow: 'Calculadora de Servicio',
-    title: 'Solicitar Cotización de Transporte',
-    subtitle: 'Calcula la estimación instantánea de tu transporte multimodal según volumen, peso y requisitos ecológicos.',
-    successTitle: 'Cotización Pre-asignada con Éxito',
-    successPre: 'Hemos generado el presupuesto estimado de',
-    successMid: 'para tu envío desde',
-    successTo: 'hasta',
-    codeLabel: 'Código de Reserva Oficial',
-    validity: 'Válido durante 14 días laborables para cualquier operación corporativa.',
-    recalcBtn: 'Recalcular Cotización',
-    closeBtn: 'Cerrar Ventana',
-    labelVector: 'Servicio de Transporte',
-    serviceOptions: [
-      { value: 'Transporte Internacional', label: 'Transporte Internacional (Marítimo y Aéreo)' },
-      { value: 'Distribución Nacional', label: 'Distribución Nacional (Tráilers y Camión 24h)' },
-      { value: 'Distribución Urbana', label: 'Distribución Urbana (Furgonetas Eléctricas ZBE)' },
+    closeAria: 'Cerrar ventana de cotización',
+    eyebrow: 'Cotización Rápida',
+    title: 'Solicitar Cotización',
+    subtitle: 'Tarifa orientativa según categoría, tipo de transporte, kilómetros y urgencia.',
+    labelCategory: 'Categoría',
+    categories: [
+      { value: 'urba', label: 'Urbano (45 € base · 1,05 €/km)' },
+      { value: 'nacional', label: 'Nacional (90 € base · 1,25 €/km)' },
+      { value: 'internacional', label: 'Internacional (190 € base · 1,55 €/km)' },
     ],
-    labelOrigin: 'Origen de la Carga',
-    phOrigin: 'Ciudad o código postal de origen',
-    labelDest: 'Destino Final',
-    phDest: 'Ciudad o código postal de destino',
-    labelWeight: 'Peso Bruto Estimado (kg)',
-    labelCargo: 'Tipología de Carga',
-    cargoOptions: [
-      'Carga Estándar / Paletizada',
-      'Temperatura Controlada (Frío)',
-      'Mercancía Frágil de Alto Valor',
-      'Carga Voluminosa / Industrial',
+    labelTransport: 'Tipo de Transporte',
+    transports: [
+      { value: 'lona', label: 'Lona (Tarifa base)' },
+      { value: 'cisterna', label: 'Cisterna (+25%)' },
+      { value: 'adr', label: 'ADR — Mercancías peligrosas (+40%)' },
     ],
-    labelSpeed: 'Régimen de Envío',
-    speedStd: 'Estándar Eco-Optimizado',
-    speedExp: 'Exprés Urgente Prioritario',
-    estTitle: 'Estimación Tarifaria Neta',
-    co2Prefix: 'Ahorro ecológico: ~',
-    co2Suffix: 'kg de CO₂ evitados',
-    submitBtn: 'Generar Oferta Formal',
+    labelKm: 'Kilómetros (km)',
+    kmRateHint: '€/km aplicado:',
+    labelUrgent: 'Servicio Urgente',
+    urgentNo: 'No · Estándar',
+    urgentYes: `Sí · Urgente (+${URGENT_SURCHARGE_PCT}%)`,
+    breakdownTitle: 'Desglose genérico',
+    rowBase: 'Salida base',
+    rowKm: 'Trayecto',
+    rowTransport: 'Suplemento vehículo',
+    rowUrgent: 'Urgencia',
+    estTitle: 'Precio Estimado (sin IVA)',
+    estNote: 'Tarifa genérica orientativa.',
+    submitBtn: 'Confirmar Cotización',
+    successTitle: 'Cotización Registrada',
+    successDesc: 'Hemos guardado tu estimación genérica con estos datos:',
+    codeLabel: 'Referencia',
+    summaryCategory: 'Categoría',
+    summaryTransport: 'Tipo',
+    summaryKm: 'Distancia',
+    summaryUrgent: 'Servicio Urgente',
+    yesLabel: 'Sí (+35%)',
+    noLabel: 'No (Estándar)',
+    recalcBtn: 'Modificar datos',
+    closeBtn: 'Cerrar',
   },
   en: {
-    closeAria: 'Close quote calculator',
-    eyebrow: 'Rate Calculator',
-    title: 'Request a Freight Quote',
-    subtitle: 'Calculate an instant estimate for your multimodal shipment based on weight, cargo profile, and emission goals.',
-    successTitle: 'Quote Pre-Assigned Successfully',
-    successPre: 'We have generated an estimated rate of',
-    successMid: 'for your shipment from',
-    successTo: 'to',
-    codeLabel: 'Official Booking Code',
-    validity: 'Valid for 14 business days across all corporate operations.',
-    recalcBtn: 'Recalculate Quote',
-    closeBtn: 'Close Window',
-    labelVector: 'Freight Service',
-    serviceOptions: [
-      { value: 'International Freight', label: 'International Freight (Sea & Air Corridors)' },
-      { value: 'National Distribution', label: 'National Distribution (24h Road Linehaul)' },
-      { value: 'Urban Distribution', label: 'Urban Distribution (Electric LEZ Delivery Vans)' },
+    closeAria: 'Close quote modal',
+    eyebrow: 'Quick Quote',
+    title: 'Request a Quote',
+    subtitle: 'Generic rate estimate by category, transport type, kilometers, and urgency.',
+    labelCategory: 'Category',
+    categories: [
+      { value: 'urba', label: 'Urban (45 € base · 1.05 €/km)' },
+      { value: 'nacional', label: 'National (90 € base · 1.25 €/km)' },
+      { value: 'internacional', label: 'International (190 € base · 1.55 €/km)' },
     ],
-    labelOrigin: 'Cargo Origin',
-    phOrigin: 'Origin city or postal code',
-    labelDest: 'Final Destination',
-    phDest: 'Destination city or postal code',
-    labelWeight: 'Estimated Gross Weight (kg)',
-    labelCargo: 'Cargo Classification',
-    cargoOptions: [
-      'Standard Palletized Cargo',
-      'Temperature Controlled (Cold-Chain)',
-      'Fragile / High-Value Goods',
-      'Oversized / Industrial Freight',
+    labelTransport: 'Transport Type',
+    transports: [
+      { value: 'lona', label: 'Curtain-sider / Lona (Base rate)' },
+      { value: 'cisterna', label: 'Tanker / Cisterna (+25%)' },
+      { value: 'adr', label: 'ADR Hazardous Cargo (+40%)' },
     ],
-    labelSpeed: 'Shipping Tier',
-    speedStd: 'Eco-Optimized Standard',
-    speedExp: 'Priority Express',
-    estTitle: 'Net Estimated Rate',
-    co2Prefix: 'Carbon savings: ~',
-    co2Suffix: 'kg CO₂ avoided',
-    submitBtn: 'Generate Formal Quote',
+    labelKm: 'Kilometers (km)',
+    kmRateHint: 'Applied €/km:',
+    labelUrgent: 'Urgent Service',
+    urgentNo: 'No · Standard',
+    urgentYes: `Yes · Urgent (+${URGENT_SURCHARGE_PCT}%)`,
+    breakdownTitle: 'Generic Breakdown',
+    rowBase: 'Base dispatch',
+    rowKm: 'Distance',
+    rowTransport: 'Body surcharge',
+    rowUrgent: 'Urgency',
+    estTitle: 'Estimated Rate (Excl. VAT)',
+    estNote: 'Indicative generic pricing.',
+    submitBtn: 'Confirm Quote',
+    successTitle: 'Quote Confirmed',
+    successDesc: 'Your generic rate estimate has been registered with these parameters:',
+    codeLabel: 'Reference',
+    summaryCategory: 'Category',
+    summaryTransport: 'Transport',
+    summaryKm: 'Distance',
+    summaryUrgent: 'Urgent Service',
+    yesLabel: 'Yes (+35%)',
+    noLabel: 'No (Standard)',
+    recalcBtn: 'Edit details',
+    closeBtn: 'Close',
   },
 };
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({
   isOpen,
   onClose,
-  defaultService,
+  preset,
 }) => {
   const { language } = useLanguage();
   const t = QUOTE_COPY[language];
 
-  const [service, setService] = useState(defaultService || t.serviceOptions[0].value);
-  const [origin, setOrigin] = useState('Barcelona, ES');
-  const [destination, setDestination] = useState('Rotterdam, NL');
-  const [weightKg, setWeightKg] = useState('1200');
-  const [speedTier, setSpeedTier] = useState<'standard' | 'express'>('standard');
-  const [cargoType, setCargoType] = useState(t.cargoOptions[0]);
-
+  const [category, setCategory] = useState<QuoteCategory>('nacional');
+  const [transportType, setTransportType] = useState<TransportBodyType>('lona');
+  const [kmInput, setKmInput] = useState<string>(String(CATEGORY_RATES.nacional.defaultKm));
+  const [kmEdited, setKmEdited] = useState<boolean>(false);
+  const [urgent, setUrgent] = useState<boolean>(false);
   const [submitted, setSubmitted] = useState(false);
   const [quoteCode, setQuoteCode] = useState('');
 
   useEffect(() => {
-    if (isOpen) {
-      setSubmitted(false);
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    setSubmitted(false);
+    const nextCat = preset?.category || 'nacional';
+    const nextTrans = preset?.transportType || 'lona';
+    const nextKm = preset?.km ?? CATEGORY_RATES[nextCat].defaultKm;
+    const nextUrgent = Boolean(preset?.urgent);
 
-  useEffect(() => {
-    if (defaultService) {
-      setService(defaultService);
-    } else {
-      setService(t.serviceOptions[0].value);
-    }
-    setCargoType(t.cargoOptions[0]);
-  }, [defaultService, language]);
+    setCategory(nextCat);
+    setTransportType(nextTrans);
+    setKmInput(String(nextKm));
+    setKmEdited(Boolean(preset?.km));
+    setUrgent(nextUrgent);
+  }, [isOpen, preset]);
 
   if (!isOpen) return null;
 
-  const parsedWeight = parseFloat(weightKg);
-  const numericWeight = Number.isFinite(parsedWeight) && parsedWeight > 0 ? parsedWeight : 100;
-  const isIntl = service.toLowerCase().includes('internacional') || service.toLowerCase().includes('international');
-  const isNat = service.toLowerCase().includes('nacional') || service.toLowerCase().includes('national');
-  const baseRatePerKg = isIntl ? 1.85 : isNat ? 0.95 : 1.25;
-  const speedMultiplier = speedTier === 'express' ? 1.4 : 1.0;
-  const estimatedCost = Math.round(numericWeight * baseRatePerKg * speedMultiplier + 85);
-  const estimatedCO2Saved = Math.round(numericWeight * 0.14);
+  const parsedKm = parseFloat(kmInput);
+  const breakdown = calculateFreightQuote({
+    category,
+    transportType,
+    km: Number.isFinite(parsedKm) ? parsedKm : CATEGORY_RATES[category].defaultKm,
+    urgent,
+  });
+
+  const handleCategoryChange = (nextCategory: QuoteCategory) => {
+    setCategory(nextCategory);
+    if (!kmEdited) {
+      setKmInput(String(CATEGORY_RATES[nextCategory].defaultKm));
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const generatedCode = `TW-QUOTE-${Math.floor(1000 + Math.random() * 9000)}`;
-    setQuoteCode(generatedCode);
+    setQuoteCode(`TW-${Math.floor(1000 + Math.random() * 9000)}`);
     setSubmitted(true);
   };
 
-  const handleReset = () => {
-    setSubmitted(false);
-  };
-
-  const serviceValueKnown = t.serviceOptions.some((o) => o.value === service);
+  const categoryShortLabel = t.categories.find((c) => c.value === category)?.label.split(' (')[0] || category;
+  const transportShortLabel = t.transports.find((tr) => tr.value === transportType)?.label.split(' (')[0] || transportType;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2942]/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[#E7FAEE] text-[#0F2942] rounded-2xl border border-[#9BE0B8] max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
+      <div className="bg-[#F8FBFF] text-[#0F2942] rounded-2xl border border-[#C9DFF4] max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
         <button
+          type="button"
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-full bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer"
           aria-label={t.closeAria}
@@ -229,13 +249,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-2">
+        <div className="flex items-center gap-2 text-xs font-bold tracking-[0.25em] text-[#D9027D] uppercase mb-1.5">
           <span>{t.eyebrow}</span>
           <span aria-hidden="true">·</span>
           <span>Trans Worldwide</span>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2942] mb-2">
+        <h2 className="text-2xl font-bold text-[#0F2942] mb-1">
           {t.title}
         </h2>
         <p className="text-xs sm:text-sm text-[#2B4C6B] mb-6">
@@ -243,54 +263,73 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         </p>
 
         {submitted ? (
-          <div className="py-8 text-center space-y-5 animate-in fade-in duration-300">
-            <div className="w-16 h-16 rounded-full bg-[#CBE6FA] border border-[#8EC5EC] text-[#15803D] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-8 h-8" />
+          <div className="py-4 text-center space-y-5 animate-in fade-in duration-200">
+            <div className="w-14 h-14 rounded-full bg-[#EDF5FD] border border-[#C9DFF4] text-[#0E4D92] flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-7 h-7" />
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-bold text-[#0F2942]">
-              {t.successTitle}
-            </h3>
-            <p className="text-sm text-[#2B4C6B] max-w-md mx-auto">
-              {t.successPre} <strong className="text-[#0F2942] font-mono">{estimatedCost.toLocaleString()} €</strong> {t.successMid} <em>{origin}</em> {t.successTo} <em>{destination}</em>.
-            </p>
-
-            <div className="p-4 bg-[#CBE6FA] border border-[#8EC5EC] rounded-xl max-w-sm mx-auto space-y-1">
-              <span className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.codeLabel}</span>
-              <div className="text-xl font-mono font-bold text-[#D9027D]">{quoteCode}</div>
-              <p className="text-[11px] text-[#2B4C6B] mt-1">
-                {t.validity}
-              </p>
+            <div>
+              <h3 className="text-xl font-bold text-[#0F2942]">{t.successTitle}</h3>
+              <p className="text-xs sm:text-sm text-[#2B4C6B] mt-1">{t.successDesc}</p>
             </div>
 
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="p-4 bg-[#EDF5FD] border border-[#C9DFF4] rounded-xl text-left space-y-2 text-xs">
+              <div className="flex items-center justify-between pb-2 border-b border-[#C9DFF4]">
+                <span className="uppercase tracking-wider font-bold text-[#2B4C6B]">{t.codeLabel}</span>
+                <span className="text-base font-mono font-bold text-[#D9027D]">{quoteCode}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#2B4C6B]">{t.summaryCategory}</span>
+                <span className="font-bold text-[#0F2942]">{categoryShortLabel}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#2B4C6B]">{t.summaryTransport}</span>
+                <span className="font-bold text-[#0F2942]">{transportShortLabel}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#2B4C6B]">{t.summaryKm}</span>
+                <span className="font-mono font-bold text-[#0F2942]">{breakdown.safeKm.toLocaleString()} km</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#2B4C6B]">{t.summaryUrgent}</span>
+                <span className="font-bold text-[#0F2942]">{urgent ? t.yesLabel : t.noLabel}</span>
+              </div>
+              <div className="flex justify-between pt-2 border-t border-[#C9DFF4] text-sm">
+                <span className="font-bold text-[#0F2942]">{t.estTitle}</span>
+                <span className="font-mono font-bold text-[#D9027D]">~{breakdown.total.toLocaleString()} €</span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 pt-2">
               <button
-                onClick={handleReset}
-                className="px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#0F2942] bg-[#CBE6FA] hover:bg-[#B2D9F7] rounded-md transition-colors cursor-pointer"
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0F2942] bg-[#EDF5FD] hover:bg-[#D8E9FA] rounded-lg transition-colors cursor-pointer"
               >
                 {t.recalcBtn}
               </button>
               <button
+                type="button"
                 onClick={onClose}
-                className="px-6 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-md transition-colors cursor-pointer"
+                className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-colors cursor-pointer"
               >
                 {t.closeBtn}
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* 1. Category Dropdown */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
-                {t.labelVector}
+                {t.labelCategory}
               </label>
               <select
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-                className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942]"
+                value={category}
+                onChange={(e) => handleCategoryChange(e.target.value as QuoteCategory)}
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] font-medium"
               >
-                {!serviceValueKnown && <option value={service}>{service}</option>}
-                {t.serviceOptions.map((opt) => (
+                {t.categories.map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
                   </option>
@@ -298,122 +337,132 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               </select>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
-                  {t.labelOrigin}
-                </label>
-                <input
-                  type="text"
-                  value={origin}
-                  onChange={(e) => setOrigin(e.target.value)}
-                  placeholder={t.phOrigin}
-                  className="w-full px-4 py-2 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] font-mono"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
-                  {t.labelDest}
-                </label>
-                <input
-                  type="text"
-                  value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
-                  placeholder={t.phDest}
-                  className="w-full px-4 py-2 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] font-mono"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
-                  {t.labelWeight}
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  max="100000"
-                  value={weightKg}
-                  onChange={(e) => setWeightKg(e.target.value)}
-                  className="w-full px-4 py-2 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] font-mono"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
-                  {t.labelCargo}
-                </label>
-                <select
-                  value={cargoType}
-                  onChange={(e) => setCargoType(e.target.value)}
-                  className="w-full px-4 py-2 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942]"
-                >
-                  {t.cargoOptions.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
+            {/* 2. Transport Type Dropdown (Lona, Cisterna, ADR) */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
-                {t.labelSpeed}
+                {t.labelTransport}
               </label>
-              <div className="grid grid-cols-2 gap-3 p-1.5 bg-[#CBE6FA] rounded-lg border border-[#8EC5EC]">
+              <select
+                value={transportType}
+                onChange={(e) => setTransportType(e.target.value as TransportBodyType)}
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] font-medium"
+              >
+                {t.transports.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* 3. Kilometers */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942]">
+                  {t.labelKm}
+                </label>
+                <span className="text-[11px] font-mono text-[#0E4D92] font-semibold">
+                  {t.kmRateHint} {breakdown.ratePerKm.toFixed(2)} €/km
+                </span>
+              </div>
+              <div className="relative">
+                <input
+                  type="number"
+                  min={1}
+                  max={20000}
+                  value={kmInput}
+                  onChange={(e) => {
+                    setKmEdited(true);
+                    setKmInput(e.target.value);
+                  }}
+                  className="w-full pl-3.5 pr-12 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] font-mono font-bold"
+                  required
+                />
+                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-[#2B4C6B]">
+                  km
+                </span>
+              </div>
+            </div>
+
+            {/* 4. Urgent Service Yes/No */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                {t.labelUrgent}
+              </label>
+              <div className="grid grid-cols-2 gap-2.5 p-1 bg-[#EDF5FD] rounded-lg border border-[#C9DFF4]">
                 <button
                   type="button"
-                  onClick={() => setSpeedTier('standard')}
-                  className={`py-2 px-3 text-xs font-bold rounded-md transition-colors cursor-pointer text-center ${
-                    speedTier === 'standard'
+                  onClick={() => setUrgent(false)}
+                  className={`py-2 px-3 text-xs font-bold rounded-md transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+                    !urgent
                       ? 'bg-[#D9027D] text-white shadow-sm'
-                      : 'text-[#0F2942] hover:bg-[#E7FAEE]'
+                      : 'text-[#0F2942] hover:bg-[#F8FBFF]'
                   }`}
                 >
-                  {t.speedStd}
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{t.urgentNo}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSpeedTier('express')}
-                  className={`py-2 px-3 text-xs font-bold rounded-md transition-colors cursor-pointer text-center ${
-                    speedTier === 'express'
+                  onClick={() => setUrgent(true)}
+                  className={`py-2 px-3 text-xs font-bold rounded-md transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+                    urgent
                       ? 'bg-[#D9027D] text-white shadow-sm'
-                      : 'text-[#0F2942] hover:bg-[#E7FAEE]'
+                      : 'text-[#0F2942] hover:bg-[#F8FBFF]'
                   }`}
                 >
-                  {t.speedExp}
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>{t.urgentYes}</span>
                 </button>
               </div>
             </div>
 
-            {/* Summary Box in Pastel Blue */}
-            <div className="p-4 rounded-xl bg-[#CBE6FA] border border-[#8EC5EC] flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <span className="text-[11px] text-[#2B4C6B] uppercase tracking-wider font-bold block">
-                  {t.estTitle}
-                </span>
-                <div className="text-2xl sm:text-3xl font-bold font-mono text-[#0F2942] tabular-nums">
-                  ~{estimatedCost.toLocaleString()} <span className="text-sm font-sans text-[#D9027D] font-bold">€</span>
+            {/* Generic Breakdown + Total */}
+            <div className="p-4 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4] space-y-3">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] text-[#2B4C6B] border-b border-[#C9DFF4] pb-2.5">
+                <div className="flex justify-between">
+                  <span>{t.rowBase}:</span>
+                  <span className="font-mono font-semibold text-[#0F2942]">{breakdown.baseFee} €</span>
                 </div>
-                <div className="text-xs text-[#15803D] flex items-center gap-1 mt-0.5 font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>{t.co2Prefix}{estimatedCO2Saved} {t.co2Suffix}</span>
+                <div className="flex justify-between">
+                  <span>{t.rowKm} ({breakdown.safeKm} km):</span>
+                  <span className="font-mono font-semibold text-[#0F2942]">{breakdown.distanceCost} €</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>{t.rowTransport}:</span>
+                  <span className="font-mono font-semibold text-[#0F2942]">
+                    {TRANSPORT_RATES[transportType].surchargePct > 0
+                      ? `+${TRANSPORT_RATES[transportType].surchargePct}%`
+                      : '0%'}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>{t.rowUrgent}:</span>
+                  <span className="font-mono font-semibold text-[#0F2942]">
+                    {urgent ? `+${URGENT_SURCHARGE_PCT}%` : '0%'}
+                  </span>
                 </div>
               </div>
 
-              <button
-                type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-all duration-200 shadow-md shadow-[#D9027D]/30 cursor-pointer whitespace-nowrap"
-              >
-                <span>{t.submitBtn}</span>
-                <ArrowRight className="w-4 h-4 text-white" />
-              </button>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] text-[#2B4C6B] uppercase tracking-wider font-bold block">
+                    {t.estTitle}
+                  </span>
+                  <div className="text-2xl sm:text-3xl font-bold font-mono text-[#0F2942] tabular-nums">
+                    ~{breakdown.total.toLocaleString()} <span className="text-sm font-sans text-[#D9027D] font-bold">€</span>
+                  </div>
+                  <span className="text-[11px] text-[#3F5E78]">{t.estNote}</span>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white bg-[#D9027D] hover:bg-[#B80069] rounded-lg transition-all duration-200 shadow-md shadow-[#D9027D]/30 cursor-pointer whitespace-nowrap"
+                >
+                  <span>{t.submitBtn}</span>
+                  <ArrowRight className="w-4 h-4 text-white" />
+                </button>
+              </div>
             </div>
           </form>
         )}

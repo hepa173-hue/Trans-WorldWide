@@ -2,20 +2,20 @@
 
 @layer base {
   :root {
-    --bg-main: #CBE6FA;
-    --bg-surface: #E7FAEE;
+    --bg-main: #EFF6FC;
+    --bg-surface: #F8FBFF;
     --text-primary: #0F2942;
     --text-secondary: #2B4C6B;
     --accent-magenta: #D9027D;
-    --border-color: rgba(15, 41, 66, 0.14);
+    --border-color: rgba(15, 41, 66, 0.12);
   }
 
   html.light {
-    --bg-main: #D6ECFC;
-    --bg-surface: #ECFDF3;
+    --bg-main: #F5F9FE;
+    --bg-surface: #FFFFFF;
     --text-primary: #0F2942;
     --text-secondary: #2B4C6B;
-    --border-color: rgba(15, 41, 66, 0.14);
+    --border-color: rgba(15, 41, 66, 0.12);
   }
 
   html {
@@ -38,17 +38,17 @@
 }
 
 .glassmorphism {
-  background: rgba(203, 230, 250, 0.78);
+  background: rgba(239, 246, 252, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 41, 66, 0.12);
+  border: 1px solid rgba(15, 41, 66, 0.10);
 }
 
 .glassmorphism-light {
-  background: rgba(231, 250, 238, 0.85);
+  background: rgba(248, 251, 255, 0.90);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(15, 41, 66, 0.12);
+  border: 1px solid rgba(15, 41, 66, 0.10);
 }
 
 @keyframes twFadeIn {
@@ -87,4 +87,21 @@
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* Block and hide injected Netlify badges, drawers, iframes, and floating widgets */
+netlify-drawer,
+#netlify-drawer,
+[data-netlify-drawer],
+div[class*="netlify-drawer"],
+iframe[src*="netlify"],
+div[class*="feedback"],
+[id*="netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
 }

@@ -190,7 +190,7 @@ export const AboutSection: React.FC = () => {
   const icons = [Truck, Leaf, ShieldCheck, Compass];
 
   return (
-    <section id="qui-som" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative overflow-hidden">
+    <section id="qui-som" className="py-24 bg-[#EFF6FC] text-[#0F2942] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Narrative Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
@@ -205,7 +205,7 @@ export const AboutSection: React.FC = () => {
             </h2>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-[#1E3A5F] leading-relaxed bg-[#E7FAEE] p-6 sm:p-8 rounded-2xl border border-[#9BE0B8] shadow-sm">
+          <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-[#1E3A5F] leading-relaxed bg-[#F8FBFF] p-6 sm:p-8 rounded-2xl border border-[#C9DFF4] shadow-sm">
             <p>
               <strong className="text-[#0F2942] font-bold">{t.p1Lead}</strong> {t.p1Rest}
             </p>
@@ -215,7 +215,7 @@ export const AboutSection: React.FC = () => {
 
         {/* Expanded 4-Photo Documentary Infrastructure Gallery */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+          <div className="relative rounded-2xl overflow-hidden border border-[#C9DFF4] shadow-md bg-[#0F2942] group">
             <div className="aspect-[16/10] relative overflow-hidden">
               <SafeImage
                 src="/assets/images/headquarters_clean.jpg"
@@ -224,18 +224,18 @@ export const AboutSection: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E6F1FC]">
                   {t.hqBadge}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
                   {t.hqTitle}
                 </h3>
-                <p className="text-xs text-[#CBE6FA]">{t.hqSub}</p>
+                <p className="text-xs text-[#E1EEF9]">{t.hqSub}</p>
               </div>
             </div>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+          <div className="relative rounded-2xl overflow-hidden border border-[#C9DFF4] shadow-md bg-[#0F2942] group">
             <div className="aspect-[16/10] relative overflow-hidden">
               <SafeImage
                 src="/assets/images/ops_center_real.jpg"
@@ -244,18 +244,18 @@ export const AboutSection: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E6F1FC]">
                   {t.opsBadge}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
                   {t.opsTitle}
                 </h3>
-                <p className="text-xs text-[#CBE6FA]">{t.opsSub}</p>
+                <p className="text-xs text-[#E1EEF9]">{t.opsSub}</p>
               </div>
             </div>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+          <div className="relative rounded-2xl overflow-hidden border border-[#C9DFF4] shadow-md bg-[#0F2942] group">
             <div className="aspect-[16/10] relative overflow-hidden">
               <SafeImage
                 src="/assets/images/fleet_clean.jpg"
@@ -264,18 +264,18 @@ export const AboutSection: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E6F1FC]">
                   {t.fleetBadge}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
                   {t.fleetTitle}
                 </h3>
-                <p className="text-xs text-[#CBE6FA]">{t.fleetSub}</p>
+                <p className="text-xs text-[#E1EEF9]">{t.fleetSub}</p>
               </div>
             </div>
           </div>
 
-          <div className="relative rounded-2xl overflow-hidden border border-[#9BE0B8] shadow-md bg-[#0F2942] group">
+          <div className="relative rounded-2xl overflow-hidden border border-[#C9DFF4] shadow-md bg-[#0F2942] group">
             <div className="aspect-[16/10] relative overflow-hidden">
               <SafeImage
                 src="/assets/images/warehouse_cold_real.jpg"
@@ -284,13 +284,13 @@ export const AboutSection: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/20 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E7FAEE]">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#E6F1FC]">
                   {t.warehouseBadge}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white leading-tight">
                   {t.warehouseTitle}
                 </h3>
-                <p className="text-xs text-[#CBE6FA]">{t.warehouseSub}</p>
+                <p className="text-xs text-[#E1EEF9]">{t.warehouseSub}</p>
               </div>
             </div>
           </div>
@@ -298,36 +298,36 @@ export const AboutSection: React.FC = () => {
 
         {/* Strategic highlights strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-16">
-          <div className="p-5 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+          <div className="p-5 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
             <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat1Label}</div>
             <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">125.000 <span className="text-xs font-sans text-[#D9027D] font-bold">m²</span></div>
             <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat1Sub}</p>
           </div>
 
-          <div className="p-5 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+          <div className="p-5 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
             <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat2Label}</div>
             <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">880+ <span className="text-xs font-sans text-[#D9027D] font-bold">{t.stat2Unit}</span></div>
             <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat2Sub}</p>
           </div>
 
-          <div className="p-5 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
+          <div className="p-5 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
             <div className="text-xs text-[#2B4C6B] uppercase tracking-wider font-bold">{t.stat3Label}</div>
             <div className="text-2xl font-bold text-[#0F2942] font-mono mt-1">100% <span className="text-xs font-sans text-[#D9027D] font-bold">GPS</span></div>
             <p className="text-[11px] text-[#3F5E78] mt-0.5">{t.stat3Sub}</p>
           </div>
         </div>
 
-        {/* 4 Values Cards in Very Light Green */}
+        {/* 4 Values Cards in Crisp Ice Blue */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {t.values.map((item, idx) => {
             const Icon = icons[idx];
             return (
               <div
                 key={item.title}
-                className="bg-[#E7FAEE] rounded-xl p-7 border border-[#9BE0B8] shadow-sm hover:shadow-md hover:border-[#D9027D] transition-all duration-200 group flex flex-col justify-between"
+                className="bg-[#F8FBFF] rounded-xl p-7 border border-[#C9DFF4] shadow-sm hover:shadow-md hover:border-[#D9027D] transition-all duration-200 group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-lg bg-[#CBE6FA] border border-[#8EC5EC] flex items-center justify-center text-[#D9027D] mb-5 group-hover:bg-[#D9027D] group-hover:text-white transition-colors duration-200">
+                  <div className="w-11 h-11 rounded-lg bg-[#EDF5FD] border border-[#C9DFF4] flex items-center justify-center text-[#D9027D] mb-5 group-hover:bg-[#D9027D] group-hover:text-white transition-colors duration-200">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="text-xs font-mono text-[#D9027D] font-bold mb-1">{t.pillarPrefix} 0{idx + 1}</div>
@@ -340,7 +340,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Corporate Trust Strip */}
-        <div className="mt-14 p-7 bg-[#E7FAEE] rounded-xl border border-[#9BE0B8] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-14 p-7 bg-[#F8FBFF] rounded-xl border border-[#C9DFF4] shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
             <h4 className="text-base font-bold text-[#0F2942]">
               {t.trustTitle}

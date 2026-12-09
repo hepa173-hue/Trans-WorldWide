@@ -67,7 +67,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2942]/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[#E7FAEE] text-[#0F2942] rounded-2xl border border-[#9BE0B8] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <div className="bg-[#F8FBFF] text-[#0F2942] rounded-2xl border border-[#C9DFF4] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer shadow-md"
@@ -77,7 +77,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         </button>
 
         {/* Clean Hero Photo within modal */}
-        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#CBE6FA]">
+        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#E1EEF9]">
           <SafeImage
             src={service.image}
             alt={service.title}
@@ -86,7 +86,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-black/25" />
 
           <div className="absolute bottom-6 left-6 right-6">
-            <div className="text-xs uppercase tracking-widest text-[#E7FAEE] font-mono font-bold">
+            <div className="text-xs uppercase tracking-widest text-[#E6F1FC] font-mono font-bold">
               {service.category} · {t.techSheet}
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
@@ -115,7 +115,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               {service.operationalMetrics.map((item) => (
                 <div
                   key={item.metric}
-                  className="p-4 rounded-xl bg-[#CBE6FA] border border-[#8EC5EC]"
+                  className="p-4 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4]"
                 >
                   <div className="text-xs text-[#2B4C6B] leading-tight mb-1">{item.metric}</div>
                   <div className="text-2xl font-bold font-mono text-[#0F2942] tabular-nums">
@@ -146,7 +146,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-3">
               {t.specsTitle}
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#CBE6FA] p-4 rounded-xl border border-[#8EC5EC] text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#EDF5FD] p-4 rounded-xl border border-[#C9DFF4] text-xs">
               {service.specs.map((spec) => (
                 <div key={spec.label} className="space-y-1">
                   <span className="text-[#2B4C6B]">{spec.label}</span>
@@ -157,10 +157,10 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="pt-6 border-t border-[#9BE0B8] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-6 border-t border-[#C9DFF4] flex flex-col sm:flex-row items-center justify-between gap-4">
             <button
               onClick={onClose}
-              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0F2942] bg-[#CBE6FA] hover:bg-[#B2D9F7] rounded-lg transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0F2942] bg-[#EDF5FD] hover:bg-[#D8E9FA] rounded-lg transition-colors cursor-pointer"
             >
               {t.closeBtn}
             </button>

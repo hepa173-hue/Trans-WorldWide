@@ -248,7 +248,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
   const selectedRoute = routes.find((r) => r.regionKey === activeRegion) || routes[0];
 
   return (
-    <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#DCF7E6] text-[#0F2942] border-y border-[#9BE0B8]">
+    <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#E6F1FC] text-[#0F2942] border-y border-[#C9DFF4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
@@ -268,7 +268,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
           </div>
 
           {/* Region Tabs Switcher: Strong Magenta Active Button */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-xl border bg-[#CBE6FA] border-[#8EC5EC] shrink-0">
+          <div className="flex items-center gap-1.5 p-1.5 rounded-xl border bg-[#EDF5FD] border-[#C9DFF4] shrink-0">
             {t.regions.map((reg) => (
               <button
                 key={reg.key}
@@ -277,7 +277,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                 className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   activeRegion === reg.key
                     ? 'bg-[#D9027D] text-white shadow-sm'
-                    : 'text-[#0F2942] hover:bg-[#E7FAEE]'
+                    : 'text-[#0F2942] hover:bg-[#F8FBFF]'
                 }`}
               >
                 {reg.label}
@@ -289,21 +289,21 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
         {/* Route Map + Corridor Photo Explorer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Panel: Architectural Corridor Map + Selected Corridor Real Photo */}
-          <div className="lg:col-span-7 rounded-2xl p-6 sm:p-7 border shadow-lg flex flex-col justify-between gap-5 bg-[#CBE6FA] border-[#8EC5EC]">
-            <div className="flex items-center justify-between pb-3 border-b border-[#8EC5EC]">
+          <div className="lg:col-span-7 rounded-2xl p-6 sm:p-7 border shadow-lg flex flex-col justify-between gap-5 bg-[#EDF5FD] border-[#C9DFF4]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#C9DFF4]">
               <div className="flex items-center gap-2">
                 <Navigation className="w-4 h-4 text-[#D9027D]" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F2942]">
                   {t.mapTitle}
                 </span>
               </div>
-              <span className="text-xs font-mono font-semibold text-[#15803D]">
+              <span className="text-xs font-mono font-semibold text-[#0E4D92]">
                 {t.mapStatus}
               </span>
             </div>
 
             {/* Corridor Photography Preview */}
-            <div className="relative rounded-xl overflow-hidden aspect-[16/9] border border-[#8EC5EC] bg-[#0F2942]">
+            <div className="relative rounded-xl overflow-hidden aspect-[16/9] border border-[#C9DFF4] bg-[#0F2942]">
               <SafeImage
                 src={selectedRoute.image}
                 alt={selectedRoute.name}
@@ -311,15 +311,15 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/85 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-4 right-4 text-white">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#E7FAEE]">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#E6F1FC]">
                   {selectedRoute.regionLabel} · {selectedRoute.transitTime}
                 </div>
                 <div className="text-sm sm:text-base font-bold">{selectedRoute.imageCaption}</div>
               </div>
             </div>
 
-            {/* Clean Vector Route Schematic (Zero Glow / Zero Pulse) */}
-            <div className="relative aspect-[16/7] w-full flex items-center justify-center bg-[#D6ECFC] rounded-xl border border-[#8EC5EC] p-2">
+            {/* Clean Vector Route Schematic */}
+            <div className="relative aspect-[16/7] w-full flex items-center justify-center bg-[#F5F9FE] rounded-xl border border-[#C9DFF4] p-2">
               <svg viewBox="0 0 1000 460" className="w-full h-full text-[#1E4E79]">
                 <path d="M 120 110 Q 200 90 240 170 T 180 300 Q 150 330 120 370 Z" fill="currentColor" opacity="0.2" />
                 <path d="M 230 310 Q 300 340 280 420 T 230 445 Z" fill="currentColor" opacity="0.18" />
@@ -358,7 +358,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#8EC5EC] text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#C9DFF4] text-xs font-mono">
               <span className="text-[#0F2942]">
                 {t.hubLabel} <strong className="text-[#D9027D]">{t.hubName}</strong>
               </span>
@@ -366,7 +366,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
             </div>
           </div>
 
-          {/* Right Panel: Route Details Cards in Very Light Green */}
+          {/* Right Panel: Route Details Cards in Crisp Ice Blue */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4">
             {routes.map((route) => {
               const isSelected = selectedRoute.id === route.id;
@@ -376,15 +376,15 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                   onClick={() => setActiveRegion(route.regionKey)}
                   className={`p-5 sm:p-6 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#E7FAEE] border-[#D9027D] shadow-lg ring-1 ring-[#D9027D]'
-                      : 'bg-[#E7FAEE]/80 hover:bg-[#E7FAEE] border-[#9BE0B8]'
+                      ? 'bg-[#F8FBFF] border-[#D9027D] shadow-lg ring-1 ring-[#D9027D]'
+                      : 'bg-[#F8FBFF]/85 hover:bg-[#F8FBFF] border-[#C9DFF4]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2 text-xs font-mono">
                     <span className="font-bold uppercase tracking-wider text-[#D9027D]">
                       {route.regionLabel}
                     </span>
-                    <span className="font-bold text-[#15803D]">
+                    <span className="font-bold text-[#0E4D92]">
                       {route.transitTime}
                     </span>
                   </div>
@@ -398,7 +398,7 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                     {route.description}
                   </p>
 
-                  <div className="space-y-1.5 text-[11px] pt-3 border-t border-[#9BE0B8]/70">
+                  <div className="space-y-1.5 text-[11px] pt-3 border-t border-[#C9DFF4]/80">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-[#D9027D] shrink-0" />
                       <span className="text-[#2B4C6B]">
@@ -406,12 +406,12 @@ export const GlobalRoutes: React.FC<GlobalRoutesProps> = () => {
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
-                      <span className="text-[#15803D] font-bold">{route.co2Savings}</span>
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#0E4D92] shrink-0" />
+                      <span className="text-[#0E4D92] font-bold">{route.co2Savings}</span>
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-2.5 border-t border-[#9BE0B8]/50 text-[11px] font-mono text-[#0F2942]">
+                  <div className="mt-3 pt-2.5 border-t border-[#C9DFF4]/60 text-[11px] font-mono text-[#0F2942]">
                     {route.hubs.join(' · ')}
                   </div>
                 </div>

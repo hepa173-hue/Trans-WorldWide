@@ -134,7 +134,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2942]/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-[#E7FAEE] text-[#0F2942] rounded-2xl border border-[#9BE0B8] max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+      <div className="bg-[#F8FBFF] text-[#0F2942] rounded-2xl border border-[#C9DFF4] max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-full bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer"
@@ -151,13 +151,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         <h2 className="text-2xl font-bold text-[#0F2942] mb-1">{item.title}</h2>
         <p className="text-xs text-[#2B4C6B] mb-6">{item.subtitle}</p>
 
-        <div className="space-y-3 text-[#1E3A5F] text-sm leading-relaxed border-t border-[#9BE0B8] pt-4">
+        <div className="space-y-3 text-[#1E3A5F] text-sm leading-relaxed border-t border-[#C9DFF4] pt-4">
           {item.text.map((p, idx) => (
             <p key={idx}>{p}</p>
           ))}
         </div>
 
-        <div className="mt-8 pt-4 border-t border-[#9BE0B8] flex justify-end">
+        <div className="mt-8 pt-4 border-t border-[#C9DFF4] flex justify-end">
           <button
             onClick={onClose}
             className="px-6 py-2 text-xs font-bold uppercase tracking-wider bg-[#D9027D] hover:bg-[#B80069] text-white rounded-md transition-colors cursor-pointer"

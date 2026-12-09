@@ -300,7 +300,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
     : null;
 
   return (
-    <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#CBE6FA] text-[#0F2942] border-b border-[#8EC5EC]">
+    <section className="py-24 relative overflow-hidden transition-colors duration-300 bg-[#EFF6FC] text-[#0F2942] border-b border-[#C9DFF4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mb-14">
@@ -318,15 +318,15 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
           </p>
         </div>
 
-        {/* 3 Realistic Fleet Cards in Very Light Green */}
+        {/* 3 Realistic Fleet Cards in Crisp Ice Blue */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {fleet.map((vehicle, idx) => (
             <article
               key={vehicle.id}
-              className="group relative rounded-2xl border transition-all duration-300 hover:shadow-xl overflow-hidden flex flex-col justify-between bg-[#E7FAEE] border-[#9BE0B8] hover:border-[#D9027D]"
+              className="group relative rounded-2xl border transition-all duration-300 hover:shadow-xl overflow-hidden flex flex-col justify-between bg-[#F8FBFF] border-[#C9DFF4] hover:border-[#D9027D]"
             >
               {/* Clean Photo Frame */}
-              <div className="relative h-64 sm:h-72 overflow-hidden bg-[#CBE6FA]">
+              <div className="relative h-64 sm:h-72 overflow-hidden bg-[#E1EEF9]">
                 <SafeImage
                   src={vehicle.image}
                   alt={vehicle.name}
@@ -340,13 +340,13 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#D9027D] mb-2">
                     <span>{t.unitPrefix} 0{idx + 1}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#15803D]">{vehicle.category}</span>
+                    <span className="text-[#0E4D92]">{vehicle.category}</span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2942] group-hover:text-[#D9027D] transition-colors">
                     {vehicle.name}
                   </h3>
-                  <p className="text-xs text-[#15803D] font-bold mt-1 mb-3">
+                  <p className="text-xs text-[#0E4D92] font-bold mt-1 mb-3">
                     {vehicle.tagline}
                   </p>
                   <p className="text-xs leading-relaxed mb-6 line-clamp-2 text-[#2B4C6B]">
@@ -354,7 +354,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
                   </p>
 
                   {/* Technical Specs Strip */}
-                  <div className="grid grid-cols-2 gap-2.5 py-3 border-y border-[#9BE0B8] text-xs">
+                  <div className="grid grid-cols-2 gap-2.5 py-3 border-y border-[#C9DFF4] text-xs">
                     <div>
                       <span className="text-[#3F5E78] text-[10px] uppercase tracking-wider block">{t.labelCapacity}</span>
                       <span className="text-[#0F2942] font-bold font-mono">{vehicle.specs.capacity}</span>
@@ -375,7 +375,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
                 </div>
 
                 {/* Card Actions: Strong Magenta */}
-                <div className="pt-6 mt-4 flex items-center justify-between gap-3 border-t border-[#9BE0B8]/70">
+                <div className="pt-6 mt-4 flex items-center justify-between gap-3 border-t border-[#C9DFF4]/80">
                   <button
                     type="button"
                     onClick={() => setSelectedVehicleId(vehicle.id)}
@@ -404,7 +404,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
       {/* Vehicle Technical Details Modal */}
       {selectedVehicle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2942]/60 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#E7FAEE] text-[#0F2942] rounded-2xl border border-[#9BE0B8] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
+          <div className="bg-[#F8FBFF] text-[#0F2942] rounded-2xl border border-[#C9DFF4] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
             <button
               onClick={() => setSelectedVehicleId(null)}
               className="absolute top-5 right-5 p-2 rounded-full bg-[#D9027D] hover:bg-[#B80069] text-white transition-colors cursor-pointer"
@@ -413,7 +413,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
               <X className="w-5 h-5" />
             </button>
 
-            <div className="aspect-[16/9] rounded-xl overflow-hidden mb-6 border border-[#9BE0B8]">
+            <div className="aspect-[16/9] rounded-xl overflow-hidden mb-6 border border-[#C9DFF4]">
               <SafeImage
                 src={selectedVehicle.image}
                 alt={selectedVehicle.name}
@@ -435,7 +435,7 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
             </p>
 
             {/* Spec Sheet Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#CBE6FA] rounded-xl border border-[#8EC5EC] text-xs mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#EDF5FD] rounded-xl border border-[#C9DFF4] text-xs mb-6">
               <div>
                 <span className="text-[#2B4C6B] text-[10px] block">{t.labelCapacity}</span>
                 <span className="font-bold text-[#0F2942] font-mono">{selectedVehicle.specs.capacity}</span>
@@ -466,11 +466,11 @@ export const FleetShowcase: React.FC<FleetShowcaseProps> = ({
               ))}
             </ul>
 
-            <div className="pt-4 border-t border-[#9BE0B8] flex justify-end gap-3">
+            <div className="pt-4 border-t border-[#C9DFF4] flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedVehicleId(null)}
-                className="px-5 py-2 rounded-lg text-xs font-bold text-[#0F2942] bg-[#CBE6FA] hover:bg-[#B2D9F7] transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-lg text-xs font-bold text-[#0F2942] bg-[#EDF5FD] hover:bg-[#D8E9FA] transition-colors cursor-pointer"
               >
                 {t.closeBtn}
               </button>

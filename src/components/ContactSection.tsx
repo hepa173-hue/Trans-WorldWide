@@ -99,13 +99,11 @@ const CONTACT_COPY: Record<
     labelCompany: 'Empresa / Organització *',
     phCompany: 'Ex: PharmaTech Global',
     labelEmail: 'Correu Electrònic Corporatiu *',
-    labelService: 'Àmbit d’Interès Operatiu',
+    labelService: 'Categoria de Transport',
     services: [
-      'Transport Internacional',
-      'Distribució Nacional',
-      'Distribució Urbana',
-      'Gestió de Cadena de Fred',
-      'Despatx de Duanes OEA',
+      'Urbà',
+      'Nacional',
+      'Internacional',
     ],
     labelMessage: 'Consulta Operativa / Detalls de Càrrega *',
     phMessage: "Indica el volum aproximat, freqüència d'enviaments, requeriments tèrmics o rutes requerides...",
@@ -155,13 +153,11 @@ const CONTACT_COPY: Record<
     labelCompany: 'Empresa / Organización *',
     phCompany: 'Ej: PharmaTech Global',
     labelEmail: 'Correo Electrónico Corporativo *',
-    labelService: 'Ámbito de Interés Operativo',
+    labelService: 'Categoría de Transporte',
     services: [
-      'Transporte Internacional',
-      'Distribución Nacional',
-      'Distribución Urbana',
-      'Gestión de Cadena de Frío',
-      'Despacho de Aduanas OEA',
+      'Urbano',
+      'Nacional',
+      'Internacional',
     ],
     labelMessage: 'Consulta Operativa / Detalles de Carga *',
     phMessage: 'Indica volumen aproximado, frecuencia de envíos, requerimientos térmicos o rutas solicitadas...',
@@ -211,13 +207,11 @@ const CONTACT_COPY: Record<
     labelCompany: 'Company / Organization *',
     phCompany: 'e.g. PharmaTech Global',
     labelEmail: 'Corporate Email *',
-    labelService: 'Operational Area of Interest',
+    labelService: 'Transport Category',
     services: [
-      'International Freight',
-      'National Distribution',
-      'Urban Distribution',
-      'Cold-Chain Management',
-      'AEO Customs Clearance',
+      'Urban',
+      'National',
+      'International',
     ],
     labelMessage: 'Operational Inquiry / Cargo Details *',
     phMessage: 'Specify approximate volume, shipment frequency, thermal requirements, or target corridors...',
@@ -328,7 +322,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contacte" className="py-24 bg-[#CBE6FA] text-[#0F2942] relative">
+    <section id="contacte" className="py-24 bg-[#EFF6FC] text-[#0F2942] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Column: HQ & Dispatch Photos + Contact Info */}
@@ -346,10 +340,10 @@ export const ContactSection: React.FC = () => {
                 {t.intro}
               </p>
 
-              {/* Office Photos Grid + Info Cards in Very Light Green */}
+              {/* Office Photos Grid + Info Cards in Crisp Ice Blue */}
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="relative rounded-xl overflow-hidden border border-[#9BE0B8] shadow-sm bg-[#0F2942] group">
+                  <div className="relative rounded-xl overflow-hidden border border-[#C9DFF4] shadow-sm bg-[#0F2942] group">
                     <div className="aspect-[4/3] relative overflow-hidden">
                       <SafeImage
                         src="/assets/images/headquarters_clean.jpg"
@@ -358,13 +352,13 @@ export const ContactSection: React.FC = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-transparent" />
                       <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#E7FAEE]">{t.hqTag}</div>
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#E6F1FC]">{t.hqTag}</div>
                         <p className="text-xs font-semibold text-white leading-snug">{t.hqLoc}</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="relative rounded-xl overflow-hidden border border-[#9BE0B8] shadow-sm bg-[#0F2942] group">
+                  <div className="relative rounded-xl overflow-hidden border border-[#C9DFF4] shadow-sm bg-[#0F2942] group">
                     <div className="aspect-[4/3] relative overflow-hidden">
                       <SafeImage
                         src="/assets/images/ops_center_real.jpg"
@@ -373,15 +367,15 @@ export const ContactSection: React.FC = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/90 via-transparent to-transparent" />
                       <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#E7FAEE]">{t.opsTag}</div>
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-[#E6F1FC]">{t.opsTag}</div>
                         <p className="text-xs font-semibold text-white leading-snug">{t.opsLoc}</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#EDF5FD] text-[#D9027D] shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -393,8 +387,8 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#EDF5FD] text-[#D9027D] shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -406,8 +400,8 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#EDF5FD] text-[#D9027D] shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
@@ -419,8 +413,8 @@ export const ContactSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#E7FAEE] border border-[#9BE0B8] shadow-sm">
-                  <div className="p-2.5 rounded-lg bg-[#CBE6FA] text-[#D9027D] shrink-0">
+                <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F8FBFF] border border-[#C9DFF4] shadow-sm">
+                  <div className="p-2.5 rounded-lg bg-[#EDF5FD] text-[#D9027D] shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -434,17 +428,17 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#8EC5EC] text-xs text-[#2B4C6B]">
+            <div className="mt-8 pt-6 border-t border-[#C9DFF4] text-xs text-[#2B4C6B]">
               <span className="font-bold text-[#0F2942]">{t.nifLabel}</span>
             </div>
           </div>
 
-          {/* Right Column: Contact Form in Very Light Green */}
+          {/* Right Column: Contact Form in Crisp Ice Blue */}
           <div className="lg:col-span-7">
-            <div className="bg-[#E7FAEE] rounded-2xl p-8 sm:p-10 border border-[#9BE0B8] shadow-xl">
+            <div className="bg-[#F8FBFF] rounded-2xl p-8 sm:p-10 border border-[#C9DFF4] shadow-xl">
               {submitted ? (
                 <div className="py-12 text-center space-y-5 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-[#DCF7E6] border border-[#9BE0B8] text-[#15803D] flex items-center justify-center mx-auto">
+                  <div className="w-16 h-16 rounded-full bg-[#E6F1FC] border border-[#C9DFF4] text-[#0E4D92] flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-2xl font-bold text-[#0F2942]">
@@ -456,8 +450,8 @@ export const ContactSection: React.FC = () => {
                     <strong className="text-[#0F2942]">{formData.email}</strong> {t.successBody4}
                   </p>
 
-                  <div className="p-4 bg-[#CBE6FA] border border-[#8EC5EC] rounded-lg max-w-sm mx-auto text-left space-y-2">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#8EC5EC]">
+                  <div className="p-4 bg-[#EDF5FD] border border-[#C9DFF4] rounded-lg max-w-sm mx-auto text-left space-y-2">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#C9DFF4]">
                       <span className="text-[11px] text-[#2B4C6B] uppercase tracking-wider font-bold">{t.ticketLabel}</span>
                       <span className="text-sm font-mono font-bold text-[#0F2942]">{ticketId}</span>
                     </div>
@@ -468,7 +462,7 @@ export const ContactSection: React.FC = () => {
                       </div>
                       <div className="flex justify-between">
                         <span>{t.statusLabel}</span>
-                        <span className="font-bold text-[#15803D]">{t.statusValue}</span>
+                        <span className="font-bold text-[#0E4D92]">{t.statusValue}</span>
                       </div>
                     </div>
                   </div>
@@ -489,7 +483,7 @@ export const ContactSection: React.FC = () => {
                 >
                   <input type="text" name="_gotcha" className="hidden" tabIndex={-1} autoComplete="off" />
 
-                  <div className="border-b border-[#9BE0B8] pb-4 mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div className="border-b border-[#C9DFF4] pb-4 mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div>
                       <h3 className="text-xl font-bold text-[#0F2942]">
                         {t.formTitle}
@@ -498,7 +492,7 @@ export const ContactSection: React.FC = () => {
                         {t.formSub}
                       </p>
                     </div>
-                    <span className="text-[11px] font-mono font-semibold text-[#15803D]">
+                    <span className="text-[11px] font-mono font-semibold text-[#0E4D92]">
                       {t.channelActive}
                     </span>
                   </div>
@@ -520,7 +514,7 @@ export const ContactSection: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder={t.phName}
-                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                         required
                       />
                     </div>
@@ -535,7 +529,7 @@ export const ContactSection: React.FC = () => {
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         placeholder={t.phCompany}
-                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                         required
                       />
                     </div>
@@ -552,7 +546,7 @@ export const ContactSection: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="marta.font@empresa.com"
-                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                         required
                       />
                     </div>
@@ -565,7 +559,7 @@ export const ContactSection: React.FC = () => {
                         name="serviceType"
                         value={formData.serviceType}
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
+                        className="w-full px-4 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                       >
                         {t.services.map((srv) => (
                           <option key={srv} value={srv}>
@@ -586,7 +580,7 @@ export const ContactSection: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder={t.phMessage}
-                      className="w-full px-4 py-2.5 text-sm bg-white border border-[#9BE0B8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
+                      className="w-full px-4 py-2.5 text-sm bg-white border border-[#C9DFF4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#D9027D] text-[#0F2942] transition-colors"
                       required
                     />
                   </div>
@@ -598,7 +592,7 @@ export const ContactSection: React.FC = () => {
                       name="consent"
                       checked={formData.consent}
                       onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                      className="mt-1 w-4 h-4 rounded border-[#9BE0B8] text-[#D9027D] focus:ring-[#D9027D] accent-[#D9027D]"
+                      className="mt-1 w-4 h-4 rounded border-[#C9DFF4] text-[#D9027D] focus:ring-[#D9027D] accent-[#D9027D]"
                       required
                     />
                     <label htmlFor="consent" className="text-xs text-[#2B4C6B] leading-normal">

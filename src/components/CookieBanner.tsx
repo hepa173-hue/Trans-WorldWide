@@ -76,9 +76,9 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenCookiesModal }
       aria-label={t.aria}
       className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 animate-in slide-in-from-bottom-6 duration-500"
     >
-      <div className="p-5 rounded-2xl border shadow-2xl backdrop-blur-xl bg-[#E7FAEE]/95 text-[#0F2942] border-[#9BE0B8]">
+      <div className="p-5 rounded-2xl border shadow-2xl backdrop-blur-xl bg-[#F8FBFF]/95 text-[#0F2942] border-[#C9DFF4]">
         <div className="flex items-start gap-3 mb-3">
-          <div className="p-2 rounded-xl bg-[#CBE6FA] border border-[#8EC5EC] text-[#D9027D] shrink-0 mt-0.5">
+          <div className="p-2 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4] text-[#D9027D] shrink-0 mt-0.5">
             <Cookie className="w-5 h-5" />
           </div>
           <div>
@@ -91,7 +91,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenCookiesModal }
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#9BE0B8] text-xs">
+        <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#C9DFF4] text-xs">
           <button
             type="button"
             onClick={onOpenCookiesModal}
@@ -104,7 +104,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenCookiesModal }
             <button
               type="button"
               onClick={handleDecline}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer bg-[#CBE6FA] text-[#0F2942] hover:bg-[#B2D9F7] border border-[#8EC5EC]"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer bg-[#EDF5FD] text-[#0F2942] hover:bg-[#D8E9FA] border border-[#C9DFF4]"
             >
               {t.essentialBtn}
             </button>

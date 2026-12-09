@@ -27,7 +27,8 @@ import { SafeImage } from './components/SafeImage';
 import { getServicesData } from './data/servicesData';
 import { useLanguage } from './context/LanguageContext';
 import { safeGetStorageItem, safeSetStorageItem } from './utils/storage';
-import { ServiceItem, TabType, Language } from './types';
+import { ServiceItem, TabType, Language, QuotePreset } from './types';
+import { mapContextToQuotePreset } from './utils/pricing';
 import {
   Home,
   LayoutGrid,
@@ -216,7 +217,7 @@ export default function App() {
   const { language } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabType>('inici');
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
-  const [quoteInitialService, setQuoteInitialService] = useState<string | undefined>(undefined);
+  const [quotePreset, setQuotePreset] = useState<QuotePreset | undefined>(undefined);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [legalModalType, setLegalModalType] = useState<'avis' | 'privacitat' | 'cookies' | null>(null);
 
@@ -249,8 +250,14 @@ export default function App() {
     }
   };
 
-  const handleOpenQuote = (serviceName?: string) => {
-    setQuoteInitialService(serviceName || undefined);
+  const handleOpenQuote = (contextOrPreset?: string | QuotePreset) => {
+    if (!contextOrPreset) {
+      setQuotePreset(undefined);
+    } else if (typeof contextOrPreset === 'string') {
+      setQuotePreset(mapContextToQuotePreset(contextOrPreset));
+    } else {
+      setQuotePreset(contextOrPreset);
+    }
     setIsQuoteOpen(true);
   };
 
@@ -293,7 +300,7 @@ export default function App() {
   return (
     <div
       className={`min-h-screen flex flex-col font-['IBM_Plex_Sans',system-ui,sans-serif] transition-colors duration-300 selection:bg-[#D9027D] selection:text-white ${
-        isLightMode ? 'bg-[#D6ECFC] text-[#0F2942]' : 'bg-[#CBE6FA] text-[#0F2942]'
+        isLightMode ? 'bg-[#F5F9FE] text-[#0F2942]' : 'bg-[#EFF6FC] text-[#0F2942]'
       }`}
     >
       {/* 1. Navbar Superior */}
@@ -307,11 +314,11 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col">
-        {/* Secondary Tab Navigation Bar in Very Light Green (40%) + Strong Magenta Active Tab (10%) */}
-        <div className="pt-20 border-b bg-[#E7FAEE] border-[#9BE0B8] shadow-sm transition-colors duration-300">
+        {/* Primary Corporate Tab Navigation Bar in Very Light Ice Blue + Strong Magenta Active Tab */}
+        <div className="pt-[74px] sm:pt-[88px] border-b bg-[#F8FBFF] border-[#C9DFF4] shadow-sm transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div className="flex items-center justify-between gap-4 overflow-x-auto scrollbar-none py-1">
-              <div className="flex items-center gap-1.5 p-1 rounded-xl border shrink-0 bg-[#CBE6FA]/70 border-[#8EC5EC]">
+              <div className="flex items-center gap-1.5 p-1 rounded-xl border shrink-0 bg-[#EDF5FD] border-[#C9DFF4]">
                 {allTabs.map((tab) => {
                   const Icon = tabIcons[tab];
                   const isActive = activeTab === tab;
@@ -323,7 +330,7 @@ export default function App() {
                       className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                         isActive
                           ? 'bg-[#D9027D] text-white shadow-sm font-bold'
-                          : 'text-[#0F2942] hover:bg-[#E7FAEE]'
+                          : 'text-[#0F2942] hover:bg-[#F8FBFF]'
                       }`}
                     >
                       <Icon
@@ -358,7 +365,7 @@ export default function App() {
               <KpiDashboard isLightMode={isLightMode} />
 
               {/* Operations Photo Showcase Band on Home */}
-              <section className="py-16 bg-[#CBE6FA] border-b border-[#8EC5EC]">
+              <section className="py-16 bg-[#EFF6FC] border-b border-[#C9DFF4]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="max-w-2xl mb-10">
                     <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9027D] mb-2">
@@ -375,7 +382,7 @@ export default function App() {
                         key={item.title}
                         type="button"
                         onClick={() => handleSelectTab(item.tab)}
-                        className="group text-left rounded-xl overflow-hidden bg-[#E7FAEE] border border-[#9BE0B8] hover:border-[#D9027D] shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col"
+                        className="group text-left rounded-xl overflow-hidden bg-[#F8FBFF] border border-[#C9DFF4] hover:border-[#D9027D] shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col"
                       >
                         <div className="aspect-[4/3] w-full overflow-hidden bg-[#0F2942]">
                           <SafeImage
@@ -400,8 +407,8 @@ export default function App() {
 
               <TrackingSection />
 
-              {/* Panell d'accessos directes in Very Light Green + Strong Magenta Buttons */}
-              <div className="py-16 border-t bg-[#DCF7E6] border-[#9BE0B8]">
+              {/* Panell d'accessos directes in Very Light Soft Blue + Strong Magenta Buttons */}
+              <div className="py-16 border-t bg-[#E6F1FC] border-[#C9DFF4]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
                   <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9027D]">
                     {t.shortcutEyebrow}
@@ -445,7 +452,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('qui-som')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#CBE6FA] hover:bg-[#B2D9F7] text-[#0F2942] border border-[#8EC5EC] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F8FBFF] hover:bg-[#D8E9FA] text-[#0F2942] border border-[#C9DFF4] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       <Info className="w-3.5 h-3.5 text-[#D9027D]" />
                       <span>{t.btnAbout}</span>
@@ -453,7 +460,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('blog')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#CBE6FA] hover:bg-[#B2D9F7] text-[#0F2942] border border-[#8EC5EC] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F8FBFF] hover:bg-[#D8E9FA] text-[#0F2942] border border-[#C9DFF4] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       <Newspaper className="w-3.5 h-3.5 text-[#D9027D]" />
                       <span>{t.btnBlog}</span>
@@ -461,7 +468,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('faqs')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#CBE6FA] hover:bg-[#B2D9F7] text-[#0F2942] border border-[#8EC5EC] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F8FBFF] hover:bg-[#D8E9FA] text-[#0F2942] border border-[#C9DFF4] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       <HelpCircle className="w-3.5 h-3.5 text-[#D9027D]" />
                       <span>{t.btnFaqs}</span>
@@ -469,7 +476,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleSelectTab('contacte')}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#CBE6FA] hover:bg-[#B2D9F7] text-[#0F2942] border border-[#8EC5EC] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F8FBFF] hover:bg-[#D8E9FA] text-[#0F2942] border border-[#C9DFF4] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       <PhoneCall className="w-3.5 h-3.5 text-[#D9027D]" />
                       <span>{t.btnContact}</span>
@@ -488,7 +495,7 @@ export default function App() {
                 onOpenQuoteWithService={(title) => handleOpenQuote(title)}
               />
               <LogisticsConfigurator
-                onOpenQuoteWithDetails={(details) => handleOpenQuote(details)}
+                onOpenQuoteWithPreset={(preset) => handleOpenQuote(preset)}
                 isLightMode={isLightMode}
               />
             </div>
@@ -551,7 +558,7 @@ export default function App() {
       <QuoteModal
         isOpen={isQuoteOpen}
         onClose={() => setIsQuoteOpen(false)}
-        defaultService={quoteInitialService}
+        preset={quotePreset}
       />
 
       <ServiceDetailModal
