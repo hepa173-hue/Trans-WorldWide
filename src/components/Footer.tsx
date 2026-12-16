@@ -45,6 +45,8 @@ const FOOTER_COPY: Record<
       { label: 'Publicacions', tab: 'blog' },
       { label: 'Preguntes Freqüents', tab: 'faqs' },
       { label: 'Contacte Directe', tab: 'contacte' },
+      { label: 'Accés Clients', tab: 'login' },
+      { label: 'Factures i Documents', tab: 'documents' },
     ],
     vectors: [
       { label: 'Transport Internacional', tab: 'serveis' },
@@ -76,6 +78,8 @@ const FOOTER_COPY: Record<
       { label: 'Publicaciones', tab: 'blog' },
       { label: 'Preguntas Frecuentes', tab: 'faqs' },
       { label: 'Contacto Directo', tab: 'contacte' },
+      { label: 'Acceso Clientes', tab: 'login' },
+      { label: 'Facturas y Documentos', tab: 'documents' },
     ],
     vectors: [
       { label: 'Transporte Internacional', tab: 'serveis' },
@@ -107,6 +111,8 @@ const FOOTER_COPY: Record<
       { label: 'Journal', tab: 'blog' },
       { label: 'FAQs', tab: 'faqs' },
       { label: 'Direct Contact', tab: 'contacte' },
+      { label: 'Client Portal', tab: 'login' },
+      { label: 'Invoices & Documents', tab: 'documents' },
     ],
     vectors: [
       { label: 'International Freight', tab: 'serveis' },
@@ -132,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenLegal }) => {
   };
 
   return (
-    <footer className="bg-[#E1EEF9] text-[#1E3A5F] border-t border-[#C9DFF4] relative">
+    <footer className="print:hidden bg-[#E1EEF9] text-[#1E3A5F] border-t border-[#C9DFF4] relative">
       {/* Student Notice Banner in Crisp Ice Blue */}
       <div className="bg-[#F8FBFF] text-[#0F2942] py-3 px-4 border-b border-[#C9DFF4]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">

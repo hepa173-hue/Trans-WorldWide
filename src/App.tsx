@@ -14,6 +14,7 @@ import { GlobalRoutes } from './components/GlobalRoutes';
 import { FaqSection } from './components/FaqSection';
 import { TrackingSection } from './components/TrackingSection';
 import TrackingPage from './app/tracking/page';
+import DocumentsPage from './app/documents/page';
 import { AboutSection } from './components/AboutSection';
 import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
@@ -23,9 +24,12 @@ import { ServiceDetailModal } from './components/ServiceDetailModal';
 import { LegalModal } from './components/LegalModal';
 import { ChatbotWidget } from './components/ChatbotWidget';
 import { CookieBanner } from './components/CookieBanner';
+import { LoginSection } from './components/LoginSection';
+import { DashboardSection } from './components/DashboardSection';
 import { SafeImage } from './components/SafeImage';
 import { getServicesData } from './data/servicesData';
 import { useLanguage } from './context/LanguageContext';
+import { useAuth, readStoredUser } from './context/AuthContext';
 import { safeGetStorageItem, safeSetStorageItem } from './utils/storage';
 import { ServiceItem, TabType, Language, QuotePreset } from './types';
 import { mapContextToQuotePreset } from './utils/pricing';
@@ -39,6 +43,9 @@ import {
   Newspaper,
   HelpCircle,
   PhoneCall,
+  LogIn,
+  UserCheck,
+  FileText,
 } from 'lucide-react';
 
 const TAB_TITLES: Record<Language, Record<TabType, string>> = {
@@ -52,6 +59,9 @@ const TAB_TITLES: Record<Language, Record<TabType, string>> = {
     blog: 'Publicacions',
     faqs: 'FAQs',
     contacte: 'Contacte',
+    login: 'Accés Clients',
+    dashboard: 'Perfil',
+    documents: 'Factures',
   },
   es: {
     inici: 'Inicio',
@@ -63,6 +73,9 @@ const TAB_TITLES: Record<Language, Record<TabType, string>> = {
     blog: 'Publicaciones',
     faqs: 'FAQs',
     contacte: 'Contacto',
+    login: 'Acceso Clientes',
+    dashboard: 'Perfil',
+    documents: 'Facturas',
   },
   en: {
     inici: 'Home',
@@ -74,6 +87,9 @@ const TAB_TITLES: Record<Language, Record<TabType, string>> = {
     blog: 'Journal',
     faqs: 'FAQs',
     contacte: 'Contact',
+    login: 'Sign In',
+    dashboard: 'Profile',
+    documents: 'Invoices',
   },
 };
 
@@ -215,7 +231,16 @@ const APP_UI: Record<
 
 export default function App() {
   const { language } = useLanguage();
-  const [activeTab, setActiveTab] = useState<TabType>('inici');
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState<TabType>(() => {
+    if (typeof window !== 'undefined') {
+      const path = window.location.pathname.toLowerCase();
+      if (path === '/dashboard') return user ? 'dashboard' : 'login';
+      if (path === '/documents') return 'documents';
+      if (path === '/login') return user ? 'dashboard' : 'login';
+    }
+    return 'inici';
+  });
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
   const [quotePreset, setQuotePreset] = useState<QuotePreset | undefined>(undefined);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
@@ -239,15 +264,69 @@ export default function App() {
     safeSetStorageItem('tw_theme_mode', isLightMode ? 'light' : 'dark');
   }, [isLightMode]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncRoute = () => {
+      const path = window.location.pathname.toLowerCase();
+      const storedUser = readStoredUser();
+      if (path === '/dashboard') {
+        if (!storedUser) {
+          window.history.replaceState(null, '', '/login');
+          setActiveTab('login');
+        } else {
+          setActiveTab('dashboard');
+        }
+      } else if (path === '/documents') {
+        setActiveTab('documents');
+      } else if (path === '/login') {
+        if (storedUser) {
+          window.history.replaceState(null, '', '/dashboard');
+          setActiveTab('dashboard');
+        } else {
+          setActiveTab('login');
+        }
+      } else {
+        setActiveTab('inici');
+      }
+    };
+
+    syncRoute();
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
+
   const toggleTheme = () => {
     setIsLightMode((prev) => !prev);
   };
 
-  const handleSelectTab = (tab: TabType) => {
-    setActiveTab(tab);
+  const navigateToTab = (tab: TabType, hasUserOverride?: boolean) => {
+    const isAuthenticated = hasUserOverride ?? Boolean(user);
+    let resolvedTab: TabType = tab;
+    if (tab === 'dashboard' && !isAuthenticated) {
+      resolvedTab = 'login';
+    } else if (tab === 'login' && isAuthenticated) {
+      resolvedTab = 'dashboard';
+    }
+
+    setActiveTab(resolvedTab);
     if (typeof window !== 'undefined') {
+      const targetPath =
+        resolvedTab === 'dashboard'
+          ? '/dashboard'
+          : resolvedTab === 'documents'
+          ? '/documents'
+          : resolvedTab === 'login'
+          ? '/login'
+          : '/';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleSelectTab = (tab: TabType) => {
+    navigateToTab(tab);
   };
 
   const handleOpenQuote = (contextOrPreset?: string | QuotePreset) => {
@@ -280,6 +359,9 @@ export default function App() {
     blog: Newspaper,
     faqs: HelpCircle,
     contacte: PhoneCall,
+    login: LogIn,
+    dashboard: UserCheck,
+    documents: FileText,
   };
 
   const allTabs: TabType[] = [
@@ -292,6 +374,7 @@ export default function App() {
     'blog',
     'faqs',
     'contacte',
+    ...(user ? (['dashboard', 'documents'] as TabType[]) : (['login'] as TabType[])),
   ];
 
   const t = APP_UI[language];
@@ -315,7 +398,7 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col">
         {/* Primary Corporate Tab Navigation Bar in Very Light Ice Blue + Strong Magenta Active Tab */}
-        <div className="pt-[74px] sm:pt-[88px] border-b bg-[#F8FBFF] border-[#C9DFF4] shadow-sm transition-colors duration-300">
+        <div className="print:hidden pt-[74px] sm:pt-[88px] border-b bg-[#F8FBFF] border-[#C9DFF4] shadow-sm transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div className="flex items-center justify-between gap-4 overflow-x-auto scrollbar-none py-1">
               <div className="flex items-center gap-1.5 p-1 rounded-xl border shrink-0 bg-[#EDF5FD] border-[#C9DFF4]">
@@ -545,6 +628,31 @@ export default function App() {
               <ContactSection />
             </div>
           )}
+
+          {activeTab === 'login' && (
+            <div className="py-2">
+              <LoginSection onLoginSuccess={() => navigateToTab('dashboard', true)} />
+            </div>
+          )}
+
+          {activeTab === 'dashboard' && (
+            <div className="py-2">
+              <DashboardSection
+                onNavigateTab={handleSelectTab}
+                onOpenQuote={() => handleOpenQuote()}
+                onLogoutRedirect={() => navigateToTab('login', false)}
+              />
+            </div>
+          )}
+
+          {activeTab === 'documents' && (
+            <div className="py-2">
+              <DocumentsPage
+                onNavigateToLogin={() => navigateToTab('login')}
+                onNavigateBack={() => navigateToTab(user ? 'dashboard' : 'inici')}
+              />
+            </div>
+          )}
         </div>
       </main>
 
@@ -573,16 +681,20 @@ export default function App() {
       />
 
       {/* Support Chat Widget */}
-      <ChatbotWidget
-        onOpenQuote={() => handleOpenQuote()}
-        isLightMode={isLightMode}
-      />
+      <div className="print:hidden">
+        <ChatbotWidget
+          onOpenQuote={() => handleOpenQuote()}
+          isLightMode={isLightMode}
+        />
+      </div>
 
       {/* Cookie Consent Banner */}
-      <CookieBanner
-        onOpenCookiesModal={() => setLegalModalType('cookies')}
-        isLightMode={isLightMode}
-      />
+      <div className="print:hidden">
+        <CookieBanner
+          onOpenCookiesModal={() => setLegalModalType('cookies')}
+          isLightMode={isLightMode}
+        />
+      </div>
     </div>
   );
 }

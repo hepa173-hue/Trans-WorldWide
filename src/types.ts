@@ -46,7 +46,19 @@ export interface TrackingData {
   }[];
 }
 
-export type TabType = 'inici' | 'serveis' | 'flota' | 'rutes' | 'tracking' | 'qui-som' | 'blog' | 'faqs' | 'contacte';
+export type TabType =
+  | 'inici'
+  | 'serveis'
+  | 'flota'
+  | 'rutes'
+  | 'tracking'
+  | 'qui-som'
+  | 'blog'
+  | 'faqs'
+  | 'contacte'
+  | 'login'
+  | 'dashboard'
+  | 'documents';
 
 export type Language = 'ca' | 'es' | 'en';
 
@@ -60,4 +72,40 @@ export interface QuotePreset {
   km?: number;
   urgent?: boolean;
 }
+
+export interface UserProfile {
+  username: string;
+  name: string;
+  company: string;
+  email?: string;
+  role?: string;
+  trackingCode?: string;
+}
+
+export interface SheetTrackingRecord {
+  tracking_code?: string;
+  code?: string;
+  client?: string;
+  usuari?: string;
+  usuaris?: string;
+  empresa?: string;
+  nom?: string;
+  origen?: string;
+  origin?: string;
+  desti?: string;
+  destí?: string;
+  destination?: string;
+  data_prevista?: string;
+  eta?: string;
+  data_entrega?: string;
+  ubicacio_actual?: string;
+  ubicació_actual?: string;
+  current_location?: string;
+  location?: string;
+  estat?: string;
+  status?: string;
+  [key: string]: unknown;
+}
+
+
 

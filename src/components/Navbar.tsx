@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Sun, Moon, Globe } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sun, Moon, Globe, LogIn, User, FileText } from 'lucide-react';
 import { TabType, Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { useAuth } from '../context/AuthContext';
 import { SafeImage } from './SafeImage';
 
 interface NavbarProps {
@@ -21,6 +22,9 @@ const NAV_COPY: Record<
     themeTitleDark: string;
     menuAria: string;
     langLabel: string;
+    loginBtn: string;
+    dashboardBtn: string;
+    documentsBtn: string;
   }
 > = {
   ca: {
@@ -40,6 +44,9 @@ const NAV_COPY: Record<
     themeTitleDark: 'Alternar matís clar',
     menuAria: 'Alternar menú de navegació',
     langLabel: 'Idioma',
+    loginBtn: 'Entrar',
+    dashboardBtn: 'Perfil',
+    documentsBtn: 'Factures',
   },
   es: {
     links: [
@@ -58,6 +65,9 @@ const NAV_COPY: Record<
     themeTitleDark: 'Alternar matiz claro',
     menuAria: 'Alternar menú de navegación',
     langLabel: 'Idioma',
+    loginBtn: 'Entrar',
+    dashboardBtn: 'Perfil',
+    documentsBtn: 'Facturas',
   },
   en: {
     links: [
@@ -76,6 +86,9 @@ const NAV_COPY: Record<
     themeTitleDark: 'Switch bright tone',
     menuAria: 'Toggle navigation menu',
     langLabel: 'Language',
+    loginBtn: 'Sign In',
+    dashboardBtn: 'Profile',
+    documentsBtn: 'Invoices',
   },
 };
 
@@ -87,6 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme,
 }) => {
   const { language, setLanguage } = useLanguage();
+  const { user } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -107,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`print:hidden fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-[#E1EEF9]/95 backdrop-blur-md shadow-md border-b border-[#C9DFF4] py-2'
           : 'bg-[#EFF6FC]/95 backdrop-blur-sm border-b border-[#D2E4F5] py-2.5'
@@ -169,6 +183,34 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label={copy.themeTitleLight}
             >
               {isLightMode ? <Moon className="w-4 h-4 text-[#0F2942]" /> : <Sun className="w-4 h-4 text-[#D9027D]" />}
+            </button>
+
+            {user && (
+              <button
+                type="button"
+                onClick={() => onSelectTab('documents')}
+                className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'documents'
+                    ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                    : 'bg-[#F8FBFF] hover:bg-[#E6F1FC] text-[#0F2942] border-[#C9DFF4]'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 text-[#D9027D]" />
+                <span>{copy.documentsBtn}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onSelectTab(user ? 'dashboard' : 'login')}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-md border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'login' || activeTab === 'dashboard'
+                  ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                  : 'bg-[#F8FBFF] hover:bg-[#E6F1FC] text-[#0F2942] border-[#C9DFF4]'
+              }`}
+            >
+              {user ? <User className="w-3.5 h-3.5 text-[#D9027D]" /> : <LogIn className="w-3.5 h-3.5 text-[#D9027D]" />}
+              <span>{user ? user.name : copy.loginBtn}</span>
             </button>
 
             <button
@@ -243,7 +285,31 @@ export const Navbar: React.FC<NavbarProps> = ({
               );
             })}
           </div>
-          <div className="pt-2 border-t border-[#C9DFF4]">
+          <div className="pt-2 border-t border-[#C9DFF4] flex flex-col gap-2">
+            {user && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onSelectTab('documents');
+                }}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0F2942] bg-[#EDF5FD] hover:bg-[#D8E9FA] border border-[#C9DFF4] rounded-md transition-colors cursor-pointer"
+              >
+                <FileText className="w-4 h-4 text-[#D9027D]" />
+                <span>{copy.documentsBtn}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onSelectTab(user ? 'dashboard' : 'login');
+              }}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0F2942] bg-[#EDF5FD] hover:bg-[#D8E9FA] border border-[#C9DFF4] rounded-md transition-colors cursor-pointer"
+            >
+              {user ? <User className="w-4 h-4 text-[#D9027D]" /> : <LogIn className="w-4 h-4 text-[#D9027D]" />}
+              <span>{user ? `${user.name} (${copy.dashboardBtn})` : copy.loginBtn}</span>
+            </button>
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

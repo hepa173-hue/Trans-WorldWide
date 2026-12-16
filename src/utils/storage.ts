@@ -18,3 +18,14 @@ export function safeSetStorageItem(key: string, value: string): void {
     // Ignore storage access errors in restricted iframes or private browsing
   }
 }
+
+export function safeRemoveStorageItem(key: string): void {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage access errors in restricted iframes or private browsing
+  }
+}
+

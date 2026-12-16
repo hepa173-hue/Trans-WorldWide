@@ -3,41 +3,22 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Search,
-  MapPin,
-  Calendar,
-  Truck,
-  CheckCircle2,
-  Clock,
   AlertCircle,
-  Warehouse,
-  ShieldCheck,
   RefreshCw,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { Language } from '../../types';
+import { useAuth, readStoredUser } from '../../context/AuthContext';
+import { Language, SheetTrackingRecord, UserProfile } from '../../types';
 import { SafeImage } from '../../components/SafeImage';
+import { ShipmentResultCard } from '../../components/ShipmentResultCard';
+import {
+  SHEETDB_BASE_URL,
+  findLinkedProfileForShipment,
+  findShipmentsForUser,
+  isShipmentOwnedByUser,
+} from '../../utils/trackingSync';
 
-export interface TrackingRecord {
-  tracking_code?: string;
-  code?: string;
-  client?: string;
-  origen?: string;
-  origin?: string;
-  desti?: string;
-  destí?: string;
-  destination?: string;
-  data_prevista?: string;
-  eta?: string;
-  data_entrega?: string;
-  ubicacio_actual?: string;
-  ubicació_actual?: string;
-  current_location?: string;
-  location?: string;
-  estat?: string;
-  status?: string;
-}
-
-const SHEETDB_API_URL = 'https://sheetdb.io/api/v1/uy565ryopzw9l';
+export type TrackingRecord = SheetTrackingRecord;
 
 const TRACKING_COPY: Record<
   Language,
@@ -53,27 +34,16 @@ const TRACKING_COPY: Record<
     emptyInputError: string;
     notFoundError: string;
     notFoundDetail: string;
-    dispatchCode: string;
-    verifiedBadge: string;
-    timelineTitle: string;
-    stepWarehouse: string;
-    stepTransit: string;
-    stepDelivered: string;
-    originLabel: string;
-    destLabel: string;
-    etaLabel: string;
-    locationLabel: string;
-    notSpecified: string;
-    pending: string;
+    forbiddenError: string;
+    forbiddenDetail: string;
     networkFooter: string;
-    sheetdbSynced: string;
     facilityCaption: string;
   }
 > = {
   ca: {
     eyebrow: 'Trans Worldwide · Seguiment d’Enviaments',
     title: 'Localitza el teu enviament',
-    subtitle: 'Introdueix el teu codi d’expedició per consultar en temps real l’estat, la ubicació actual i la data prevista d’arribada.',
+    subtitle: 'Introdueix el teu codi d’expedició per consultar en temps real l’estat, la ubicació actual, la data prevista i el perfil del client associat.',
     placeholder: 'Escriu el teu codi d’enviament...',
     searchAria: "Codi d'enviament",
     searching: 'Cercant...',
@@ -82,26 +52,15 @@ const TRACKING_COPY: Record<
     emptyInputError: 'Si us plau, introdueix un codi de seguiment.',
     notFoundError: 'Codi no trobat',
     notFoundDetail: 'No s’ha trobat cap enviament amb aquest codi a la base de dades.',
-    dispatchCode: 'Codi d’Expedició',
-    verifiedBadge: 'Expedient verificat',
-    timelineTitle: 'Estat del Trànsit (Timeline)',
-    stepWarehouse: 'En magatzem',
-    stepTransit: 'En trànsit',
-    stepDelivered: 'Lliurat',
-    originLabel: 'Origen',
-    destLabel: 'Destí',
-    etaLabel: 'Data Prevista (ETA)',
-    locationLabel: 'Ubicació Actual',
-    notSpecified: 'No especificat',
-    pending: 'Pendent',
+    forbiddenError: 'Aquest enviament no pertany al teu usuari',
+    forbiddenDetail: 'Amb la sessió iniciada només pots consultar els enviaments vinculats al teu compte.',
     networkFooter: 'Trans Worldwide Logistics · Control de Trànsit',
-    sheetdbSynced: 'Sincronitzat amb SheetDB',
     facilityCaption: 'Magatzem de classificació i lectura de codis · Zona Franca Barcelona',
   },
   es: {
     eyebrow: 'Trans Worldwide · Seguimiento de Envíos',
     title: 'Localiza tu envío',
-    subtitle: 'Introduce tu código de expedición para consultar en tiempo real el estado, la ubicación actual y la fecha prevista de entrega.',
+    subtitle: 'Introduce tu código de expedición para consultar en tiempo real el estado, la ubicación actual, la fecha prevista y el perfil del cliente asociado.',
     placeholder: 'Escribe tu código de envío...',
     searchAria: 'Código de envío',
     searching: 'Buscando...',
@@ -110,26 +69,15 @@ const TRACKING_COPY: Record<
     emptyInputError: 'Por favor, introduce un código de seguimiento.',
     notFoundError: 'Código no encontrado',
     notFoundDetail: 'No se ha encontrado ningún envío con este código en la base de datos.',
-    dispatchCode: 'Código de Expedición',
-    verifiedBadge: 'Expediente verificado',
-    timelineTitle: 'Estado del Tránsito (Timeline)',
-    stepWarehouse: 'En almacén',
-    stepTransit: 'En tránsito',
-    stepDelivered: 'Entregado',
-    originLabel: 'Origen',
-    destLabel: 'Destino',
-    etaLabel: 'Fecha Prevista (ETA)',
-    locationLabel: 'Ubicación Actual',
-    notSpecified: 'No especificado',
-    pending: 'Pendiente',
+    forbiddenError: 'Este envío no pertenece a tu usuario',
+    forbiddenDetail: 'Con la sesión iniciada solo puedes consultar los envíos vinculados a tu cuenta.',
     networkFooter: 'Trans Worldwide Logistics · Control de Tránsito',
-    sheetdbSynced: 'Sincronizado con SheetDB',
     facilityCaption: 'Almacén de clasificación y lectura de expediciones · Zona Franca Barcelona',
   },
   en: {
     eyebrow: 'Trans Worldwide · Shipment Tracking',
     title: 'Track your shipment',
-    subtitle: 'Enter your dispatch reference code to check live shipment status, current hub location, and estimated delivery date.',
+    subtitle: 'Enter your dispatch reference code to check live shipment status, current hub location, estimated delivery date, and the linked client profile.',
     placeholder: 'Enter your tracking code...',
     searchAria: 'Tracking code',
     searching: 'Searching...',
@@ -138,30 +86,22 @@ const TRACKING_COPY: Record<
     emptyInputError: 'Please enter a tracking code.',
     notFoundError: 'Tracking code not found',
     notFoundDetail: 'No shipment matching that reference code was found in our database.',
-    dispatchCode: 'Dispatch Code',
-    verifiedBadge: 'Verified shipment',
-    timelineTitle: 'Transit Status (Timeline)',
-    stepWarehouse: 'In warehouse',
-    stepTransit: 'In transit',
-    stepDelivered: 'Delivered',
-    originLabel: 'Origin',
-    destLabel: 'Destination',
-    etaLabel: 'Estimated Arrival (ETA)',
-    locationLabel: 'Current Location',
-    notSpecified: 'Not specified',
-    pending: 'Pending',
+    forbiddenError: 'Shipment not linked to your account',
+    forbiddenDetail: 'While signed in, you can only view shipments assigned to your user.',
     networkFooter: 'Trans Worldwide Logistics · Transit Desk',
-    sheetdbSynced: 'Synced with SheetDB',
     facilityCaption: 'Cross-dock warehouse & dispatch sorting hub · Zona Franca Barcelona',
   },
 };
 
 export default function TrackingPage() {
   const { language } = useLanguage();
+  const { user } = useAuth();
   const [trackingCodeInput, setTrackingCodeInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<TrackingRecord | null>(null);
-  const [errorKey, setErrorKey] = useState<'empty' | 'not_found' | null>(null);
+  const [result, setResult] = useState<SheetTrackingRecord | null>(null);
+  const [linkedProfile, setLinkedProfile] = useState<UserProfile | null>(null);
+  const [errorKey, setErrorKey] = useState<'empty' | 'not_found' | 'forbidden' | null>(null);
+  const [hasManualSearch, setHasManualSearch] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -170,14 +110,51 @@ export default function TrackingPage() {
     };
   }, []);
 
+  // If user is already logged in and hasn't manually searched a different code, auto-load their linked shipment
+  useEffect(() => {
+    if (hasManualSearch) return;
+    if (!user) {
+      setResult(null);
+      setLinkedProfile(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    setLoading(true);
+    setErrorKey(null);
+
+    findShipmentsForUser(user, controller.signal)
+      .then((matched) => {
+        if (controller.signal.aborted) return;
+        if (matched.length > 0) {
+          setResult(matched[0]);
+          setLinkedProfile(user);
+        }
+      })
+      .catch(() => {
+        // Silent fallback: user can still search manually by code
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [user, hasManualSearch]);
+
   const t = TRACKING_COPY[language];
 
   const performSearch = async (codeToSearch: string) => {
     const cleanCode = codeToSearch.trim();
+    setHasManualSearch(true);
 
     if (!cleanCode) {
       setErrorKey('empty');
       setResult(null);
+      setLinkedProfile(null);
       return;
     }
 
@@ -189,11 +166,12 @@ export default function TrackingPage() {
     setLoading(true);
     setErrorKey(null);
     setResult(null);
+    setLinkedProfile(null);
 
     try {
       const response = await fetch(
-        `${SHEETDB_API_URL}/search?tracking_code=${encodeURIComponent(cleanCode)}`,
-        { signal: controller.signal }
+        `${SHEETDB_BASE_URL}/search?tracking_code=${encodeURIComponent(cleanCode)}`,
+        { cache: 'no-store', signal: controller.signal }
       );
 
       if (!response.ok) {
@@ -205,11 +183,29 @@ export default function TrackingPage() {
       if (controller.signal.aborted) return;
 
       if (Array.isArray(data) && data.length > 0 && data[0]) {
-        setResult(data[0]);
+        const matchedShipment = data[0] as SheetTrackingRecord;
+        const matchedProfile = await findLinkedProfileForShipment(
+          matchedShipment,
+          controller.signal
+        ).catch(() => null);
+
+        if (controller.signal.aborted) return;
+
+        const activeUser = user || readStoredUser();
+        if (activeUser && !isShipmentOwnedByUser(matchedShipment, activeUser, matchedProfile)) {
+          setResult(null);
+          setLinkedProfile(null);
+          setErrorKey('forbidden');
+          return;
+        }
+
+        setResult(matchedShipment);
+        setLinkedProfile(matchedProfile);
         setErrorKey(null);
       } else {
         setErrorKey('not_found');
         setResult(null);
+        setLinkedProfile(null);
       }
     } catch (err) {
       if ((err as Error)?.name === 'AbortError' && abortControllerRef.current !== controller) {
@@ -217,6 +213,7 @@ export default function TrackingPage() {
       }
       setErrorKey('not_found');
       setResult(null);
+      setLinkedProfile(null);
     } finally {
       clearTimeout(timeoutId);
       if (abortControllerRef.current === controller) {
@@ -229,61 +226,6 @@ export default function TrackingPage() {
     e.preventDefault();
     void performSearch(trackingCodeInput);
   };
-
-  const getField = (record: TrackingRecord, ...keys: (keyof TrackingRecord)[]) => {
-    for (const key of keys) {
-      if (record[key] && String(record[key]).trim().length > 0) {
-        return String(record[key]).trim();
-      }
-    }
-    return '';
-  };
-
-  const trackingCode = result
-    ? getField(result, 'tracking_code', 'code') || trackingCodeInput.toUpperCase()
-    : '';
-  const clientName = result ? getField(result, 'client') : '';
-  const origen = result ? getField(result, 'origin', 'origen') || t.notSpecified : '';
-  const desti = result ? getField(result, 'destination', 'desti', 'destí') || t.notSpecified : '';
-  const eta = result ? getField(result, 'eta', 'data_prevista', 'data_entrega') || t.pending : '';
-  const ubicacio = result
-    ? getField(result, 'location', 'ubicacio_actual', 'ubicació_actual', 'current_location') ||
-      t.notSpecified
-    : '';
-  const rawStatus = result ? getField(result, 'status', 'estat') || 'En trànsit' : '';
-
-  const normalizedStatus = rawStatus.toLowerCase().trim();
-  let progressPercentage = 50;
-  let progressColor = 'bg-blue-600';
-  let statusTextColor = 'text-blue-700';
-  let statusLabel = t.stepTransit;
-
-  if (
-    normalizedStatus.includes('lliurat') ||
-    normalizedStatus.includes('entregat') ||
-    normalizedStatus.includes('entregado') ||
-    normalizedStatus.includes('delivered')
-  ) {
-    progressPercentage = 100;
-    progressColor = 'bg-emerald-500';
-    statusTextColor = 'text-emerald-700';
-    statusLabel = t.stepDelivered;
-  } else if (
-    normalizedStatus.includes('magatzem') ||
-    normalizedStatus.includes('almac') ||
-    normalizedStatus.includes('warehouse') ||
-    normalizedStatus.includes('preparaci')
-  ) {
-    progressPercentage = 10;
-    progressColor = 'bg-amber-500';
-    statusTextColor = 'text-amber-700';
-    statusLabel = t.stepWarehouse;
-  } else {
-    progressPercentage = 50;
-    progressColor = 'bg-blue-600';
-    statusTextColor = 'text-blue-700';
-    statusLabel = t.stepTransit;
-  }
 
   return (
     <div className="min-h-[82vh] bg-[#EFF6FC] text-[#0F2942] py-16 px-4 sm:px-6 lg:px-8">
@@ -355,130 +297,34 @@ export default function TrackingPage() {
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
             <div>
               <p className="text-sm font-bold text-red-700">
-                {errorKey === 'empty' ? t.emptyInputError : t.notFoundError}
+                {errorKey === 'empty'
+                  ? t.emptyInputError
+                  : errorKey === 'forbidden'
+                  ? t.forbiddenError
+                  : t.notFoundError}
               </p>
               {errorKey === 'not_found' && (
                 <p className="text-xs text-red-600 mt-0.5">
                   {t.notFoundDetail}
                 </p>
               )}
+              {errorKey === 'forbidden' && (
+                <p className="text-xs text-red-600 mt-0.5">
+                  {t.forbiddenDetail}
+                </p>
+              )}
             </div>
           </div>
         )}
 
-        {/* Targeta de Resultats in Crisp Ice Blue */}
+        {/* Targeta de Resultats + Perfil del Client Associat */}
         {result && (
-          <div className="bg-[#F8FBFF] rounded-2xl border border-[#C9DFF4] p-6 sm:p-8 shadow-xl space-y-6 mb-8">
-            {/* Top Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#C9DFF4]">
-              <div>
-                <span className="text-[11px] uppercase tracking-wider text-[#2B4C6B] font-bold block mb-1">
-                  {t.dispatchCode}
-                </span>
-                <div className="flex flex-wrap items-baseline gap-3">
-                  <span className="text-2xl sm:text-3xl font-mono font-bold text-[#0F2942] tracking-wide">
-                    {trackingCode}
-                  </span>
-                  <span className={`text-sm font-bold uppercase tracking-wider ${statusTextColor}`}>
-                    · {statusLabel}
-                  </span>
-                  {clientName && (
-                    <span className="text-xs font-semibold text-[#2B4C6B]">
-                      · {clientName}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 text-xs text-[#0E4D92] font-semibold self-start sm:self-auto">
-                <ShieldCheck className="w-4 h-4 text-[#0E4D92]" />
-                <span>{t.verifiedBadge}</span>
-              </div>
-            </div>
-
-            {/* Barra de Progrés Visual (Timeline) */}
-            <div className="space-y-3 pt-1">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#0F2942] uppercase tracking-wider flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#D9027D]" />
-                  {t.timelineTitle}
-                </span>
-                <span className="font-mono font-bold text-[#0F2942]">{progressPercentage}%</span>
-              </div>
-
-              <div className="relative w-full h-4 bg-[#EDF5FD] rounded-full overflow-hidden p-0.5 border border-[#C9DFF4]">
-                <div
-                  className={`h-full rounded-full transition-all duration-700 ease-out ${progressColor}`}
-                  style={{ width: `${progressPercentage}%` }}
-                />
-              </div>
-
-              <div className="grid grid-cols-3 text-xs pt-1">
-                <div className="text-left space-y-0.5">
-                  <span className="font-bold text-[#0F2942] flex items-center gap-1">
-                    <Warehouse className="w-3.5 h-3.5 text-amber-600" />
-                    {t.stepWarehouse}
-                  </span>
-                  <span className="text-[11px] text-[#2B4C6B] font-mono">10%</span>
-                </div>
-
-                <div className="text-center space-y-0.5">
-                  <span className="font-bold text-[#0F2942] flex items-center justify-center gap-1">
-                    <Truck className="w-3.5 h-3.5 text-blue-600" />
-                    {t.stepTransit}
-                  </span>
-                  <span className="text-[11px] text-[#2B4C6B] font-mono">50%</span>
-                </div>
-
-                <div className="text-right space-y-0.5">
-                  <span className="font-bold text-[#0F2942] flex items-center justify-end gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    {t.stepDelivered}
-                  </span>
-                  <span className="text-[11px] text-[#2B4C6B] font-mono">100%</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Data Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-              <div className="p-4 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4] space-y-1.5">
-                <div className="flex items-center gap-2 text-[#2B4C6B] text-xs">
-                  <MapPin className="w-4 h-4 text-[#D9027D]" />
-                  <span className="font-bold uppercase tracking-wider">{t.originLabel}</span>
-                </div>
-                <p className="text-sm font-bold text-[#0F2942] leading-snug">{origen}</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4] space-y-1.5">
-                <div className="flex items-center gap-2 text-[#2B4C6B] text-xs">
-                  <MapPin className="w-4 h-4 text-[#0E4D92]" />
-                  <span className="font-bold uppercase tracking-wider">{t.destLabel}</span>
-                </div>
-                <p className="text-sm font-bold text-[#0F2942] leading-snug">{desti}</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4] space-y-1.5">
-                <div className="flex items-center gap-2 text-[#2B4C6B] text-xs">
-                  <Calendar className="w-4 h-4 text-[#D9027D]" />
-                  <span className="font-bold uppercase tracking-wider">{t.etaLabel}</span>
-                </div>
-                <p className="text-sm font-bold text-[#0F2942] font-mono leading-snug">{eta}</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#EDF5FD] border border-[#C9DFF4] space-y-1.5">
-                <div className="flex items-center gap-2 text-[#2B4C6B] text-xs">
-                  <Truck className="w-4 h-4 text-[#0F2942]" />
-                  <span className="font-bold uppercase tracking-wider">{t.locationLabel}</span>
-                </div>
-                <p className="text-sm font-bold text-[#0F2942] leading-snug">{ubicacio}</p>
-              </div>
-            </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between text-xs text-[#2B4C6B] gap-2 border-t border-[#C9DFF4]">
-              <span className="font-semibold">{t.networkFooter}</span>
-              <span className="font-mono text-[#D9027D] font-bold text-[11px]">{t.sheetdbSynced}</span>
-            </div>
+          <div className="mb-8">
+            <ShipmentResultCard
+              record={result}
+              fallbackCode={trackingCodeInput}
+              linkedProfile={linkedProfile}
+            />
           </div>
         )}
 
